@@ -2,7 +2,7 @@
 
 [项目索引](../../../README.md) · [设计登记表](../../../GDD/DESIGN_REGISTER.md) · [CH10](../../../GDD/chapters/10-map-scenes-and-space.md) · [CH11](../../../GDD/chapters/11-art-animation-audio-and-ui.md)
 
-本目录保存用户已交付的7份 v0.1 原件，供方向讨论与后续验证使用。两张场景图为 AI 概念参考；关系图为高层组织提案；一页美术参考是整理交付。它们不是正式可用游戏资产、引擎截图、冻结技术规范或完整地图。准确确认范围与会话证据以设计登记表第十节为准。
+本目录保存用户已交付的9份 v0.1 原件（首批7份及本次局部草图2份），供方向讨论与后续验证使用。两张场景图为 AI 概念参考；关系图为高层组织提案；一页美术参考是整理交付。它们不是正式可用游戏资产、引擎截图、冻结技术规范或完整地图。准确确认范围与会话证据以设计登记表第十、十一节为准。
 
 ## 原件清单与来源
 
@@ -17,6 +17,8 @@
 | [art-direction-v0.1-preview.png](art-direction-v0.1-preview.png) | 同版PNG预览 | `libfile_750cf46511388191860cd391d58426f6` |
 | [village-relationships-v0.1.png](village-relationships-v0.1.png) | 沿河村庄关系草案（关系提案） | `libfile_54583bec79a8819181d36603eabb7c64` |
 | [village-relationships-v0.1.pdf](village-relationships-v0.1.pdf) | 同版PDF | `libfile_ba6343dbebdc8191b12a2e36de547289` |
+| [village-local-layout-v0.1.png](village-local-layout-v0.1.png) | 局部布局草图（初步位置与通路参考） | 用户本机交付；D-M002 |
+| [village-local-layout-v0.1.pdf](village-local-layout-v0.1.pdf) | 同版PDF | 用户本机交付；D-M002 |
 
 ## 已认可范围与限制
 
@@ -24,6 +26,7 @@
 - **D-A002：视角感觉与相对比例参考。**认可高位俯视斜角的感觉及角色／建筑相对比例。精确角度、缩放、像素尺寸、实际碰撞、行走与遮挡仍需 Godot 验证；图中人物造型、五官及服装为占位，不是陆芷清最终设计。
 - **D-A003：一页美术参考交付。**DOCX、PDF、PNG预览按原件归档；其中线稿复用、色层组织等是建议流程，未验证实现，不因归档变成强制制作规范。
 - **D-M001：沿河高层关系。**认可家园、独立祖辈住所与日常集市的近邻联系、农田近家园，以及生产和其他生活节点沿河展开。分组不等于场景数；位置、距离、桥数、河流方向、逐点开场状态与解锁条件未定。稻作、蚕桑、茶、油料保留；工坊由村庄或手艺人经营，不属于主角独占，不默认采用待确认的产业收敛。
+- **D-M002：局部布局初步方向。**仅认可家园、祖辈家、集市三处同侧河岸、弯路串联、农田近家及独立住宅。尺寸、位置距离、建筑形状、设施数量、镜头参数、实际通行碰撞遮挡仍待验证；不视为正式地图或完整章节批准，不做灰盒。
 - 此次仅归档和同步记录，不替换既有布局，不开展制作或开发；CH10、CH11 完整正文仍未开始，均无整章批准。
 - 关系图页脚“未同步仓库”描述其生成时状态；当前归档状态以本索引、登记表和 Git 提交记录为准，原图不改。
 
@@ -42,3 +45,5 @@
 | art-direction-v0.1-preview.png | `11fb0188fb1337433644cd4668c3beed8f1ef56201de2ea45cf8243c69f0204a` |
 | village-relationships-v0.1.png | `7e8819dd6181150b4eb82f31eec57368d8092d875539633e2d62a0fce91fcbae` |
 | village-relationships-v0.1.pdf | `c41efc6e70dfaabb89b4b8e97e793dd6a77e3ddd4ab9e911e21506ff30cafb83` |
+| village-local-layout-v0.1.png | `b519792cfbda55be07587d57f377f0bb2b066e970827a4febf727c30bfe77381` |
+| village-local-layout-v0.1.pdf | `caea5af52b5f9d6d7bf66a0485a4137a9e7da49bd182e7eda497d0fdafcac7b2` |

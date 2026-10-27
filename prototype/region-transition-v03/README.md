@@ -69,4 +69,10 @@ Windows窗口复核可用 `python .\tools\window_check.py --keep-open`。它通�
 4. 顶住房屋、院墙、村庄短墙和河岸，检查阻挡；用Tab和+/-观察当前区域。
 5. 按R重置后再出门；切换淡出期间按R，确认留在庭院起点，没有迟到的再次切换。
 
-开发分支 `prototype/local-passage-20261027`，V3基于V2提交 `181ec8151eb548f7e31d19ebe915c7a6597345d0`。改动仅限V3目录，使用本地提交备份；未推送、合并或创建PR。V1/V2共45个受控文件哈希均保持不变。
+首次交付阶段记录（保留）：开发分支 `prototype/local-passage-20261027`，V3基于V2提交 `181ec8151eb548f7e31d19ebe915c7a6597345d0`；当时仅新增V3目录、先作本地提交，V1/V2共45个受控文件哈希在当时交付核对不变。
+
+## 当前交付与用户体验补记（2026-10-27）
+
+V3最终免松键版现已按后续明确授权备份到私有 `prototype/local-passage-20261027` 分支，未合并main、未创建PR。用户已实际体验并回复：“我体验过了，我觉得可以”；消息 `Sentinel_9435e6f01f188191b6df20e4a45fddca`。这是整体手感的初步认可，不冻结出口位置、尺寸、淡入淡出、保护时间或其他参数，也不批准所有未测平台。
+
+最终版既有47项自动、24项本机窗口检查见[TEST_RESULTS](TEST_RESULTS.md)，本轮没有重跑或改动运行代码。最新设计见[main GDD](https://github.com/wz901943-cmyk/brush-and-plow/blob/main/GDD/GDD_MASTER.md)。本次文档提交推送不构成后续自动推送、合并、PR或新实现许可。

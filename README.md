@@ -2,6 +2,20 @@
 
 英文名：Brush & Plow。初始化日期：2026-10-26。更新日期：2026-10-27。
 
+## 当前分支与最新设计入口（2026-10-27）
+
+本分支 `prototype/local-passage-20261027` 保存三个可独立启动的占位原型，已备份至私有仓库，未合并main、未创建PR。**本分支内GDD及下方设计索引是继承的旧快照，最新设计依据请读取main的[GDD_MASTER](https://github.com/wz901943-cmyk/brush-and-plow/blob/main/GDD/GDD_MASTER.md)和[设计登记表](https://github.com/wz901943-cmyk/brush-and-plow/blob/main/GDD/DESIGN_REGISTER.md)。**本轮不全量同步GDD，以免把原型快照误当当前基线。
+
+| 原型 | 启动与说明 | 当前体验状态 |
+|---|---|---|
+| V1 局部通行 | [README](prototype/local-passage/README.md) | 整体感觉初步认可，院子大小后定 |
+| V2 家园空间 | [README](prototype/homestead-space-v02/README.md) | 候选空间整体感觉初步认可，尺寸与布局未冻结 |
+| V3 区域切换 | [README](prototype/region-transition-v03/README.md) | 用户已体验认可最终免松键版，具体参数未冻结 |
+
+各版已跑测试和限制见各目录TEST_RESULTS；本次只同步文档，不重新运行测试或改代码，不授予后续自动推送、合并或新实现权限。
+
+## 继承的设计文档快照（以下历史内容保留）
+
 **当前交付：CH01-R01、CH02-R01 仍待人工审查；CH10／CH11 已归档九份视觉与关系参考（含本次局部草图），完整正文仍未开始；其余10章正文未开始。认可范围见登记表 D-A001、D-A002、D-M001、D-M002；D-A003 为一页参考整理交付，均不构成整章批准。既有确认范围保持。**
 
 ## 唯一文档根目录

@@ -74,4 +74,10 @@
 
 所有缓存、日志、截图及运行遥测保留在本地，并由本目录 `.gitignore` 排除；`evidence/.gdignore` 避免把证据图反向导入成游戏贴图。源代码旁 `.gd.uid` 是 Godot 的资源标识元数据。没有外部字体文件，中文使用系统字体。
 
-分支：`prototype/local-passage-20261027`，基于 `798f139b896abea4afaf04382702a47ca1601cff`。改动仅限本目录，旧 Demo 与 GDD 保持原样。版本备份使用本地提交；推送、合并或创建 PR 需另行授权。
+首次交付阶段记录（保留）：分支 `prototype/local-passage-20261027`，基于 `798f139b896abea4afaf04382702a47ca1601cff`；当时改动仅限本目录，旧Demo与GDD保持原样，先作本地提交，远端推送另待授权。
+
+## 当前交付与用户体验补记（2026-10-27）
+
+V1现已按后续明确授权备份到私有 `prototype/local-passage-20261027` 分支，未合并main、未创建PR。用户原话：“我觉得还行，院子大小之后再定对吧”；消息 `Sentinel_8c5a437677448191a8716d49b8b7736b`。仅记录整体通行感觉的初步认可，院落大小、正式尺度、最终碰撞和美术仍待设计，不把所有参数或未测平台一并判为通过。
+
+既有25项自动、8项本机窗口检查见[TEST_RESULTS](TEST_RESULTS.md)，本轮没有重跑。最新设计见[main GDD](https://github.com/wz901943-cmyk/brush-and-plow/blob/main/GDD/GDD_MASTER.md)。本轮只维护文档并按本次授权提交推送，不构成后续自动推送、合并、PR或新实现许可。

@@ -2,7 +2,7 @@
 
 [项目索引](../../../README.md) · [设计登记表](../../../GDD/DESIGN_REGISTER.md) · [CH10](../../../GDD/chapters/10-map-scenes-and-space.md) · [CH11](../../../GDD/chapters/11-art-animation-audio-and-ui.md)
 
-本目录保存用户已交付的14份 v0.1 原件（首批7份、局部草图2份、家园功能分区3份及本次区域入口2份），供方向讨论与后续验证使用。两张场景图为 AI 概念参考；关系图、分区图与区域入口图为关系参考；一页美术参考是整理交付。它们不是正式可用游戏资产、引擎截图、冻结技术规范或完整地图。准确确认范围与会话证据以设计登记表第十至十三节为准。
+本目录保存既有14份参考原件及本次3张主角PNG，合计17份图像／文档物料；本次另附README、校验清单和导入核对共3份配套记录。新服装与镜头图只确认指定方向；V05已获当前大小、贴地和房屋前后遮挡的有限认可，不等于静态图作为正式资产定稿。既有场景图、关系图、分区图及整理文件的性质不变，均不能据归档推定为最终资产、冻结规范或完整地图；准确范围见设计登记表第十至十三、十六节。
 
 ## 原件清单与来源
 
@@ -24,6 +24,11 @@
 | [homestead-functions-zoning-v0.1.pdf](homestead-functions-zoning-v0.1.pdf) | 同版清单与分区合版PDF | 用户本机交付；D-M003—D-M005 |
 | [region-entrances-v0.1.png](region-entrances-v0.1.png) | 批准前绘制的区域与出入口候选图，非最终地图 | 用户下载ZIP后本机提取；D-M006／D-M007仅确认两项合图 |
 | [region-entrances-v0.1.pdf](region-entrances-v0.1.pdf) | 同版PDF，保留生成时的候选状态文字 | 用户下载ZIP后本机提取；D-M006／D-M007 |
+| [lu-zhiqing-pink-skirt-v0.4.png](lu-zhiqing-static-prototype-v0.1/lu-zhiqing-pink-skirt-v0.4.png) | D-A004已认可服装方向参考 | `libfile_f37d4205d0508191b544214f08d0b8de`，Library版本3；本机原件归档 |
+| [lu-zhiqing-camera-comparison-v0.3.png](lu-zhiqing-static-prototype-v0.1/lu-zhiqing-camera-comparison-v0.3.png) | D-A005只采用最新v0.3右图较低视角方向 | `libfile_4d0ca77dd9d48191912d02c8fe3fd30b`，Library版本2；本机原件归档 |
+| [lu-zhiqing-static-v0.1.png](lu-zhiqing-static-prototype-v0.1/lu-zhiqing-static-v0.1.png) | 透明静态候选，V05当前大小、贴地及遮挡获有限认可，非正式资产 | 原交付包，未提供独立Library ID，不猜造；认可边界见V-P002 |
+
+本次从根工作区的同名参考子目录原样复制6文件至 `lu-zhiqing-static-prototype-v0.1/`。[包内说明](lu-zhiqing-static-prototype-v0.1/README.txt)、[SHA256清单](lu-zhiqing-static-prototype-v0.1/SHA256SUMS.txt)、[原导入核对记录](lu-zhiqing-static-prototype-v0.1/IMPORT_VERIFICATION.json)保留原字节；包内说明反映生成时状态，后续V05有限验证见设计登记表V-P002。本轮核对了清单、实际文件哈希及RGBA透明通道，查看了静态图；没有重绘或修边，也未重跑工程测试。原ZIP、工程日志和运行截图未复制到这里。
 
 家园功能分区原交付包为 `homestead-zoning-v0.1.zip`，Library条目 `libfile_e656aaa6989481918e9c7535aa7391d2`；本机以三份已交付原件完成校验归档，不重新下载或上传ZIP。本次区域入口原件从用户默认下载目录的 `region-entrances-v0.1.zip` 安全提取并核验；原ZIP与接收文件保留本机，不纳入Git。
 
@@ -32,6 +37,7 @@
 - **D-A001：三态场景风格参考。**认可简约深棕线稿、柔和配色、现代生活可辨识，以及线稿／淡彩／浓彩作为初版场景风格方向。具体镜头、布局、色值及图中逐件设施交互未批准。
 - **D-A002：视角感觉与相对比例参考。**认可高位俯视斜角的感觉及角色／建筑相对比例。精确角度、缩放、像素尺寸、实际碰撞、行走与遮挡仍需 Godot 验证；图中人物造型、五官及服装为占位，不是陆芷清最终设计。
 - **D-A003：一页美术参考交付。**DOCX、PDF、PNG预览按原件归档；其中线稿复用、色层组织等是建议流程，未验证实现，不因归档变成强制制作规范。
+- **D-A004／D-A005：现行主角与较低视角。**新服装及最新v0.3右图方向已获认可，旧默认口径按后续决定替代。两张参考与静态候选已归档；后续V-P002仅确认当前大小、脚底贴地、房屋前后遮挡与试用水声，不冻结正式尺寸、机位、音效参数或新地图布局。本次只本地保存文档及原件，不推送。
 - **D-M001：沿河高层关系。**认可家园、独立祖辈住所与日常集市的近邻联系、农田近家园，以及生产和其他生活节点沿河展开。分组不等于场景数；位置、距离、桥数、河流方向、逐点开场状态与解锁条件未定。稻作、蚕桑、茶、油料保留；工坊由村庄或手艺人经营，不属于主角独占，不默认采用待确认的产业收敛。
 - **D-M002：局部布局初步方向。**仅认可家园、祖辈家、集市三处同侧河岸、弯路串联、农田近家及独立住宅。尺寸、位置距离、建筑形状、设施数量、镜头参数、实际通行碰撞遮挡仍待验证；不视为正式地图或完整章节批准，不做灰盒。
 - **D-M003：养殖空间方向。**养殖在紧邻家园的独立农场生产区；动物种类、数量、设施、面积与开放阶段未定，不从旧庭院继承配置。
@@ -65,3 +71,6 @@
 | homestead-zoning-v0.1.png | `79d0a8f3ab50a9894980ad09ab6d3fd11ae2b9f51a59600f951220c24aee5c6f` |
 | region-entrances-v0.1.png | `3a8392a629acadffd167ad1a1d294936c792ba68873bfde822df7ce4d3df0c35` |
 | region-entrances-v0.1.pdf | `39d346079197633f6d797f61299acf52678e3dd8d8443b7f89f8057a974d111e` |
+| lu-zhiqing-static-prototype-v0.1/lu-zhiqing-pink-skirt-v0.4.png | `4877fba5369c8ba421b85e9335530959b5540c9f927460f3b9f23faa2aeb22dd` |
+| lu-zhiqing-static-prototype-v0.1/lu-zhiqing-camera-comparison-v0.3.png | `72768c9ac26c50419c1556328c6911a7d94f0ed0f7277cce389ad43825fbdc6c` |
+| lu-zhiqing-static-prototype-v0.1/lu-zhiqing-static-v0.1.png | `52c6f18b4a3aaa0026442b6fa9e9a029dc75596213c5719f43b6aa8a74c06472` |

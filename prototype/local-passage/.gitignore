@@ -1,0 +1,4 @@
+.godot/
+evidence/*
+!evidence/.gdignore
+*.log

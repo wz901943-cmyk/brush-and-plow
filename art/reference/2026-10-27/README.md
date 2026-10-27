@@ -1,0 +1,44 @@
+# 《晴耕雨画》参考归档 · 2026-10-27
+
+[项目索引](../../../README.md) · [设计登记表](../../../GDD/DESIGN_REGISTER.md) · [CH10](../../../GDD/chapters/10-map-scenes-and-space.md) · [CH11](../../../GDD/chapters/11-art-animation-audio-and-ui.md)
+
+本目录保存用户已交付的7份 v0.1 原件，供方向讨论与后续验证使用。两张场景图为 AI 概念参考；关系图为高层组织提案；一页美术参考是整理交付。它们不是正式可用游戏资产、引擎截图、冻结技术规范或完整地图。准确确认范围与会话证据以设计登记表第十节为准。
+
+## 原件清单与来源
+
+本次由用户将文件放入本机接收目录后，按提供的 SHA256 核对并原样复制；不调用 Library 传输脚本，不编辑图片或重生成文件。下列 Library 条目 ID 仅用于追溯原交付来源，本次不是 Library 编辑回写。接收目录及其中可能保留的 ZIP 留在本机，不纳入 Git。
+
+| 文件 | 性质 | 来源条目 |
+|---|---|---|
+| [village-color-stages-v0.1.png](village-color-stages-v0.1.png) | 简化三态场景参考（AI概念） | `libfile_47ca5c6bce80819188baf835e9e07b9d` |
+| [village-gameplay-view-v0.1.png](village-gameplay-view-v0.1.png) | 高位俯视斜角游玩视角参考（AI概念） | `libfile_dbaa08a8054481918357aabee3a8df79` |
+| [art-direction-v0.1.docx](art-direction-v0.1.docx) | 一页美术方向参考（整理文件） | `libfile_d142a0897ae48191b964ac73ff9b2b3d` |
+| [art-direction-v0.1.pdf](art-direction-v0.1.pdf) | 同版PDF | `libfile_f9caa1b343248191b87df1af35e246c3` |
+| [art-direction-v0.1-preview.png](art-direction-v0.1-preview.png) | 同版PNG预览 | `libfile_750cf46511388191860cd391d58426f6` |
+| [village-relationships-v0.1.png](village-relationships-v0.1.png) | 沿河村庄关系草案（关系提案） | `libfile_54583bec79a8819181d36603eabb7c64` |
+| [village-relationships-v0.1.pdf](village-relationships-v0.1.pdf) | 同版PDF | `libfile_ba6343dbebdc8191b12a2e36de547289` |
+
+## 已认可范围与限制
+
+- **D-A001：三态场景风格参考。**认可简约深棕线稿、柔和配色、现代生活可辨识，以及线稿／淡彩／浓彩作为初版场景风格方向。具体镜头、布局、色值及图中逐件设施交互未批准。
+- **D-A002：视角感觉与相对比例参考。**认可高位俯视斜角的感觉及角色／建筑相对比例。精确角度、缩放、像素尺寸、实际碰撞、行走与遮挡仍需 Godot 验证；图中人物造型、五官及服装为占位，不是陆芷清最终设计。
+- **D-A003：一页美术参考交付。**DOCX、PDF、PNG预览按原件归档；其中线稿复用、色层组织等是建议流程，未验证实现，不因归档变成强制制作规范。
+- **D-M001：沿河高层关系。**认可家园、独立祖辈住所与日常集市的近邻联系、农田近家园，以及生产和其他生活节点沿河展开。分组不等于场景数；位置、距离、桥数、河流方向、逐点开场状态与解锁条件未定。稻作、蚕桑、茶、油料保留；工坊由村庄或手艺人经营，不属于主角独占，不默认采用待确认的产业收敛。
+- 此次仅归档和同步记录，不替换既有布局，不开展制作或开发；CH10、CH11 完整正文仍未开始，均无整章批准。
+- 关系图页脚“未同步仓库”描述其生成时状态；当前归档状态以本索引、登记表和 Git 提交记录为准，原图不改。
+
+## 待设计与待验证
+
+精确镜头与技术尺寸、角色最终造型、线宽色值、图层与导出方案、碰撞通行遮挡、具体地图布局及逐节点状态仍未定。原有 T-W001—005、T-N001 和六项 Astra 待确认建议保持原状态。现有“基本生活照常、部分内容待恢复”的方向继续有效，图中逐点建议不替代设施清单设计。
+
+## SHA256
+
+| 原件文件 | SHA256 |
+|---|---|
+| village-color-stages-v0.1.png | `12ad1b09004f6e3f726e9b5476b82d95e644ab94f11dbc244753455cfa37459e` |
+| village-gameplay-view-v0.1.png | `a40bb65025c1a84e2bb669068f5885875056ed3264adcbe7ec1f4dbdb83995e1` |
+| art-direction-v0.1.docx | `92fa8762897559969420cc171f1b9c313389c111add9b319a2acac8dcc0de722` |
+| art-direction-v0.1.pdf | `e033857eb426d95138f4f988d9b2eb0c60071c71296ba19dca20272147f55062` |
+| art-direction-v0.1-preview.png | `11fb0188fb1337433644cd4668c3beed8f1ef56201de2ea45cf8243c69f0204a` |
+| village-relationships-v0.1.png | `7e8819dd6181150b4eb82f31eec57368d8092d875539633e2d62a0fce91fcbae` |
+| village-relationships-v0.1.pdf | `c41efc6e70dfaabb89b4b8e97e793dd6a77e3ddd4ab9e911e21506ff30cafb83` |

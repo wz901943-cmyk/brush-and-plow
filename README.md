@@ -2,6 +2,18 @@
 
 英文名：Brush & Plow。初始化日期：2026-10-26。更新日期：2026-10-27。
 
+## 当前进度与分支入口（2026-10-27）
+
+最新GDD、设计决定和参考索引维护在 **main**，入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。三个可独立启动的占位原型已备份到私有 `prototype/local-passage-20261027` 分支，未合并main、未创建PR；原型分支内的GDD是继承的旧快照，最新设计以main为准。
+
+| 原型 | 分支入口 | 当前范围 |
+|---|---|---|
+| V1 局部通行 | [README](https://github.com/wz901943-cmyk/brush-and-plow/blob/prototype/local-passage-20261027/prototype/local-passage/README.md) | 家园—祖辈家—集市通路、占位碰撞与镜头 |
+| V2 家园空间 | [README](https://github.com/wz901943-cmyk/brush-and-plow/blob/prototype/local-passage-20261027/prototype/homestead-space-v02/README.md) | 生活庭院、种养分区与空间尺度候选 |
+| V3 区域切换 | [README](https://github.com/wz901943-cmyk/brush-and-plow/blob/prototype/local-passage-20261027/prototype/region-transition-v03/README.md) | 庭院↔村庄一对候选出口，含免松键版 |
+
+用户已初步认可三版整体体验，认可范围与既有测试结果见[验证补记 V-P001](GDD/DESIGN_REGISTER.md#十四占位原型有限验证与用户体验补记2026-10-27)。这不冻结正式尺寸、参数或美术规范。以下保留设计正文状态及各次归档阶段记录；其中“只归档、不开发”等表述指当时范围。本轮只同步文档状态，不重跑测试或授权后续自动实现、推送、合并。
+
 **当前交付：CH01-R01、CH02-R01 仍待人工审查；CH10／CH11 已归档十四份视觉、关系、家园分区与区域入口参考，完整正文仍未开始；其余10章正文未开始。认可范围见登记表 D-A001、D-A002、D-M001—D-M007；D-A003 为一页参考整理交付，均不构成整章批准。既有确认范围保持。**
 
 ## 唯一文档根目录

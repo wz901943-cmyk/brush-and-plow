@@ -4,7 +4,11 @@
 
 ## 当前进度与分支入口（2026-10-28）
 
-**最新GDD、已确认方向与CH11-R01初版审核状态统一从 [main](https://github.com/wz901943-cmyk/brush-and-plow/tree/main) 读取，入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。**[docs/homestead-zoning-20261027文档分支](https://github.com/wz901943-cmyk/brush-and-plow/tree/docs/homestead-zoning-20261027)保留整理历史。下列V1／V2／V3为私有 `prototype/local-passage-20261027` 分支中的早期独立占位原型，保留历史入口，不代表目前只有三份验证样例；原型分支内GDD仍是旧快照，不将原型代码并入文档。
+**已合并GDD基线与CH11-R01初版审核状态从 [main](https://github.com/wz901943-cmyk/brush-and-plow/tree/main) 读取。本批规划补稿、第一周六份成果和M1核证清单在 [docs/homestead-zoning-20261027文档分支](https://github.com/wz901943-cmyk/brush-and-plow/tree/docs/homestead-zoning-20261027)和[草稿PR #3](https://github.com/wz901943-cmyk/brush-and-plow/pull/3)交付，尚未合并main。**Astra已审查历史提交`1979c354`，`817f799`为前次R02固定同步版本，不宣称Astra已复核后续提交。本分支入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。下列V1／V2／V3是私有 `prototype/local-passage-20261027` 分支中的早期独立占位原型，保留历史入口；原型内GDD仍是旧快照，不将原型代码并入本次文档。
+
+**最新R03规划补充（2026-10-28 09:04 UTC固定批次）：**本轮更新[完整排期](GDD/PRODUCTION_PLAN.md)、[设计覆盖](GDD/planning/DESIGN_COVERAGE_R01.md)、[AGR-01](GDD/planning/AGR_01.md)及[ROLL-R02](GDD/planning/ROLL_R02.md)。已审补稿明确菜谱名录、渔采操作、事件／节庆状态、复兴修缮交接、音频触发、文本翻译变更、正式测试验收包及统一名录字段；具体规则、名单、参数与执行保持待设计／待开始。此前换装、社交婚后、家具、种养和加工料理交易的规划验收继续有效；DEMO、W1六份及M1正文保持此前已同步版本。原两周窗口与顺序不变，M2—4未开始，详见[本轮登记](GDD/DESIGN_REGISTER.md#三十四r03七块规划补充同步2026-10-28)。
+
+**当前成果与容量：**[第一周统一交接W1-H06](GDD/planning/W1_H06.md)及前五份整理成果均已验收，C1—C4、K1／K2-A有效；七条缺口继续按分类和门槛处理。[M1输入核证](GDD/planning/MATRIX_M1.md)已验收且补齐指定17题原证据，整个MATRIX未完成，M2—4及INTERFACE／SPACE未开始，整个S0未完成。用户估计10月28日本人总投入约2—3小时，非精确计时、不分摊任务或用途；剩余容量未知。56小时为周总投入，112小时含已发生工作，不能据此另排满额。历史源稿中的“未同步／未开始／工时待记”按写作时间保留，当前口径见[收尾同步记录](GDD/DESIGN_REGISTER.md#三十三10月28日已验收成果收尾同步2026-10-28)。
 
 | 原型 | 分支入口 | 当前范围 |
 |---|---|---|
@@ -47,6 +51,13 @@
 | 用途 | 文件 | 当前性质 |
 |---|---|---|
 | 正式 GDD 目录、章节状态及依赖 | [GDD_MASTER](GDD/GDD_MASTER.md) | CH01/CH02待审查；CH11-R01初版已审核通过；CH08局部设计中；CH10完整正文未开始 |
+| 新版完整制作排期 | [PLAN-R01及R02](GDD/PRODUCTION_PLAN.md) | R02规划已验收；历史Astra审查基线为1979c354，新提交未宣称复核，PR #3未合并 |
+| 当前有效两周执行窗口 | [ROLL-R02](GDD/planning/ROLL_R02.md) | UTC+8 10/28—11/10可调整；10/28总投入自报约2—3小时，单任务未计时 |
+| 作物动物名录及种养规则设计 | [AGR-01](GDD/planning/AGR_01.md) | 唯一农业养殖设计工作包；A／B／C三段门槛，工作仍待开始 |
+| 全部设计工作覆盖与依赖 | [DESIGN-COVERAGE-R01](GDD/planning/DESIGN_COVERAGE_R01.md) | 14个DES条目及AGR引用，保留全文和验收，不是新增系统或全部设计已完成 |
+| 公开Demo范围与门槛 | [DEMO-01](GDD/planning/DEMO_01.md) | 待开始；S3验收后独立确认，制作／测试／实际公开分别授权 |
+| 第一周六份空间输入成果 | [B01](GDD/planning/W1_B01.md) · [S02](GDD/planning/W1_S02.md) · [P03](GDD/planning/W1_P03.md) · [R04](GDD/planning/W1_R04.md) · [G05](GDD/planning/W1_G05.md) · [H06](GDD/planning/W1_H06.md) | 整理成果均已验收；仅对应局部决定生效，候选与七条缺口不自动关闭 |
+| MATRIX首步输入核证 | [MATRIX-M1](GDD/planning/MATRIX_M1.md) | M1已验收，指定17题原证据已核；M2—4未开始，非全名录或完整MATRIX |
 | 来源、题号归属、待确认修改及治理规则 | [设计登记表](GDD/DESIGN_REGISTER.md) | 管理记录，不是新玩法批准书 |
 | 视觉、关系、家园分区与主角物料 | [参考归档索引](art/reference/2026-10-27/README.md) | 17份物料及本次3份配套记录；附来源／SHA256，V05仅获指定体验效果认可，非冻结规范或正式地图 |
 | 300 题定位入口 | [原始选择索引](design-review/2026-10-26/decisions-300.md) | 原始回答的提取索引，保留不改 |
@@ -65,6 +76,19 @@ D:\brush&plow\
 ├─ GDD/
 │  ├─ GDD_MASTER.md
 │  ├─ DESIGN_REGISTER.md
+│  ├─ PRODUCTION_PLAN.md            # R02规划已验收，PR #3未合并main
+│  ├─ planning/
+│  │  ├─ AGR_01.md
+│  │  ├─ DESIGN_COVERAGE_R01.md
+│  │  ├─ DEMO_01.md
+│  │  ├─ ROLL_R02.md                # 当前有效两周滚动执行窗口
+│  │  ├─ W1_B01.md
+│  │  ├─ W1_S02.md
+│  │  ├─ W1_P03.md
+│  │  ├─ W1_R04.md
+│  │  ├─ W1_G05.md
+│  │  ├─ W1_H06.md
+│  │  └─ MATRIX_M1.md               # 仅M1核证，后续未开始
 │  ├─ experiences/                  # 首次浇水规格与待审验收建议
 │  └─ chapters/
 │     ├─ 01-game-overview.md
@@ -107,4 +131,6 @@ D:\brush&plow\
 
 初始化检查时只发现上述 7 份既有资料，没有既有 README、正式 GDD 或独立世界观、美术规范、地图设计稿，因此没有重复建设或迁移原文件。当前世界观稿直接维护在 CH02；当前17份物料已见 art/reference/2026-10-27/，其中美术、关系与布局参考均非冻结规范或正式地图；V05仅获上述指定体验效果认可，不是正式角色资产定稿。对话末尾提到的附件不在本地这 7 份资料内，不作为已取得的正式设计文件。
 
-**本次仅按单独授权交付CH11-R01初版审核状态及必要索引，其他任务不自动发布。CH01／CH02／CH10仍无整章批准；CH11初版已审核通过，内部候选／待定／待验证继续保留，不启动素材制作、Godot验证或开发。**此前仅本地同步、PR交付和归档停止点保留历史范围，不删除分支或反向改写历史。
+**CH11审核状态此前已独立交付。本轮仅同步四份R03相关固定正文及三个必要索引，更新同一草稿PR #3，不合并main。**CH01／CH02／CH10无整章批准；CH11初版已审核通过，内部待定保持。W1／M1等既有正文、原型、素材与原始记录保持。
+
+规划补稿、前六份整理成果与M1核证的验收范围各自保留；具体内容、物种、地图数、时长、数值、硬期限和实施仍按对应决定确认。此前12份路径映射见[第三十三节](GDD/DESIGN_REGISTER.md#三十三10月28日已验收成果收尾同步2026-10-28)，本轮四份全文及当前同步边界见[第三十四节](GDD/DESIGN_REGISTER.md#三十四r03七块规划补充同步2026-10-28)。未获批准的逐日建议不写成执行表；原日期窗口与有限顺序保持，不自动启动M2—4或公开发布。

@@ -1,0 +1,762 @@
+{
+  "audio_profile": "selected-04",
+  "checks": [
+    {
+      "details": {},
+      "passed": true,
+      "test": "starts_home_dry_patch_no_tool"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "original_heroine_png_hash"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "heroine_texture_original_canvas"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "visible_size_uses_alpha_silhouette"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "original_canvas_foot_anchor_maps_to_body_origin"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "static_image_not_rotated_or_mirrored"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "only_feet_define_actor_collision"
+    },
+    {
+      "details": {
+        "down": {
+          "scale": 0.10746268928051,
+          "sole_offsets": [
+            [
+              -6.44776153564453,
+              0.0
+            ],
+            [
+              6.44776153564453,
+              0.0
+            ]
+          ],
+          "visual_top": -70.9253845214844
+        },
+        "left": {
+          "scale": 0.106194689869881,
+          "sole_offsets": [
+            [
+              0.637168169021606,
+              3.6637167930603
+            ],
+            [
+              -0.637168169021606,
+              -3.6637167930603
+            ]
+          ],
+          "visual_top": -67.1681518554688
+        },
+        "right": {
+          "scale": 0.106038294732571,
+          "sole_offsets": [
+            [
+              -2.33284258842468,
+              3.65832114219666
+            ],
+            [
+              2.33284258842468,
+              -3.65832114219666
+            ]
+          ],
+          "visual_top": -67.1752624511719
+        },
+        "up": {
+          "scale": 0.107623316347599,
+          "sole_offsets": [
+            [
+              -6.51121044158936,
+              0.0
+            ],
+            [
+              6.51121044158936,
+              0.0
+            ]
+          ],
+          "visual_top": -70.9237670898438
+        }
+      },
+      "passed": true,
+      "test": "all_four_cardinal_regions_normalize_to_72"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "all_four_feet_anchors_map_to_physics_origin"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixed_position_turns_do_not_move_ground_or_collider"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "movement_and_idle_keep_down"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "movement_and_idle_keep_up"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "movement_and_idle_keep_left"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "movement_and_idle_keep_right"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "diagonal_vertical_tie_stable_and_idle_persists"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "rapid_native_inputmap_turns_choose_correct_cardinal"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "all_twelve_soft_source_frames_byte_identical"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "original_common_direction_scales_and_pivots"
+    },
+    {
+      "details": {
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ]
+      },
+      "passed": true,
+      "test": "down_motion_cycles_all_six_in_selected_order"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "down_single_scale_and_anchor_for_entire_cycle"
+    },
+    {
+      "details": {
+        "cycle_distance": 117.8,
+        "travel": 271.249908447266
+      },
+      "passed": true,
+      "test": "down_unchanged_move_speed_and_original_cycle"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "down_stop_restores_existing_static_pose"
+    },
+    {
+      "details": {
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          1
+        ]
+      },
+      "passed": true,
+      "test": "up_motion_cycles_all_six_in_selected_order"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "up_single_scale_and_anchor_for_entire_cycle"
+    },
+    {
+      "details": {
+        "cycle_distance": 117.8,
+        "travel": 271.249938964844
+      },
+      "passed": true,
+      "test": "up_unchanged_move_speed_and_original_cycle"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "up_stop_restores_existing_static_pose"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "side_direction_remains_static_left"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "side_direction_remains_static_right"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "down_diagonal_uses_vertical_walk"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "up_diagonal_uses_vertical_walk"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "turn_to_side_stops_walk_immediately"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "front_to_back_turn_selects_new_set_cleanly"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "locked_movement_does_not_walk_in_place"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "requested_audio_profile_loaded"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "watering_stream_single_voice_no_loop"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "selected04_clip_resource_and_duration"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "no_pickup_from_home"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "normal_InputMap_movement"
+    },
+    {
+      "details": {
+        "actual_move": 0.0,
+        "actual_speed": 0.0,
+        "contacts": [
+          "home_building"
+        ],
+        "stable": true,
+        "walking_while_blocked": false
+      },
+      "passed": true,
+      "test": "blocks_home_building"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "static_heroine_front_of_house"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "front_of_house_draws_heroine_in_front"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "static_heroine_walks_behind_house"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "roof_fades_for_full_heroine_silhouette"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "static_heroine_returns_in_front"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "feet_free_when_visible_body_overlaps_house"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "walk_away_from_home"
+    },
+    {
+      "details": {
+        "actual_move": 0.0527433715760708,
+        "actual_speed": 3.16460229456425,
+        "contacts": [
+          "home_wall"
+        ],
+        "stable": true,
+        "walking_while_blocked": false
+      },
+      "passed": true,
+      "test": "blocks_home_wall"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "home_to_farm_gate"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 1,
+        "free_arrival": true,
+        "held_continues_px": 90.4170227050781,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "farm"
+      },
+      "passed": true,
+      "test": "held_home_to_farm"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "tile_click_without_tool_rejected"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "E_outside_pickup_range_rejected"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "walk_to_can_near_farm_entry"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "E_picks_and_equips_once"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "duplicate_pickup_idempotent"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "far_click_hint_no_water_no_auto_walk"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_ground_target_no_effect"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "walk_near_first_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "mouse_highlight_matches_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "tilt_starts_before_soil_changes"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "nearby_click_during_pour_is_not_queued"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "pour_has_tilt_and_sound_before_first_landing"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "ordinary_physical_movement_remains_available_during_pour"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "first_drop_landing_commits_only_original_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "pour_recovers_upright_without_locking_movement"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "left_click_wets_only_selected_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "watering_clip_fits_action_window"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "repeated_clicks_wet_tile_no_extra_sound_or_work"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "right_button_does_not_water"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "HUD_click_ignored_as_target"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "aim_after_zoom_uses_world_transform"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "aim_after_overview_uses_world_transform"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "outside_plot_edge_has_no_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "depart_with_only_one_tile_cared_for"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 2,
+        "free_arrival": true,
+        "held_continues_px": 90.4159545898438,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "courtyard"
+      },
+      "passed": true,
+      "test": "partial_care_can_leave_without_completion"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "partial_care_exact_mixed_state_at_home"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 3,
+        "free_arrival": true,
+        "held_continues_px": 90.4170227050781,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "farm"
+      },
+      "passed": true,
+      "test": "partial_care_reenter_farm"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "partial_care_exact_mixed_state_after_return"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "all_placeholder_tiles_individually_reachable"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "approach_farm_shed"
+    },
+    {
+      "details": {
+        "actual_move": 0.0286332946270704,
+        "actual_speed": 1.71799767762423,
+        "contacts": [
+          "farm_shed"
+        ],
+        "stable": true,
+        "walking_while_blocked": false
+      },
+      "passed": true,
+      "test": "blocks_farm_shed"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "approach_farm_fence"
+    },
+    {
+      "details": {
+        "actual_move": 0.0276905987411737,
+        "actual_speed": 1.66143592447042,
+        "contacts": [
+          "farm_boundary"
+        ],
+        "stable": true,
+        "walking_while_blocked": false
+      },
+      "passed": true,
+      "test": "blocks_farm_boundary"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "free_departure_without_harvest"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 4,
+        "free_arrival": true,
+        "held_continues_px": 90.4159545898438,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "courtyard"
+      },
+      "passed": true,
+      "test": "held_return_home"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "tool_and_plots_persist_in_home"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 5,
+        "free_arrival": true,
+        "held_continues_px": 90.4170227050781,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "farm"
+      },
+      "passed": true,
+      "test": "held_reenter_farm"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "recreated_farm_retains_session_state"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 6,
+        "free_arrival": true,
+        "held_continues_px": 90.4159545898438,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "courtyard"
+      },
+      "passed": true,
+      "test": "repeat_exit_without_release_0"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 7,
+        "free_arrival": true,
+        "held_continues_px": 90.4170227050781,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "farm"
+      },
+      "passed": true,
+      "test": "repeat_exit_without_release_1"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 8,
+        "free_arrival": true,
+        "held_continues_px": 90.4159545898438,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "courtyard"
+      },
+      "passed": true,
+      "test": "repeat_exit_without_release_2"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 9,
+        "free_arrival": true,
+        "held_continues_px": 90.4170227050781,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "farm"
+      },
+      "passed": true,
+      "test": "repeat_exit_without_release_3"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "R_recovers_home_preserves_care"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "return_to_gate_after_R"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "F5_cancels_transition_and_clears_session"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "held_movement_survives_R"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "restart_home_to_farm_path"
+    },
+    {
+      "details": {
+        "arrival_facing": true,
+        "count": 10,
+        "free_arrival": true,
+        "held_continues_px": 90.4170227050781,
+        "input_during_fade_rejected": true,
+        "old_scene_freed": true,
+        "to": "farm"
+      },
+      "passed": true,
+      "test": "new_session_transition_still_works"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "debug_collision_toggle"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "two_candidate_regions_six_session_tiles"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "R_before_landing_cancels_delayed_wet_state"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "cancelled_action_has_no_residual_playback"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fresh_scene_starts_new_unsaved_session"
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "method": "Final scenes and selected/fallback audio setup; physical paths and viewport mouse events; audio timing and cancellation; no claim of auditory quality",
+  "passed": true,
+  "physics_path_samples": 2383,
+  "prototype": "V08 soft front back walk",
+  "source_sha256": {
+    "assets/audio/watering-04-trial-v01.wav": "108e33e061c1586146f13793f6f623199a0a76eb751335ea9e65020345beefad",
+    "assets/heroine/directions.json": "6b4851d387f9b32fcd33ebe50a89650dddc3c623cfd033a0ba1d15379d8ae809",
+    "assets/heroine/lu-zhiqing-four-directions-v0.3.png": "b4b112fa8ffe2442b5be26d99d6262d2593addc0e24dbe8ce7daf3ed906796a6",
+    "assets/walk-soft/animation.json": "3f879fde9d36f3ae22b580ffe9b098437209f551ab1cf07b2ae37a7f010f8c36",
+    "assets/walk-soft/down/frame-00.png": "ff420dc3d7f3a1d97c3936fb1d5f3bd8902cbcac3e00ad54919cae2e206c63f9",
+    "assets/walk-soft/down/frame-01.png": "e50c6127d2184e4651b7d07184388483ca772c69addc6ecb647cbc6fec0ee282",
+    "assets/walk-soft/down/frame-02.png": "a3653cb35f0aff531fddac11c3bcdc8bbab6102e53b1b38ea0389a845952d5a2",
+    "assets/walk-soft/down/frame-03.png": "9cc8f06d1d0402930e428cd68f4044ed3d244edf568fb58ab46e1f7898b2a7e3",
+    "assets/walk-soft/down/frame-04.png": "dce5cbc1cba0f79b0e634d9c271edc55b45f748d396e2746e35c1892c59b61b3",
+    "assets/walk-soft/down/frame-05.png": "73751a044445f1279efa6f97ee114aa92cf74c19d782f544457070a1e1531dc0",
+    "assets/walk-soft/up/frame-00.png": "5349607e31f7ad360ef0792f9f6bddcd1032b1e5ae785165836160b756b77d8a",
+    "assets/walk-soft/up/frame-01.png": "1ba93cc7a716c8af2fbb256ba6ee6e1f951d6ae65e48ad918a3ac3ac68fcc3ef",
+    "assets/walk-soft/up/frame-02.png": "b6b7ad25deb52d8b96ee443cefe98e721125fcc99d22a31bc6625afb2c7b22ce",
+    "assets/walk-soft/up/frame-03.png": "4a57f4334cc416767916d03062194c6a4db3ddf64040be39c8dc56c77a9d1e80",
+    "assets/walk-soft/up/frame-04.png": "8370ae22813a15e4873a3155dee5c0c567b8c34ae4af84f2bdc59c3d128f70be",
+    "assets/walk-soft/up/frame-05.png": "8be4f90c6875f8f60dcad2f98c010a64441d64ac95c6e6885e9cb7dc18cebc74",
+    "launch.cmd": "b2ed899c17031efe8cc84e62640efac7fed36a87c9527fa79e6dc4ca7bee44cb",
+    "main.tscn": "5aa35040ee1861d90f4f4249c105d59ee694709bf14e9da3d1bcd0454db4dc5e",
+    "project.godot": "cce578ee9042193806277d5514e439585c2f27d5733ea236112efee2b8086981",
+    "regions/courtyard.tscn": "85988f9402de5a70754f0e8820819d1d4514b13abe05c6b84ff23c2393f8293e",
+    "regions/farm.tscn": "68695a421cc5f1be6437d4b3472c26bc8b3745c1c80419b3d8a5f574558273ce",
+    "scripts/actor.gd": "b155e9bc10712f4c4aef81e5b462fa3cec2a387e56951ce7433a6592d2b5d8e7",
+    "scripts/geometry.gd": "d175d2e456995508919800325157742be93ad3800571ebacc0b14f3a1ed1029a",
+    "scripts/main.gd": "168739f076e02d4269e6c9c1e9c607ff9e2a6bc409ee824b555d2ae3e82a9f37",
+    "scripts/prop.gd": "c7fff69fb7110fc1234147f8d6c5caf5782b14a69b858f354201eeed5b93e754",
+    "scripts/region.gd": "81f71b472d614bfb0f60275728d040fa4c4dba6d21685dcd4303a54b14d0b20a",
+    "scripts/tree.gd": "b38d1488caabf3da3f2300c76f1df71e678d7bbca9525883ffc68ea3616e2c99",
+    "scripts/water_audio.gd": "3c76b3142169c0f6d1b7e01c617ed39ba76b9e90f22caef975bc2b91132a51e6",
+    "tests/run_tests.gd": "13a97eec45866eea18d4a06552f17618b4114f5cf6d05ab0cfe9d5a20539d71d",
+    "tools/run.ps1": "12e549b3a8464012d46d0ecb690065faf03ba7268b55dd08c99a66c5114340d3"
+  },
+  "transitions_completed": 10
+}

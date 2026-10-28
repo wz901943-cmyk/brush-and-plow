@@ -1,0 +1,349 @@
+diff --git a/scripts/main.gd b/scripts/main.gd
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -313,6 +313,44 @@
+ 	audio_events.append({"event": event, "age": watering_age, "tile": watering_tile, "sounds": water_sound_count, "ms": Time.get_ticks_msec()})
+ 	if audio_events.size() > 32:
+ 		audio_events.pop_front()
++
++# S1 internal memory probe only; no normal gameplay call or disk-save format.
++func capture_care_state() -> Dictionary:
++	return {"can_equipped": can_equipped, "wet_tiles": wet_tiles.duplicate()}
++
++func validate_care_state(snapshot: Variant) -> Error:
++	if typeof(snapshot) != TYPE_DICTIONARY:
++		return ERR_INVALID_DATA
++	if snapshot.size() != 2 or not snapshot.has("can_equipped") or not snapshot.has("wet_tiles"):
++		return ERR_INVALID_DATA
++	if typeof(snapshot["can_equipped"]) != TYPE_BOOL:
++		return ERR_INVALID_DATA
++	var tiles: Variant = snapshot["wet_tiles"]
++	if typeof(tiles) != TYPE_ARRAY or tiles.size() != Region.COLS * Region.ROWS:
++		return ERR_INVALID_DATA
++	for value: Variant in tiles:
++		if typeof(value) != TYPE_BOOL:
++			return ERR_INVALID_DATA
++	return OK
++
++func apply_care_state_for_test(snapshot: Variant) -> Error:
++	# This stable-state guard is a probe restriction, not a player save policy.
++	if phase != "idle" or watering_age >= 0:
++		return ERR_BUSY
++	var validation := validate_care_state(snapshot)
++	if validation != OK:
++		return validation
++	if not is_instance_valid(player):
++		return ERR_UNCONFIGURED
++	var restored_tiles: Array[bool] = []
++	for value: Variant in snapshot["wet_tiles"]:
++		restored_tiles.append(value)
++	var restored_can: bool = snapshot["can_equipped"]
++	# Finish all validation/preparation before writes. No yield or event replay.
++	can_equipped = restored_can
++	wet_tiles = restored_tiles
++	player.can_equipped = restored_can
++	return OK
+ 
+ func restart_session() -> void:
+ 	can_equipped = false
+diff --git a/tests/care_state_boundary_test.gd b/tests/care_state_boundary_test.gd
+new file mode 100644
+--- /dev/null
++++ b/tests/care_state_boundary_test.gd
+@@ -0,0 +1,244 @@
++extends SceneTree
++
++const Main = preload("res://scripts/main.gd")
++const Region = preload("res://scripts/region.gd")
++const Geo = preload("res://scripts/geometry.gd")
++var scene: Node2D
++var checks: Array[Dictionary] = []
++
++func _initialize() -> void:
++	_run.call_deferred()
++
++func record(label: String, okay: bool, details: Dictionary = {}) -> void:
++	checks.append({"test": label, "passed": okay, "details": details})
++	print("%s %s %s" % ["PASS" if okay else "FAIL", label, JSON.stringify(details)])
++
++func ticks(count: int) -> void:
++	for i in count:
++		await physics_frame
++
++func wait_idle() -> bool:
++	for i in 180:
++		if scene.phase == "idle" and not scene.player.movement_locked:
++			return true
++		await ticks(1)
++	return false
++
++func fresh_scene() -> void:
++	if is_instance_valid(scene):
++		scene.free()
++	scene = Main.new()
++	root.add_child(scene)
++	await ticks(12)
++
++func walk(point: Vector2) -> bool:
++	scene.player.driven = true
++	var goal := Geo.project(point)
++	for i in 800:
++		if scene.phase != "idle":
++			return false
++		if scene.player.position.distance_to(goal) < 3:
++			scene.player.drive_vector = Vector2.ZERO
++			await ticks(2)
++			return true
++		scene.player.drive_vector = (goal - scene.player.position).normalized()
++		await ticks(1)
++	scene.player.drive_vector = Vector2.ZERO
++	return false
++
++func route(points: Array) -> bool:
++	var okay := true
++	for point: Vector2 in points:
++		okay = (await walk(point)) and okay
++	return okay
++
++func cross_to(destination: String) -> bool:
++	var before: int = scene.transition_count
++	scene.player.driven = true
++	scene.player.drive_vector = Vector2.DOWN if destination == "farm" else Vector2.UP
++	for i in 400:
++		await ticks(1)
++		if scene.region.region_id == destination:
++			break
++	scene.player.drive_vector = Vector2.ZERO
++	await wait_idle()
++	return scene.region.region_id == destination and scene.transition_count == before + 1
++
++func enter_farm() -> bool:
++	return (await route(Region.COURT_PATH)) and (await cross_to("farm"))
++
++func begin_water(index: int) -> void:
++	var motion := InputEventMouseMotion.new()
++	motion.position = scene.get_canvas_transform() * scene.region.tile_center(index)
++	Input.parse_input_event(motion)
++	await ticks(2)
++	var press := InputEventMouseButton.new()
++	press.position = motion.position
++	press.button_index = MOUSE_BUTTON_LEFT
++	press.pressed = true
++	Input.parse_input_event(press)
++	await ticks(2)
++	press = press.duplicate()
++	press.pressed = false
++	Input.parse_input_event(press)
++	await ticks(1)
++
++func effects() -> Dictionary:
++	return {"pickups": scene.pickup_count, "watered": scene.water_successes,
++		"sounds": scene.water_sound_count, "clicks": scene.click_attempts,
++		"audio_playing": scene.water_sound.playing, "action": scene.last_action,
++		"phase": scene.phase, "age": scene.watering_age, "tile": scene.watering_tile,
++		"committed": scene.watering_committed, "position": scene.player.position,
++		"player_id": scene.player.get_instance_id(), "region_id": scene.region.get_instance_id()}
++
++func digest() -> Dictionary:
++	return {"care": scene.capture_care_state(), "actor_can": scene.player.can_equipped,
++		"effects": effects()}
++
++func reject_busy(label: String, snapshot: Dictionary) -> void:
++	var before := digest()
++	var result: int = scene.apply_care_state_for_test(snapshot)
++	record(label, result == ERR_BUSY and digest() == before, {"result": result, "phase": scene.phase})
++
++func _run() -> void:
++	root.size = Vector2i(1280, 800)
++	var user_path := ProjectSettings.globalize_path("user://").replace("\\", "/")
++	var profile_path := OS.get_environment("APPDATA").replace("\\", "/").trim_suffix("/") + "/"
++	var isolated_data := user_path.to_lower().begins_with(profile_path.to_lower()) and "/runtime-profile/Probe/" in profile_path
++	record("runtime_user_data_resolves_inside_isolated_profile", isolated_data, {"user_data": user_path})
++	if not isolated_data:
++		push_error("User-data isolation check failed; no gameplay instance started.")
++		quit(1)
++		return
++	await fresh_scene()
++	var dry: Dictionary = scene.capture_care_state()
++	record("capture_only_existing_two_business_fields", dry.size() == 2 and dry.can_equipped == false and dry.wet_tiles == [false, false, false, false, false, false])
++	var default_before := digest()
++	record("validate_valid_is_pure", scene.validate_care_state(dry) == OK and digest() == default_before)
++
++	record("fixture_walks_existing_home_farm_path", await enter_farm())
++	record("fixture_walks_to_existing_can", await walk(Region.CAN_POINT))
++	record("fixture_uses_normal_pickup_entry", scene.try_pickup())
++	record("fixture_walks_near_existing_tile", await walk(Vector2(480, 530)))
++	await begin_water(0)
++	await ticks(70)
++	var cared: Dictionary = scene.capture_care_state()
++	record("capture_after_normal_single_tile_watering", cared.can_equipped and cared.wet_tiles == [true, false, false, false, false, false] and scene.water_successes == 1)
++	var exported: Dictionary = scene.capture_care_state()
++	exported.wet_tiles[0] = false
++	exported.can_equipped = false
++	record("exported_snapshot_does_not_alias_live_state", scene.capture_care_state() == cared)
++
++	await fresh_scene()
++	record("fresh_instance_still_starts_unsaved", scene.capture_care_state() == dry)
++	var before_apply := effects()
++	record("valid_snapshot_applies_to_fresh_instance", scene.apply_care_state_for_test(cared) == OK and scene.capture_care_state() == cared and scene.player.can_equipped)
++	record("restore_no_action_audio_counter_or_position_side_effects", effects() == before_apply and not scene.water_sound.playing)
++	var different: Dictionary = {"can_equipped": false, "wet_tiles": [false, false, true, false, false, false]}
++	var incoming: Dictionary = different.duplicate(true)
++	var before_different_apply := effects()
++	var different_result: int = scene.apply_care_state_for_test(incoming)
++	record("different_valid_snapshot_replaces_tool_and_tiles", different_result == OK and scene.capture_care_state() == different and not scene.player.can_equipped, {"result": different_result})
++	record("different_restore_no_action_audio_counter_or_position_side_effects", effects() == before_different_apply and not scene.water_sound.playing)
++	incoming.wet_tiles[0] = true
++	incoming.wet_tiles[2] = false
++	incoming.can_equipped = true
++	record("applied_input_does_not_alias_live_state", scene.capture_care_state() == different and not scene.player.can_equipped)
++	var before_fixture_restore := effects()
++	var fixture_result: int = scene.apply_care_state_for_test(cared)
++	record("restore_original_fixture_after_different_snapshot", fixture_result == OK and scene.capture_care_state() == cared and scene.player.can_equipped and effects() == before_fixture_restore, {"result": fixture_result})
++	var repeat_before := digest()
++	record("repeat_restore_is_idempotent_without_replay", scene.apply_care_state_for_test(cared) == OK and digest() == repeat_before)
++
++	var invalids: Array = [
++		["not_dictionary", 42], ["null_snapshot", null],
++		["missing_tool", {"wet_tiles": [false, false, false, false, false, false]}],
++		["missing_tiles", {"can_equipped": true}],
++		["unexpected_field", {"can_equipped": true, "wet_tiles": [false, false, false, false, false, false], "day": 1}],
++		["tool_string", {"can_equipped": "true", "wet_tiles": [false, false, false, false, false, false]}],
++		["tool_integer", {"can_equipped": 1, "wet_tiles": [false, false, false, false, false, false]}],
++		["tiles_string", {"can_equipped": true, "wet_tiles": "wet"}],
++		["tiles_too_short", {"can_equipped": true, "wet_tiles": [false]}],
++		["tiles_too_long", {"can_equipped": true, "wet_tiles": [false, false, false, false, false, false, false]}],
++		["tile_string_late", {"can_equipped": false, "wet_tiles": [false, false, false, false, false, "wet"]}],
++		["tile_integer_late", {"can_equipped": false, "wet_tiles": [false, false, false, false, false, 1]}],
++		["tile_null_late", {"can_equipped": false, "wet_tiles": [false, false, false, false, false, null]}]
++	]
++	for item: Array in invalids:
++		var before := digest()
++		var validated: int = scene.validate_care_state(item[1])
++		var applied: int = scene.apply_care_state_for_test(item[1])
++		record("invalid_" + item[0] + "_rejects_atomically", validated == ERR_INVALID_DATA and applied == ERR_INVALID_DATA and digest() == before)
++
++	var unready := Main.new()
++	var unready_before: Dictionary = unready.capture_care_state()
++	record("uninitialized_target_cannot_partially_apply", unready.apply_care_state_for_test(cared) != OK and unready.capture_care_state() == unready_before)
++	unready.free()
++	var without_actor := Main.new()
++	without_actor.phase = "idle"
++	without_actor.watering_age = -1.0
++	without_actor.player = null
++	var without_actor_before: Dictionary = without_actor.capture_care_state()
++	var without_actor_result: int = without_actor.apply_care_state_for_test(cared)
++	record("idle_target_without_actor_rejects_unconfigured_atomically", without_actor.phase == "idle" and without_actor.watering_age < 0 and not is_instance_valid(without_actor.player) and without_actor_result == ERR_UNCONFIGURED and without_actor.capture_care_state() == without_actor_before, {"result": without_actor_result})
++	without_actor.free()
++	record("restored_state_crosses_to_new_farm_scene", await enter_farm())
++	record("restored_tool_and_plot_feed_existing_scene", scene.capture_care_state() == cared and scene.player.can_equipped and scene.region.session == scene and scene.region.session.wet_tiles[0])
++	record("restored_scene_can_approach_next_tile", await walk(Vector2(480, 530)))
++	await begin_water(3)
++	record("normal_watering_starts_after_restore", scene.watering_age >= 0 and scene.watering_tile == 3)
++	reject_busy("pour_before_landing_restore_rejected_without_mutation", dry)
++	await ticks(22)
++	record("original_pour_commits_its_original_tile", scene.wet_tiles[0] and scene.wet_tiles[3] and scene.water_successes == 1)
++	reject_busy("pour_after_landing_restore_rejected_without_mutation", dry)
++	await ticks(45)
++	var mixed: Dictionary = scene.capture_care_state()
++	record("pour_finishes_without_queued_restore", mixed.can_equipped and mixed.wet_tiles == [true, false, false, true, false, false] and scene.watering_age < 0)
++
++	record("walks_existing_return_path", await route([Region.CAN_POINT, Region.FARM_ARRIVAL]))
++	scene.player.driven = true
++	scene.player.drive_vector = Vector2.UP
++	var phases: Array[String] = []
++	for i in 350:
++		await ticks(1)
++		if scene.phase == "fade_out":
++			break
++	scene.player.drive_vector = Vector2.ZERO
++	record("real_transition_enters_fade_out", scene.phase == "fade_out")
++	reject_busy("real_fade_out_restore_rejected_without_mutation", dry)
++	phases.append(scene.phase)
++	for i in 180:
++		await ticks(1)
++		if scene.phase == "fade_in":
++			break
++	record("real_transition_enters_fade_in", scene.phase == "fade_in")
++	reject_busy("real_fade_in_restore_rejected_without_mutation", dry)
++	phases.append(scene.phase)
++	await wait_idle()
++	record("transition_keeps_care_after_rejected_restore", scene.region.region_id == "courtyard" and scene.capture_care_state() == mixed)
++	scene.request_reset()
++	reject_busy("reset_phase_restore_rejected_without_mutation", dry)
++	await wait_idle()
++	record("R_semantics_keep_imported_and_later_care", scene.capture_care_state() == mixed and scene.player.can_equipped)
++	scene.restart_session()
++	await wait_idle()
++	record("F5_semantics_clear_imported_care", scene.capture_care_state() == dry and not scene.player.can_equipped)
++	await fresh_scene()
++	record("new_session_never_automatically_restores_snapshot", scene.capture_care_state() == dry and scene.pickup_count == 0 and scene.water_successes == 0 and scene.water_sound_count == 0)
++
++	var hashes := {}
++	for path in ["scripts/main.gd", "tests/care_state_boundary_test.gd", "tests/run_tests.gd", "tools/run_state_probe.ps1"]:
++		hashes[path] = FileAccess.get_sha256("res://" + path)
++	var passed := true
++	for check in checks:
++		passed = passed and check.passed
++	var report := {"prototype": "S1 V08 memory care-state boundary probe",
++		"engine": Engine.get_version_info().string, "passed": passed, "checks": checks,
++		"source_sha256": hashes, "observed_transition_phases": phases,
++		"runtime_paths": {"user_data": user_path, "appdata": OS.get_environment("APPDATA"), "localappdata": OS.get_environment("LOCALAPPDATA"), "temp": OS.get_environment("TEMP"), "tmp": OS.get_environment("TMP")},
++		"method": "Headless actual V08 scenes; normal fixture walking/pickup/watering; explicit memory-only API calls; no GUI, disk game save or new agriculture rules"}
++	var file := FileAccess.open("res://evidence/care-state-boundary-tests.json", FileAccess.WRITE)
++	file.store_string(JSON.stringify(report, "  "))
++	file.close()
++	print("CARE STATE RESULT: %s (%d checks)" % ["PASS" if passed else "FAIL", checks.size()])
++	quit(0 if passed else 1)
+diff --git a/tools/run_state_probe.ps1 b/tools/run_state_probe.ps1
+new file mode 100644
+--- /dev/null
++++ b/tools/run_state_probe.ps1
+@@ -0,0 +1,47 @@
++param(
++    [ValidateSet('Import','Probe','Regression')][string]$Mode = 'Probe',
++    [string]$Godot = 'D:\godot\Godot_v4.7.2-stable_win64.exe'
++)
++$ErrorActionPreference = 'Stop'
++$project = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
++$taskRoot = Split-Path -Parent $project
++$stableTemp = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'AppData\Local\Temp'))
++$prefix = $stableTemp.TrimEnd('\') + '\'
++if (-not $taskRoot.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)) { throw 'Probe runner is allowed only in a certified temporary copy.' }
++$marker = Join-Path $taskRoot 'proof\source-before.json'
++if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) { throw 'Missing temporary-copy baseline marker; nothing started.' }
++$baseline = Get-Content -LiteralPath $marker -Raw -Encoding UTF8 | ConvertFrom-Json
++if ([IO.Path]::GetFullPath($baseline.isolated_project) -ne $project -or [IO.Path]::GetFullPath($baseline.original_project) -eq $project) { throw 'Project identity check failed; nothing started.' }
++if (-not (Test-Path -LiteralPath $Godot -PathType Leaf)) { throw 'Installed Godot not found; no software will be installed.' }
++$previousAppData = $env:APPDATA
++$previousLocalAppData = $env:LOCALAPPDATA
++$previousTemp = $env:TEMP
++$previousTmp = $env:TMP
++$started = [DateTime]::UtcNow
++try {
++    $profile = Join-Path $taskRoot ('runtime-profile\' + $Mode)
++    $env:APPDATA = Join-Path $profile 'Roaming'
++    $env:LOCALAPPDATA = Join-Path $profile 'Local'
++    $env:TEMP = Join-Path $profile 'Temp'
++    $env:TMP = $env:TEMP
++    New-Item -ItemType Directory -Force -Path $env:APPDATA,$env:LOCALAPPDATA,$env:TEMP,(Join-Path $project 'evidence') | Out-Null
++    $log = Join-Path $taskRoot ('proof\' + $Mode.ToLowerInvariant() + '.log')
++    $arguments = @('--headless','--audio-driver','Dummy','--path',$project,'--log-file',$log)
++    if ($Mode -eq 'Import') { $arguments += @('--editor','--import','--quit') }
++    else {
++        $scriptPath = if ($Mode -eq 'Probe') { 'res://tests/care_state_boundary_test.gd' } else { 'res://tests/run_tests.gd' }
++        $arguments += @('--fixed-fps','60','--script',$scriptPath)
++    }
++    $quoted = $arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }
++    $engine = Start-Process -FilePath $Godot -ArgumentList $quoted -WorkingDirectory $project -WindowStyle Hidden -Wait -PassThru
++    $receipt = @{ mode=$Mode; engine_exit_code=$engine.ExitCode; project=$project; log=$log; appdata=$env:APPDATA; localappdata=$env:LOCALAPPDATA; temp=$env:TEMP; started_utc=$started.ToString('o'); finished_utc=[DateTime]::UtcNow.ToString('o'); audio_driver='Dummy'; headless=$true }
++    $receipt | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $taskRoot ('proof\' + $Mode.ToLowerInvariant() + '-receipt.json')) -Encoding UTF8
++    Write-Output ($Mode + ': engine exit ' + $engine.ExitCode)
++    if ($engine.ExitCode -ne 0) { throw ('Godot failed. See ' + $log) }
++}
++finally {
++    $env:APPDATA = $previousAppData
++    $env:LOCALAPPDATA = $previousLocalAppData
++    $env:TEMP = $previousTemp
++    $env:TMP = $previousTmp
++}

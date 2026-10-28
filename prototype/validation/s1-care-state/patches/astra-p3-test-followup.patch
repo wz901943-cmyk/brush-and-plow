@@ -1,0 +1,44 @@
+diff --git a/tests/care_state_boundary_test.gd b/tests/care_state_boundary_test.gd
+--- a/tests/care_state_boundary_test.gd
++++ b/tests/care_state_boundary_test.gd
+@@ -134,12 +134,19 @@
+ 	var before_apply := effects()
+ 	record("valid_snapshot_applies_to_fresh_instance", scene.apply_care_state_for_test(cared) == OK and scene.capture_care_state() == cared and scene.player.can_equipped)
+ 	record("restore_no_action_audio_counter_or_position_side_effects", effects() == before_apply and not scene.water_sound.playing)
+-	var incoming: Dictionary = cared.duplicate(true)
+-	scene.apply_care_state_for_test(incoming)
+-	incoming.wet_tiles[0] = false
+-	incoming.wet_tiles[2] = true
+-	incoming.can_equipped = false
+-	record("applied_input_does_not_alias_live_state", scene.capture_care_state() == cared and scene.player.can_equipped)
++	var different: Dictionary = {"can_equipped": false, "wet_tiles": [false, false, true, false, false, false]}
++	var incoming: Dictionary = different.duplicate(true)
++	var before_different_apply := effects()
++	var different_result: int = scene.apply_care_state_for_test(incoming)
++	record("different_valid_snapshot_replaces_tool_and_tiles", different_result == OK and scene.capture_care_state() == different and not scene.player.can_equipped, {"result": different_result})
++	record("different_restore_no_action_audio_counter_or_position_side_effects", effects() == before_different_apply and not scene.water_sound.playing)
++	incoming.wet_tiles[0] = true
++	incoming.wet_tiles[2] = false
++	incoming.can_equipped = true
++	record("applied_input_does_not_alias_live_state", scene.capture_care_state() == different and not scene.player.can_equipped)
++	var before_fixture_restore := effects()
++	var fixture_result: int = scene.apply_care_state_for_test(cared)
++	record("restore_original_fixture_after_different_snapshot", fixture_result == OK and scene.capture_care_state() == cared and scene.player.can_equipped and effects() == before_fixture_restore, {"result": fixture_result})
+ 	var repeat_before := digest()
+ 	record("repeat_restore_is_idempotent_without_replay", scene.apply_care_state_for_test(cared) == OK and digest() == repeat_before)
+ 
+@@ -167,6 +174,14 @@
+ 	var unready_before: Dictionary = unready.capture_care_state()
+ 	record("uninitialized_target_cannot_partially_apply", unready.apply_care_state_for_test(cared) != OK and unready.capture_care_state() == unready_before)
+ 	unready.free()
++	var without_actor := Main.new()
++	without_actor.phase = "idle"
++	without_actor.watering_age = -1.0
++	without_actor.player = null
++	var without_actor_before: Dictionary = without_actor.capture_care_state()
++	var without_actor_result: int = without_actor.apply_care_state_for_test(cared)
++	record("idle_target_without_actor_rejects_unconfigured_atomically", without_actor.phase == "idle" and without_actor.watering_age < 0 and not is_instance_valid(without_actor.player) and without_actor_result == ERR_UNCONFIGURED and without_actor.capture_care_state() == without_actor_before, {"result": without_actor_result})
++	without_actor.free()
+ 	record("restored_state_crosses_to_new_farm_scene", await enter_farm())
+ 	record("restored_tool_and_plot_feed_existing_scene", scene.capture_care_state() == cared and scene.player.can_equipped and scene.region.session == scene and scene.region.session.wet_tiles[0])
+ 	record("restored_scene_can_approach_next_tile", await walk(Vector2(480, 530)))

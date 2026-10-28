@@ -1,0 +1,12 @@
+S1 minimal log extract; full logs remain local and are not published.
+Engine: 4.7.2.stable.official.ed1daf0bf
+Initial Import: exit 0 (not rerun for the later test-only P3 followup).
+PASS different_valid_snapshot_replaces_tool_and_tiles {"result":0}
+PASS different_restore_no_action_audio_counter_or_position_side_effects {}
+PASS applied_input_does_not_alias_live_state {}
+PASS restore_original_fixture_after_different_snapshot {"result":0}
+PASS idle_target_without_actor_rejects_unconfigured_atomically {"result":3}
+CARE STATE RESULT: PASS (50 checks)
+Probe engine exit: 0
+V08 RESULT: PASS (102 checks, 10 transitions)
+Regression engine exit: 0

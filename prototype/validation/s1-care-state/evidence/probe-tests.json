@@ -1,0 +1,298 @@
+{
+  "checks": [
+    {
+      "details": {
+        "user_data": "[TASK_ROOT]/runtime-profile/Probe/Roaming/Godot/app_userdata/[APPLICATION_NAME]/"
+      },
+      "passed": true,
+      "test": "runtime_user_data_resolves_inside_isolated_profile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "capture_only_existing_two_business_fields"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "validate_valid_is_pure"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixture_walks_existing_home_farm_path"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixture_walks_to_existing_can"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixture_uses_normal_pickup_entry"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixture_walks_near_existing_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "capture_after_normal_single_tile_watering"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "exported_snapshot_does_not_alias_live_state"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fresh_instance_still_starts_unsaved"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "valid_snapshot_applies_to_fresh_instance"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "restore_no_action_audio_counter_or_position_side_effects"
+    },
+    {
+      "details": {
+        "result": 0
+      },
+      "passed": true,
+      "test": "different_valid_snapshot_replaces_tool_and_tiles"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "different_restore_no_action_audio_counter_or_position_side_effects"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "applied_input_does_not_alias_live_state"
+    },
+    {
+      "details": {
+        "result": 0
+      },
+      "passed": true,
+      "test": "restore_original_fixture_after_different_snapshot"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "repeat_restore_is_idempotent_without_replay"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_not_dictionary_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_null_snapshot_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_missing_tool_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_missing_tiles_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_unexpected_field_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tool_string_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tool_integer_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tiles_string_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tiles_too_short_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tiles_too_long_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tile_string_late_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tile_integer_late_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "invalid_tile_null_late_rejects_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "uninitialized_target_cannot_partially_apply"
+    },
+    {
+      "details": {
+        "result": 3
+      },
+      "passed": true,
+      "test": "idle_target_without_actor_rejects_unconfigured_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "restored_state_crosses_to_new_farm_scene"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "restored_tool_and_plot_feed_existing_scene"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "restored_scene_can_approach_next_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "normal_watering_starts_after_restore"
+    },
+    {
+      "details": {
+        "phase": "idle",
+        "result": 44
+      },
+      "passed": true,
+      "test": "pour_before_landing_restore_rejected_without_mutation"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "original_pour_commits_its_original_tile"
+    },
+    {
+      "details": {
+        "phase": "idle",
+        "result": 44
+      },
+      "passed": true,
+      "test": "pour_after_landing_restore_rejected_without_mutation"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "pour_finishes_without_queued_restore"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "walks_existing_return_path"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "real_transition_enters_fade_out"
+    },
+    {
+      "details": {
+        "phase": "fade_out",
+        "result": 44
+      },
+      "passed": true,
+      "test": "real_fade_out_restore_rejected_without_mutation"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "real_transition_enters_fade_in"
+    },
+    {
+      "details": {
+        "phase": "fade_in",
+        "result": 44
+      },
+      "passed": true,
+      "test": "real_fade_in_restore_rejected_without_mutation"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "transition_keeps_care_after_rejected_restore"
+    },
+    {
+      "details": {
+        "phase": "resetting",
+        "result": 44
+      },
+      "passed": true,
+      "test": "reset_phase_restore_rejected_without_mutation"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "R_semantics_keep_imported_and_later_care"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "F5_semantics_clear_imported_care"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "new_session_never_automatically_restores_snapshot"
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "method": "Headless actual V08 scenes; normal fixture walking/pickup/watering; explicit memory-only API calls; no GUI, disk game save or new agriculture rules",
+  "observed_transition_phases": [
+    "fade_out",
+    "fade_in"
+  ],
+  "passed": true,
+  "prototype": "S1 V08 memory care-state boundary probe",
+  "runtime_paths": {
+    "appdata": "[TASK_ROOT]\\runtime-profile\\Probe\\Roaming",
+    "localappdata": "[TASK_ROOT]\\runtime-profile\\Probe\\Local",
+    "temp": "[TASK_ROOT]\\runtime-profile\\Probe\\Temp",
+    "tmp": "[TASK_ROOT]\\runtime-profile\\Probe\\Temp",
+    "user_data": "[TASK_ROOT]/runtime-profile/Probe/Roaming/Godot/app_userdata/[APPLICATION_NAME]/"
+  },
+  "source_sha256": {
+    "scripts/main.gd": "168739f076e02d4269e6c9c1e9c607ff9e2a6bc409ee824b555d2ae3e82a9f37",
+    "tests/care_state_boundary_test.gd": "76b6a22500a00f7e72b17737c8ad94c831e57a10393acab6312ef8af70b6be11",
+    "tests/run_tests.gd": "13a97eec45866eea18d4a06552f17618b4114f5cf6d05ab0cfe9d5a20539d71d",
+    "tools/run_state_probe.ps1": "cde3052658013c53f3c5ba6db88eabcbc1b5fadf3bf175fec3a63f2390a6678c"
+  }
+}

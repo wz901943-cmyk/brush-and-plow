@@ -1,0 +1,111 @@
+{
+  "schema": "s1-care-state-evidence-v1",
+  "prepared_utc": "2026-10-28T13:14:58.944573+00:00",
+  "delivery": "Patches, exact baseline/source hashes and redacted evidence only; not a self-contained runnable prototype.",
+  "publication_base_main": "6dd371211739bd6cbf536673d2ab129cc65def24",
+  "implementation": "Only capture_care_state / validate_care_state / apply_care_state_for_test for existing can_equipped + wet_tiles; no normal-gameplay restore call, disk-save format, new agriculture state or S2 scope.",
+  "engine_full_version": "4.7.2.stable.official.ed1daf0bf",
+  "engine_executable_filename": "Godot_v4.7.2-stable_win64.exe",
+  "final_probe": {
+    "passed": true,
+    "checks": 50,
+    "report": "evidence/probe-tests.json"
+  },
+  "final_regression": {
+    "passed": true,
+    "checks": 102,
+    "transitions_completed": 10,
+    "report": "evidence/regression-tests.json"
+  },
+  "source_sha256": {
+    "scripts/main.gd": "168739f076e02d4269e6c9c1e9c607ff9e2a6bc409ee824b555d2ae3e82a9f37",
+    "tests/care_state_boundary_test.gd": "76b6a22500a00f7e72b17737c8ad94c831e57a10393acab6312ef8af70b6be11",
+    "tests/run_tests.gd": "13a97eec45866eea18d4a06552f17618b4114f5cf6d05ab0cfe9d5a20539d71d",
+    "tools/run_state_probe.ps1": "cde3052658013c53f3c5ba6db88eabcbc1b5fadf3bf175fec3a63f2390a6678c"
+  },
+  "patch_sha256": {
+    "care-state.forward.patch": "ee7eb6fd04baa1a2619dfc799ba0c127e79f1826160aa7d7d7c83b4a136a62dc",
+    "care-state.rollback.patch": "88cb48c3d3b073e4afea166ec0475d8dd02202ddf966a177d95ef2741a7fbf6b",
+    "astra-p3-test-followup.patch": "d45b8b4fe987ff0c40cfa640ccf39caeb2cab2b20a44bb9a1356866bdb3db8b8"
+  },
+  "executed_modes": {
+    "initial_import": {
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\Import\\Local",
+      "headless": true,
+      "project": "[TASK_ROOT]\\project",
+      "audio_driver": "Dummy",
+      "mode": "Import",
+      "engine_exit_code": 0,
+      "started_utc": "2026-10-28T12:36:58.3294165Z",
+      "temp": "[TASK_ROOT]\\runtime-profile\\Import\\Temp",
+      "log": "[TASK_ROOT]\\proof\\import.log",
+      "finished_utc": "2026-10-28T12:37:04.7507861Z",
+      "appdata": "[TASK_ROOT]\\runtime-profile\\Import\\Roaming"
+    },
+    "after_p3_followup_probe": {
+      "mode": "Probe",
+      "engine_exit_code": 0,
+      "temp": "[TASK_ROOT]\\runtime-profile\\Probe\\Temp",
+      "project": "[TASK_ROOT]\\project",
+      "headless": true,
+      "log": "[TASK_ROOT]\\proof\\probe.log",
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\Probe\\Local",
+      "audio_driver": "Dummy",
+      "started_utc": "2026-10-28T12:58:35.0121607Z",
+      "appdata": "[TASK_ROOT]\\runtime-profile\\Probe\\Roaming",
+      "finished_utc": "2026-10-28T12:58:36.0241397Z"
+    },
+    "after_p3_followup_regression": {
+      "audio_driver": "Dummy",
+      "headless": true,
+      "log": "[TASK_ROOT]\\proof\\regression.log",
+      "temp": "[TASK_ROOT]\\runtime-profile\\Regression\\Temp",
+      "started_utc": "2026-10-28T12:58:56.5242715Z",
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\Regression\\Local",
+      "mode": "Regression",
+      "appdata": "[TASK_ROOT]\\runtime-profile\\Regression\\Roaming",
+      "project": "[TASK_ROOT]\\project",
+      "engine_exit_code": 0,
+      "finished_utc": "2026-10-28T12:58:58.8147071Z"
+    }
+  },
+  "isolation": {
+    "original_v08_source_files_unchanged": 60,
+    "source_sets_and_sha256_before_after_equal": true,
+    "runtime_user_data_confirmed_inside_task_profile": true,
+    "appdata_localappdata_temp_tmp_redirected": true,
+    "original_game_not_started": true,
+    "no_existing_game_save_loaded_or_written": true
+  },
+  "independent_review": {
+    "reviewer": "Astra (independent review coordinated outside GitHub)",
+    "scope": "Limited S1 memory-state boundary change and its evidence",
+    "initial_outcome": "No blocking implementation defect; two P3 test-coverage weaknesses",
+    "followup": "Both P3 items closed after exact unconfigured-actor check and genuinely different valid-snapshot/aliasing check; no new blocker reported.",
+    "implementation_unchanged_during_test_followup": true,
+    "historical_46_check_report_is_not_the_final_result": true,
+    "not_a_github_pr_approval_or_branch_protection_waiver": true
+  },
+  "not_run": [
+    "Native GUI/window/input/fullscreen/DPI/auditory review for this change",
+    "Disk game save/load, crash recovery, migration",
+    "Growth, harvest, inventory, calendar/season/new agriculture rules",
+    "Fresh-clone self-contained replay/CI (external V08 baseline and assets are intentionally absent)"
+  ],
+  "redaction": {
+    "rules": [
+      "Task, baseline and publication absolute paths replaced by role placeholders.",
+      "Runtime app-data application name replaced by [APPLICATION_NAME].",
+      "No raw console logs, personal paths, credentials, conversation transcripts or downloaded archives published.",
+      "Reviewed patch bytes are unchanged; its configurable engine default directory is code configuration, not a personal identity."
+    ],
+    "private_original_records_sha256": {
+      "care-state-boundary-tests.json": "9f184b4dfa05a188af288df70e9f80f639bea762ca23466cc0f28bc38b731bae",
+      "behavior-tests.json": "a8ca59154864dc0c096335a353412046d52ba3f2a9c31b11880477e52fae09d2",
+      "probe.log": "ca38ec1b220e88d5fdbd2ea803d34273d59076745a5fc2f43b316c2d00968c7a",
+      "regression.log": "206f6bd7926fb348b3b6a24bd23ecee9809b753aa43143e457f1088d836cd58c",
+      "source-before.json": "cd5ab699b38874d4dada0e345c0ceeee79c2a3765f464ba4781012b24ff6d9ba",
+      "source-after.json": "4f7209fc31325e206a910ae7ae053dfb01df75a5dce897a061ef76198fe829b9"
+    }
+  }
+}

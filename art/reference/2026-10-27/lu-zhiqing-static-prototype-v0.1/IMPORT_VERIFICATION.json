@@ -1,0 +1,32 @@
+{
+  "package_filename": "lu-zhiqing-static-prototype-package-v0.1.zip",
+  "package_sha256": "b49760227c0c1586ebe1205fa6b705e206ed5a888a835bf394e93dc96a8090ed",
+  "manifest_verified_files": {
+    "README.txt": "f1ddb0d5b63a452a7caab4251d98fe50c06b1b6fe0eed2442830f293424226bb",
+    "lu-zhiqing-camera-comparison-v0.3.png": "72768c9ac26c50419c1556328c6911a7d94f0ed0f7277cce389ad43825fbdc6c",
+    "lu-zhiqing-pink-skirt-v0.4.png": "4877fba5369c8ba421b85e9335530959b5540c9f927460f3b9f23faa2aeb22dd",
+    "lu-zhiqing-static-v0.1.png": "52c6f18b4a3aaa0026442b6fa9e9a029dc75596213c5719f43b6aa8a74c06472"
+  },
+  "image_mode": "RGBA",
+  "image_size": [
+    1024,
+    1536
+  ],
+  "alpha_extrema": [
+    0,
+    254
+  ],
+  "nonzero_bbox": [
+    181,
+    21,
+    994,
+    1512
+  ],
+  "alpha128_bbox": [
+    234,
+    36,
+    806,
+    1425
+  ],
+  "original_zip_preserved": true
+}

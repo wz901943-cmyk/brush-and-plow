@@ -1,0 +1,219 @@
+{
+  "checks": [
+    {
+      "name": "unconfigured_batch_rejected",
+      "passed": true
+    },
+    {
+      "name": "unmatched_end_rejected",
+      "passed": true
+    },
+    {
+      "name": "batch_starts",
+      "passed": true
+    },
+    {
+      "name": "nested_batch_rejected",
+      "passed": true
+    },
+    {
+      "name": "batch_holds_notifications_not_state",
+      "passed": true
+    },
+    {
+      "name": "batch_emits_once_after_commit",
+      "passed": true
+    },
+    {
+      "name": "failed_batch_change_has_no_event",
+      "passed": true
+    },
+    {
+      "name": "invalid_inventory_rejected",
+      "passed": true
+    },
+    {
+      "name": "unconfigured_operation_rejected",
+      "passed": true
+    },
+    {
+      "name": "unconfigured_map_registration_rejected",
+      "passed": true
+    },
+    {
+      "name": "configure_inventory",
+      "passed": true
+    },
+    {
+      "name": "cannot_replace_inventory",
+      "passed": true
+    },
+    {
+      "name": "empty_map_id_rejected",
+      "passed": true
+    },
+    {
+      "name": "zero_cell_size_rejected",
+      "passed": true
+    },
+    {
+      "name": "empty_dimensions_rejected",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_range_rejected",
+      "passed": true
+    },
+    {
+      "name": "out_of_map_blocker_rejects_registration",
+      "passed": true
+    },
+    {
+      "name": "register_map",
+      "passed": true
+    },
+    {
+      "name": "duplicate_map_rejected",
+      "passed": true
+    },
+    {
+      "name": "second_map_has_independent_transform",
+      "passed": true
+    },
+    {
+      "name": "unknown_map_rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid_map_view_is_empty",
+      "passed": true
+    },
+    {
+      "name": "default_plot_has_combined_fields",
+      "passed": true
+    },
+    {
+      "name": "no_automatic_tool",
+      "passed": true
+    },
+    {
+      "name": "empty_slot_rejected",
+      "passed": true
+    },
+    {
+      "name": "unsupported_material_rejected",
+      "passed": true
+    },
+    {
+      "name": "negative_and_upper_boundary_rejected",
+      "passed": true
+    },
+    {
+      "name": "blocker_rejected",
+      "passed": true
+    },
+    {
+      "name": "range_slightly_outside_rejected",
+      "passed": true
+    },
+    {
+      "name": "diagonal_uses_euclidean_range",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_feet_rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid_targets_preserve_all_state",
+      "passed": true
+    },
+    {
+      "name": "range_exact_boundary_allowed",
+      "passed": true
+    },
+    {
+      "name": "till_succeeds_without_consuming_tool",
+      "passed": true
+    },
+    {
+      "name": "repeat_till_rejected",
+      "passed": true
+    },
+    {
+      "name": "water_raw_ground_rejected",
+      "passed": true
+    },
+    {
+      "name": "plant_raw_ground_preserves_seed",
+      "passed": true
+    },
+    {
+      "name": "can_water_empty_tilled_plot",
+      "passed": true
+    },
+    {
+      "name": "repeat_water_rejected",
+      "passed": true
+    },
+    {
+      "name": "plant_commits_seed_and_plot",
+      "passed": true
+    },
+    {
+      "name": "both_observers_see_combined_committed_state",
+      "passed": true
+    },
+    {
+      "name": "synchronous_reentry_rejected",
+      "passed": true
+    },
+    {
+      "name": "plant_preserves_preexisting_water",
+      "passed": true
+    },
+    {
+      "name": "repeat_plant_has_no_consumption_or_events",
+      "passed": true
+    },
+    {
+      "name": "same_coordinates_do_not_alias_maps",
+      "passed": true
+    },
+    {
+      "name": "map_world_transform_applies_to_range",
+      "passed": true
+    },
+    {
+      "name": "water_after_plant_keeps_seed",
+      "passed": true
+    },
+    {
+      "name": "plot_read_views_are_detached",
+      "passed": true
+    },
+    {
+      "name": "map_configuration_copies_blockers",
+      "passed": true
+    },
+    {
+      "name": "external_inventory_batch_rejects_operation",
+      "passed": true
+    },
+    {
+      "name": "exhausted_seed_cannot_change_plot",
+      "passed": true
+    },
+    {
+      "name": "last_seed_consumed_once_no_auto_switch",
+      "passed": true
+    },
+    {
+      "name": "next_attempt_after_last_seed_is_rejected",
+      "passed": true
+    }
+  ],
+  "count": 53,
+  "failures": 0,
+  "result": "PASS"
+}

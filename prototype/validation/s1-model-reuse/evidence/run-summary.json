@@ -1,0 +1,194 @@
+{
+  "schema": "s1-model-reuse-evidence-v1",
+  "prepared_utc": "2026-10-28T15:04:28.582266+00:00",
+  "publication_base_main": "b741179601e1d3f03f4e88fc13359aca6e5b3213",
+  "scope": "Reviewed adaptation patches, frozen source hashes and redacted technical evidence only; no standalone playable farming implementation.",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "test_results": {
+    "legacy_items": {
+      "passed": true,
+      "checks": 58
+    },
+    "legacy_farm": {
+      "passed": true,
+      "checks": 53
+    },
+    "adapter": {
+      "passed": true,
+      "checks": 75
+    },
+    "v08_regression": {
+      "passed": true,
+      "checks": 102
+    }
+  },
+  "v08_regression_transitions": 10,
+  "legacy_item_operation_sequence": 250,
+  "executable_hashes": {
+    "scripts/actor.gd": "b155e9bc10712f4c4aef81e5b462fa3cec2a387e56951ce7433a6592d2b5d8e7",
+    "scripts/geometry.gd": "d175d2e456995508919800325157742be93ad3800571ebacc0b14f3a1ed1029a",
+    "scripts/main.gd": "6cc8745d9254a25e33d67bd191a16ba944d239af137d2adc9d380c03e957b0c3",
+    "scripts/model/farm_model.gd": "51bf1fc5ee5ec6878956426de2e1766db4dd76d9577a4d02c226521707f150cb",
+    "scripts/model/inventory.gd": "a02e82bfec77d504f8fbf0836c21763d3ba484edb25440098cb94a996b09338a",
+    "scripts/model/item_catalog.gd": "b2043a31656aaf433a547af3368288dc5a689722ac9f3929ce41ac6b2068890e",
+    "scripts/model/item_definition.gd": "ddbcb70776e06829198af500db24c8cc6a409ed929280c90685d636040690180",
+    "scripts/region.gd": "81f71b472d614bfb0f60275728d040fa4c4dba6d21685dcd4303a54b14d0b20a",
+    "tests/farm_model_test.gd": "249e70350f6f009afd5bfd98cc7edaa1d337d286f184f9e49838064093d485b2",
+    "tests/item_model_test.gd": "babe2abed660a43f83226432cb1a2a8ac5c3a0b4e302cedbdc806c812c67555f",
+    "tests/reuse_adapter_test.gd": "bbfd515a24f32050356055b227deba95ecf24b2fa8c19a30dc8a941088a1b653",
+    "tests/reuse_model_adapter.gd": "6e025537a5543ed3abf6e394421e9c45f6af409cf67fdfee4b5639e14d812f24",
+    "tests/run_tests.gd": "13a97eec45866eea18d4a06552f17618b4114f5cf6d05ab0cfe9d5a20539d71d",
+    "tools/run_reuse_probe.ps1": "ee6dacdb706971505d535ae9028623ee2332239de5fc7a32e9dc01bfc53f5869"
+  },
+  "patch_sha256": {
+    "model-reuse.forward.patch": "3b8671c1752f5e617f411b0fcf1cdab9ed60beddfec624a1f3ba2a76659d9b34",
+    "model-reuse.rollback.patch": "ac40f779dab1c877345fdc78897a356be5e200cd67c9cafd9eedec6439d7a3f9",
+    "astra-p3-test-followup.patch": "1fd3db29d75ccb0f6dd6ba3a1ec44081d90c15224f2c4eeddb7a43102f9a32f2"
+  },
+  "final_mode_receipts": {
+    "import": {
+      "temp": "[TASK_ROOT]\\runtime-profile\\Import\\Temp",
+      "log": "[TASK_ROOT]\\proof\\import.log",
+      "mode": "Import",
+      "project": "[TASK_ROOT]\\project",
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\Import\\Local",
+      "started_utc": "2026-10-28T14:01:22.6085091Z",
+      "appdata": "[TASK_ROOT]\\runtime-profile\\Import\\Roaming",
+      "headless": true,
+      "engine_exit_code": 0,
+      "audio_driver": "Dummy",
+      "finished_utc": "2026-10-28T14:01:27.8817184Z"
+    },
+    "legacyitems": {
+      "appdata": "[TASK_ROOT]\\runtime-profile\\LegacyItems\\Roaming",
+      "engine_exit_code": 0,
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\LegacyItems\\Local",
+      "log": "[TASK_ROOT]\\proof\\legacyitems.log",
+      "temp": "[TASK_ROOT]\\runtime-profile\\LegacyItems\\Temp",
+      "headless": true,
+      "audio_driver": "Dummy",
+      "project": "[TASK_ROOT]\\project",
+      "mode": "LegacyItems",
+      "started_utc": "2026-10-28T14:37:21.6401993Z",
+      "finished_utc": "2026-10-28T14:37:22.1004761Z"
+    },
+    "legacyfarm": {
+      "appdata": "[TASK_ROOT]\\runtime-profile\\LegacyFarm\\Roaming",
+      "engine_exit_code": 0,
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\LegacyFarm\\Local",
+      "log": "[TASK_ROOT]\\proof\\legacyfarm.log",
+      "temp": "[TASK_ROOT]\\runtime-profile\\LegacyFarm\\Temp",
+      "headless": true,
+      "audio_driver": "Dummy",
+      "project": "[TASK_ROOT]\\project",
+      "mode": "LegacyFarm",
+      "started_utc": "2026-10-28T14:37:22.1472244Z",
+      "finished_utc": "2026-10-28T14:37:22.4904109Z"
+    },
+    "adapter": {
+      "appdata": "[TASK_ROOT]\\runtime-profile\\Adapter\\Roaming",
+      "engine_exit_code": 0,
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\Adapter\\Local",
+      "log": "[TASK_ROOT]\\proof\\adapter.log",
+      "temp": "[TASK_ROOT]\\runtime-profile\\Adapter\\Temp",
+      "headless": true,
+      "audio_driver": "Dummy",
+      "project": "[TASK_ROOT]\\project",
+      "mode": "Adapter",
+      "started_utc": "2026-10-28T14:37:22.5125142Z",
+      "finished_utc": "2026-10-28T14:37:23.5023814Z"
+    },
+    "regression": {
+      "appdata": "[TASK_ROOT]\\runtime-profile\\Regression\\Roaming",
+      "engine_exit_code": 0,
+      "localappdata": "[TASK_ROOT]\\runtime-profile\\Regression\\Local",
+      "log": "[TASK_ROOT]\\proof\\regression.log",
+      "temp": "[TASK_ROOT]\\runtime-profile\\Regression\\Temp",
+      "headless": true,
+      "audio_driver": "Dummy",
+      "project": "[TASK_ROOT]\\project",
+      "mode": "Regression",
+      "started_utc": "2026-10-28T14:37:23.5197583Z",
+      "finished_utc": "2026-10-28T14:37:25.8007248Z"
+    }
+  },
+  "initial_import_note": "Initial import exit 0; not rerun for test-only P3 additions. All four final script groups were actually rerun.",
+  "independent_review": {
+    "reviewer": "Astra, outside GitHub PR review",
+    "initial_result": "Limited S1 frozen-input reuse conclusion accepted; two P3 test gaps.",
+    "limited_re_review": "Both P3 gaps closed; no new code/test blocker, limited frozen-input conclusion accepted for publication.",
+    "p3_checks": {
+      "late_duplicate_farm_restore_rejects_target_other_map_and_inventory_atomically": {
+        "details": {
+          "first_row_would_change": true,
+          "reason": "invalid_farm_state"
+        },
+        "passed": true,
+        "test": "late_duplicate_farm_restore_rejects_target_other_map_and_inventory_atomically"
+      },
+      "successful_farm_restore_does_not_alias_input_rows_or_cells": {
+        "details": {},
+        "passed": true,
+        "test": "successful_farm_restore_does_not_alias_input_rows_or_cells"
+      },
+      "independent_idle_pour_fixture_has_different_wet_projection": {
+        "details": {},
+        "passed": true,
+        "test": "independent_idle_pour_fixture_has_different_wet_projection"
+      },
+      "idle_active_pour_rejects_view_restore_without_state_counts_or_audio_changes": {
+        "details": {
+          "reason": "busy"
+        },
+        "passed": true,
+        "test": "idle_active_pour_rejects_view_restore_without_state_counts_or_audio_changes"
+      }
+    },
+    "not_a_github_approve_review": true
+  },
+  "historical_failure_summary": [
+    {
+      "attempt": "01",
+      "status": "FAIL before checks",
+      "cause": "New test WeakRef type inference treated as error; test-only explicit type fix."
+    },
+    {
+      "attempt": "02",
+      "status": "70/71 passed; resize hover failed",
+      "cause": "Synthetic test event used viewport coordinates where window pixels were required."
+    },
+    {
+      "attempt": "03",
+      "status": "Diagnostic reproduction of same failure",
+      "cause": "Final-transform inverse proved event-space mismatch; new test injection corrected, V08 input source unchanged."
+    }
+  ],
+  "p3_followup_new_failed_test_runs": 0,
+  "source_protection": {
+    "v08_original_file_set_and_hashes_verified": 60,
+    "frozen_v08_plus_legacy_inputs_hashes_verified": 70,
+    "legacy_original_end_readback": "DENIED_NOT_EXECUTED; not retried or bypassed",
+    "legacy_original_end_state_not_reverified": true,
+    "original_source_write_attempted": false,
+    "unattributed_temporary_directory": "Recorded only; not inspected or cleaned."
+  },
+  "limits": [
+    "Normal V08 equipment/input/pour-landing hooks and production ownership/F5 policy not integrated",
+    "No native GUI/fullscreen/DPI/auditory verification for this change",
+    "No disk save, seasonal/moisture/perennial mechanism",
+    "No joint inventory-plus-farm world-snapshot recovery",
+    "External matching V08 baseline and local identity marker needed for replay; fresh-clone self-contained replay not performed"
+  ],
+  "redactions": [
+    "Personal absolute paths replaced by role placeholders.",
+    "Runtime application-data folder name replaced by [APPLICATION_NAME].",
+    "No raw logs, original conversations, credentials or machine identity files published.",
+    "Reviewed patch bytes unchanged; configurable engine default is retained as reviewed code configuration."
+  ],
+  "private_original_evidence_sha256": {
+    "legacyitems-tests.json": "76ccb383e319cfaa65be152810c1a123c4c7fe10369c4d12aabe0f78652d6d4b",
+    "legacyfarm-tests.json": "99480bf3f5ce92aead6f247f1691c150731668c53a9778cd2b98bcaaf0d1b880",
+    "reuse-adapter-tests.json": "03778d3a42eaa1fd31df94ce3a925242eb8261b00770d61b446d753e2e00ab3a",
+    "behavior-tests.json": "7f431462a57e4047131cc9e81f798b1249f129e48a5f67b4681bff80946295a4"
+  }
+}

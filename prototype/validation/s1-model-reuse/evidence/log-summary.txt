@@ -1,0 +1,12 @@
+S1 model reuse: minimal extract from final local reports/receipts; raw logs stay local.
+Engine: 4.7.2.stable.official.ed1daf0bf
+LegacyItems: PASS 58/58; engine exit 0.
+LegacyFarm: PASS 53/53; engine exit 0.
+Adapter: PASS 75/75; engine exit 0.
+V08 Regression: PASS 102/102; 10 region transitions; engine exit 0.
+Initial Import: engine exit 0; not rerun for the test-only P3 followup.
+PASS late_duplicate_farm_restore_rejects_target_other_map_and_inventory_atomically {"first_row_would_change": true, "reason": "invalid_farm_state"}
+PASS successful_farm_restore_does_not_alias_input_rows_or_cells {}
+PASS independent_idle_pour_fixture_has_different_wet_projection {}
+PASS idle_active_pour_rejects_view_restore_without_state_counts_or_audio_changes {"reason": "busy"}
+Legacy original end-state read/hash/HEAD request: DENIED before execution; not retried. Frozen copies verified only.

@@ -1,0 +1,467 @@
+{
+  "checks": [
+    {
+      "details": {
+        "user_data": "[TASK_ROOT]/runtime-profile/Adapter/Roaming/Godot/app_userdata/[APPLICATION_NAME]/"
+      },
+      "passed": true,
+      "test": "actual_user_data_isolated_before_gameplay"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "unconfigured_bridge_rejects_map_registration"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "configure_only_legacy_pure_models_with_explicit_fixtures"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "register_actual_v08_projected_patch"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "register_separate_region_fixture_not_a_new_scene"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "duplicate_patch_registration_rejected"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "all_six_cells_use_full_skew_projection"
+    },
+    {
+      "details": {
+        "reason": "unknown_patch"
+      },
+      "passed": true,
+      "test": "unknown_region_has_no_fallback_to_same_tile_index"
+    },
+    {
+      "details": {
+        "reason": "outside"
+      },
+      "passed": true,
+      "test": "negative_index_rejected_atomically"
+    },
+    {
+      "details": {
+        "reason": "outside"
+      },
+      "passed": true,
+      "test": "upper_index_rejected_atomically"
+    },
+    {
+      "details": {
+        "reason": "unsupported_action"
+      },
+      "passed": true,
+      "test": "unknown_action_rejected_atomically"
+    },
+    {
+      "details": {
+        "reason": "no_selection"
+      },
+      "passed": true,
+      "test": "no_tool_selection_rejected_without_equipping"
+    },
+    {
+      "details": {
+        "reason": "not_tilled"
+      },
+      "passed": true,
+      "test": "plant_raw_ground_keeps_seeds"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "actual_v08_physics_path_and_held_exit_reach_farm"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "normal_view_hover_maps_all_six_current_tiles"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "overview_hover_maps_all_six_current_tiles"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "resized_zoomed_headless_view_hover_maps_all_six_tiles"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "actual_physics_approaches_first_patch"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "actual_hover_and_real_feet_feed_legacy_till"
+    },
+    {
+      "details": {
+        "reason": "already_tilled"
+      },
+      "passed": true,
+      "test": "repeated_till_keeps_inventory_and_plot"
+    },
+    {
+      "details": {
+        "reason": "action_mismatch"
+      },
+      "passed": true,
+      "test": "explicit_action_does_not_silently_use_selected_hoe"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "water_tilled_empty_tile"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "plant_consumes_exactly_one_seed_and_preserves_water"
+    },
+    {
+      "details": {
+        "reason": "already_seeded"
+      },
+      "passed": true,
+      "test": "duplicate_plant_does_not_consume_seed"
+    },
+    {
+      "details": {
+        "reason": "already_watered"
+      },
+      "passed": true,
+      "test": "duplicate_water_keeps_state"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "candidate_range_exact_boundary_uses_projected_world_units"
+    },
+    {
+      "details": {
+        "reason": "too_far"
+      },
+      "passed": true,
+      "test": "candidate_range_just_outside_rejected"
+    },
+    {
+      "details": {
+        "reason": "too_far"
+      },
+      "passed": true,
+      "test": "nonfinite_feet_rejected_without_state_change"
+    },
+    {
+      "details": {
+        "reason": "too_far"
+      },
+      "passed": true,
+      "test": "other_region_requires_its_own_projected_position"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "other_region_same_index_can_be_tilled_independently"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "other_region_seed_uses_shared_inventory_once"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "other_region_water_does_not_alias_farm"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "actual_physics_approaches_second_patch"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "second_tile_till"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "second_tile_plant"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "second_tile_water"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "dry_fixture_tile_till"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "dry_fixture_tile_plant"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixture_night_export_is_detached_and_does_not_advance_live_state"
+    },
+    {
+      "details": {
+        "first_row_would_change": true,
+        "reason": "invalid_farm_state"
+      },
+      "passed": true,
+      "test": "late_duplicate_farm_restore_rejects_target_other_map_and_inventory_atomically"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fixture_settlement_restores_only_this_map"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "successful_farm_restore_does_not_alias_input_rows_or_cells"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "watered_tiles_mature_and_clear_water_dry_tile_does_not_grow"
+    },
+    {
+      "details": {
+        "reason": "explicit_harvest_required"
+      },
+      "passed": true,
+      "test": "water_intent_on_mature_crop_never_auto_harvests"
+    },
+    {
+      "details": {
+        "reason": "not_mature"
+      },
+      "passed": true,
+      "test": "immature_harvest_is_not_reinterpreted_as_watering"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "explicit_harvest_adds_exactly_one_and_clears_crop"
+    },
+    {
+      "details": {
+        "reason": "not_mature"
+      },
+      "passed": true,
+      "test": "duplicate_harvest_cannot_duplicate_produce"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "fill_fixture_inventory_capacity"
+    },
+    {
+      "details": {
+        "reason": "insufficient_space"
+      },
+      "passed": true,
+      "test": "full_inventory_keeps_entire_mature_plant"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "freed_space_allows_one_harvest"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "different_valid_inventory_restore_returns_success"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "inventory_restore_does_not_alias_input"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "late_invalid_inventory_restore_is_atomic"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "restore_original_inventory_fixture"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "water_remaining_dry_fixture_for_view_projection"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "explicit_copy_projects_model_water_to_existing_v08_view"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "view_projection_replays_no_audio_action_or_inventory"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "independent_idle_pour_fixture_has_different_wet_projection"
+    },
+    {
+      "details": {
+        "reason": "busy"
+      },
+      "passed": true,
+      "test": "idle_active_pour_rejects_view_restore_without_state_counts_or_audio_changes"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "view_mirror_does_not_alias_model"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "walk_existing_return_path_0"
+    },
+    {
+      "details": {
+        "held_continued_px": 51.666259765625,
+        "ok": true,
+        "transition_count": 2
+      },
+      "passed": true,
+      "test": "held_physical_return_to_courtyard_0"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "disposed_region_does_not_own_or_reset_models_0"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "courtyard_rejects_farm_view_copy_0"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "actual_reentry_to_farm_0"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "reentry_uses_same_map_identity_and_state_0"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "walk_existing_return_path_1"
+    },
+    {
+      "details": {
+        "held_continued_px": 51.666259765625,
+        "ok": true,
+        "transition_count": 4
+      },
+      "passed": true,
+      "test": "held_physical_return_to_courtyard_1"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "disposed_region_does_not_own_or_reset_models_1"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "courtyard_rejects_farm_view_copy_1"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "actual_reentry_to_farm_1"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "reentry_uses_same_map_identity_and_state_1"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "view_restore_during_real_reset_is_rejected"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "normal_R_does_not_erase_external_test_owned_models"
+    },
+    {
+      "details": {},
+      "passed": true,
+      "test": "new_fixture_instance_has_no_automatic_previous_state_restore"
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "fixtures": {
+    "growth_settlements": 1,
+    "other_region_is_only_a_model_fixture": true,
+    "produce_stack": 5,
+    "seed_quantity": 6,
+    "slots": 4
+  },
+  "kind": "S1 pure-model/V08 explicit test adapter; no normal-gameplay wiring",
+  "limits": [
+    "No native GUI/fullscreen/DPI run",
+    "No normal V08 E/tool/watering landing hook or new farm UI",
+    "No disk save, calendar, seasons, moisture model or perennial rules",
+    "No production reset/ownership policy beyond explicit test pairing"
+  ],
+  "passed": true,
+  "runtime_paths": {
+    "appdata": "[TASK_ROOT]\\runtime-profile\\Adapter\\Roaming",
+    "localappdata": "[TASK_ROOT]\\runtime-profile\\Adapter\\Local",
+    "temp": "[TASK_ROOT]\\runtime-profile\\Adapter\\Temp",
+    "tmp": "[TASK_ROOT]\\runtime-profile\\Adapter\\Temp",
+    "user_data": "[TASK_ROOT]/runtime-profile/Adapter/Roaming/Godot/app_userdata/[APPLICATION_NAME]/"
+  },
+  "source_sha256": {
+    "scripts/actor.gd": "b155e9bc10712f4c4aef81e5b462fa3cec2a387e56951ce7433a6592d2b5d8e7",
+    "scripts/geometry.gd": "d175d2e456995508919800325157742be93ad3800571ebacc0b14f3a1ed1029a",
+    "scripts/main.gd": "6cc8745d9254a25e33d67bd191a16ba944d239af137d2adc9d380c03e957b0c3",
+    "scripts/model/farm_model.gd": "51bf1fc5ee5ec6878956426de2e1766db4dd76d9577a4d02c226521707f150cb",
+    "scripts/model/inventory.gd": "a02e82bfec77d504f8fbf0836c21763d3ba484edb25440098cb94a996b09338a",
+    "scripts/model/item_catalog.gd": "b2043a31656aaf433a547af3368288dc5a689722ac9f3929ce41ac6b2068890e",
+    "scripts/model/item_definition.gd": "ddbcb70776e06829198af500db24c8cc6a409ed929280c90685d636040690180",
+    "scripts/region.gd": "81f71b472d614bfb0f60275728d040fa4c4dba6d21685dcd4303a54b14d0b20a",
+    "tests/farm_model_test.gd": "249e70350f6f009afd5bfd98cc7edaa1d337d286f184f9e49838064093d485b2",
+    "tests/item_model_test.gd": "babe2abed660a43f83226432cb1a2a8ac5c3a0b4e302cedbdc806c812c67555f",
+    "tests/reuse_adapter_test.gd": "bbfd515a24f32050356055b227deba95ecf24b2fa8c19a30dc8a941088a1b653",
+    "tests/reuse_model_adapter.gd": "6e025537a5543ed3abf6e394421e9c45f6af409cf67fdfee4b5639e14d812f24",
+    "tests/run_tests.gd": "13a97eec45866eea18d4a06552f17618b4114f5cf6d05ab0cfe9d5a20539d71d",
+    "tools/run_reuse_probe.ps1": "ee6dacdb706971505d535ae9028623ee2332239de5fc7a32e9dc01bfc53f5869"
+  }
+}

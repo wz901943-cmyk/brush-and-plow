@@ -1,0 +1,63 @@
+diff --git a/tests/reuse_adapter_test.gd b/tests/reuse_adapter_test.gd
+--- a/tests/reuse_adapter_test.gd
++++ b/tests/reuse_adapter_test.gd
+@@ -55,6 +55,12 @@
+ func digest() -> Dictionary:
+ 	return {"inventory": bridge.inventory.export_state(),
+ 		"farm": bridge.farm.get_plots(&"farm"), "other": bridge.farm.get_plots(OTHER)}
++
++func view_digest(target: Node) -> Dictionary:
++	return {"wet": target.wet_tiles.duplicate(), "models": digest(),
++		"counts": [target.pickup_count, target.water_successes, target.water_sound_count, target.click_attempts],
++		"phase": target.phase, "watering_age": target.watering_age, "watering_tile": target.watering_tile,
++		"audio_playing": target.water_sound.playing, "audio_events": target.audio_events.duplicate(true)}
+ 
+ func apply(index: int, action: StringName, map_id: StringName = &"farm") -> Dictionary:
+ 	var target: Dictionary = bridge.resolve(map_id, index)
+@@ -233,7 +239,20 @@
+ 	before = digest()
+ 	var settled: Array = bridge.farm.export_plots(&"farm", true)
+ 	record("fixture_night_export_is_detached_and_does_not_advance_live_state", digest() == before)
++	var invalid_plots: Array = settled.duplicate(true)
++	var first_cell := Vector2i(invalid_plots[0].cell[0], invalid_plots[0].cell[1])
++	var original_first: Dictionary = bridge.farm.get_plot(&"farm", first_cell)
++	var first_would_change: bool = invalid_plots[0].watered != original_first.watered or invalid_plots[0].growth != original_first.growth
++	invalid_plots[-1].cell = invalid_plots[0].cell.duplicate()
++	var before_invalid_farm := digest()
++	var farm_error: StringName = bridge.farm.restore_plots(&"farm", invalid_plots)
++	record("late_duplicate_farm_restore_rejects_target_other_map_and_inventory_atomically", first_would_change and farm_error == &"invalid_farm_state" and digest() == before_invalid_farm, {"reason": String(farm_error), "first_row_would_change": first_would_change})
+ 	record("fixture_settlement_restores_only_this_map", bridge.farm.restore_plots(&"farm", settled) == &"" and bridge.wet_view(OTHER)[0])
++	var restored_farm := digest()
++	settled[0].watered = not settled[0].watered
++	settled[0].growth = 0
++	settled[0].cell[0] = -1
++	record("successful_farm_restore_does_not_alias_input_rows_or_cells", digest() == restored_farm)
+ 	record("watered_tiles_mature_and_clear_water_dry_tile_does_not_grow", bridge.farm.is_mature(bridge.farm.get_plot(&"farm", Vector2i(0, 0))) and bridge.farm.is_mature(bridge.farm.get_plot(&"farm", Vector2i(1, 0))) and bridge.farm.get_plot(&"farm", Vector2i(1, 1)).growth == 0 and not bridge.wet_view(&"farm").has(true))
+ 	bridge.inventory.select_slot(1)
+ 	unchanged_rejection("water_intent_on_mature_crop_never_auto_harvests", &"farm", 0, center, &"water", &"explicit_harvest_required")
+@@ -262,6 +281,25 @@
+ 	var view_effects := [scene.pickup_count, scene.water_successes, scene.water_sound_count, scene.can_equipped, scene.player.position]
+ 	record("explicit_copy_projects_model_water_to_existing_v08_view", bridge.copy_wet_to_v08(scene, &"farm") == &"" and scene.wet_tiles == bridge.wet_view(&"farm") and scene.wet_tiles[4])
+ 	record("view_projection_replays_no_audio_action_or_inventory", view_effects == [scene.pickup_count, scene.water_successes, scene.water_sound_count, scene.can_equipped, scene.player.position] and not scene.water_sound.playing and bridge.inventory.export_state() == inventory_before)
++	# Independent frozen Main fixture: no E/tool event or gameplay hook is added.
++	var pouring_fixture := Main.new()
++	root.add_child(pouring_fixture)
++	pouring_fixture.set_process(false)
++	pouring_fixture.set_physics_process(false)
++	pouring_fixture.player.set_physics_process(false)
++	pouring_fixture._load_region("farm", true)
++	pouring_fixture.phase = "idle"
++	pouring_fixture.can_equipped = true
++	pouring_fixture.player.can_equipped = true
++	pouring_fixture.watering_age = 0.2
++	pouring_fixture.watering_tile = 4
++	pouring_fixture.player.pour_age = 0.2
++	pouring_fixture.player.pour_target = pouring_fixture.region.tile_center(4)
++	record("independent_idle_pour_fixture_has_different_wet_projection", pouring_fixture.phase == "idle" and pouring_fixture.watering_age >= 0 and pouring_fixture.region.region_id == "farm" and pouring_fixture.wet_tiles != bridge.wet_view(&"farm"))
++	var before_pour_restore := view_digest(pouring_fixture)
++	var pour_restore_error: StringName = bridge.copy_wet_to_v08(pouring_fixture, &"farm")
++	record("idle_active_pour_rejects_view_restore_without_state_counts_or_audio_changes", pour_restore_error == &"busy" and view_digest(pouring_fixture) == before_pour_restore, {"reason": String(pour_restore_error)})
++	pouring_fixture.free()
+ 	scene.wet_tiles[4] = false
+ 	record("view_mirror_does_not_alias_model", bridge.wet_view(&"farm")[4])
+ 	bridge.copy_wet_to_v08(scene, &"farm")

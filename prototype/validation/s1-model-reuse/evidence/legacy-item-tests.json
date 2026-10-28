@@ -1,0 +1,240 @@
+{
+  "checks": [
+    {
+      "name": "tres_definition_loads",
+      "passed": true
+    },
+    {
+      "name": "empty_definition_rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid_id_种子",
+      "passed": true
+    },
+    {
+      "name": "invalid_id_Seed",
+      "passed": true
+    },
+    {
+      "name": "invalid_id_2seed",
+      "passed": true
+    },
+    {
+      "name": "invalid_id_seed-name",
+      "passed": true
+    },
+    {
+      "name": "invalid_id_seed name",
+      "passed": true
+    },
+    {
+      "name": "zero_stack_rejected",
+      "passed": true
+    },
+    {
+      "name": "negative_stack_rejected",
+      "passed": true
+    },
+    {
+      "name": "blank_display_name_rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown_kind_rejected",
+      "passed": true
+    },
+    {
+      "name": "tool_requires_action",
+      "passed": true
+    },
+    {
+      "name": "non_tool_cannot_claim_action",
+      "passed": true
+    },
+    {
+      "name": "empty_catalog_rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong_resource_rejected",
+      "passed": true
+    },
+    {
+      "name": "null_definition_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_ids_reject_entire_catalog",
+      "passed": true
+    },
+    {
+      "name": "catalog_accepts_valid_definitions",
+      "passed": true
+    },
+    {
+      "name": "catalog_snapshots_shared_resources",
+      "passed": true
+    },
+    {
+      "name": "catalog_returns_detached_copies",
+      "passed": true
+    },
+    {
+      "name": "catalog_cannot_be_reconfigured",
+      "passed": true
+    },
+    {
+      "name": "unknown_definition_is_explicit",
+      "passed": true
+    },
+    {
+      "name": "unconfigured_add_rejected",
+      "passed": true
+    },
+    {
+      "name": "unconfigured_remove_rejected",
+      "passed": true
+    },
+    {
+      "name": "unconfigured_select_rejected",
+      "passed": true
+    },
+    {
+      "name": "zero_capacity_rejected",
+      "passed": true
+    },
+    {
+      "name": "negative_capacity_rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid_config_does_not_publish_slots",
+      "passed": true
+    },
+    {
+      "name": "configured_slots_empty_unselected",
+      "passed": true
+    },
+    {
+      "name": "inventory_cannot_reset",
+      "passed": true
+    },
+    {
+      "name": "negative_slot_not_python_index",
+      "passed": true
+    },
+    {
+      "name": "zero_add_rejected",
+      "passed": true
+    },
+    {
+      "name": "negative_add_rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown_add_rejected",
+      "passed": true
+    },
+    {
+      "name": "add_splits_stack_without_selecting",
+      "passed": true
+    },
+    {
+      "name": "observer_sees_complete_commit",
+      "passed": true
+    },
+    {
+      "name": "top_up_existing_before_empty",
+      "passed": true
+    },
+    {
+      "name": "fill_last_slot_with_tool",
+      "passed": true
+    },
+    {
+      "name": "full_inventory_rejects_whole_add",
+      "passed": true
+    },
+    {
+      "name": "removal_overdraw_rejected",
+      "passed": true
+    },
+    {
+      "name": "zero_negative_removal_rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid_remove_slot_rejected",
+      "passed": true
+    },
+    {
+      "name": "manual_tool_selection",
+      "passed": true
+    },
+    {
+      "name": "same_selection_has_no_extra_event",
+      "passed": true
+    },
+    {
+      "name": "invalid_selection_preserves_tool",
+      "passed": true
+    },
+    {
+      "name": "selecting_seed_never_auto_selects_tool",
+      "passed": true
+    },
+    {
+      "name": "drain_slot_clears_id_keeps_selection",
+      "passed": true
+    },
+    {
+      "name": "selected_slot_reads_live_contents",
+      "passed": true
+    },
+    {
+      "name": "draining_selected_tool_removes_action",
+      "passed": true
+    },
+    {
+      "name": "removing_empty_slot_rejected",
+      "passed": true
+    },
+    {
+      "name": "partial_remove",
+      "passed": true
+    },
+    {
+      "name": "failed_add_rolls_back_top_up_and_new_stack",
+      "passed": true
+    },
+    {
+      "name": "exact_remaining_capacity_succeeds",
+      "passed": true
+    },
+    {
+      "name": "all_slot_views_are_detached",
+      "passed": true
+    },
+    {
+      "name": "inventory_owns_definition_snapshot",
+      "passed": true
+    },
+    {
+      "name": "capacity_is_configurable_per_instance",
+      "passed": true
+    },
+    {
+      "name": "large_quantities_do_not_overflow",
+      "passed": true
+    },
+    {
+      "name": "250_operations_conserve_counts_bounds_and_rejected_state",
+      "passed": true
+    }
+  ],
+  "count": 58,
+  "failures": 0,
+  "result": "PASS",
+  "sequence_operations": 250
+}

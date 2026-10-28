@@ -1,0 +1,1494 @@
+diff --git a/resources/prototype/hoe.tres b/resources/prototype/hoe.tres
+deleted file mode 100644
+--- a/resources/prototype/hoe.tres
++++ /dev/null
+@@ -1,11 +0,0 @@
+-[gd_resource type="Resource" load_steps=2 format=3]
+-
+-[ext_resource type="Script" path="res://scripts/model/item_definition.gd" id="1"]
+-
+-[resource]
+-script = ExtResource("1")
+-item_id = &"prototype_hoe"
+-display_name = "锄头"
+-kind = "tool"
+-max_stack = 1
+-tool_action = &"till"
+diff --git a/resources/prototype/test_seed.tres b/resources/prototype/test_seed.tres
+deleted file mode 100644
+--- a/resources/prototype/test_seed.tres
++++ /dev/null
+@@ -1,10 +0,0 @@
+-[gd_resource type="Resource" load_steps=2 format=3]
+-
+-[ext_resource type="Script" path="res://scripts/model/item_definition.gd" id="1"]
+-
+-[resource]
+-script = ExtResource("1")
+-item_id = &"prototype_seed"
+-display_name = "测试种子"
+-kind = "seed"
+-max_stack = 99
+diff --git a/resources/prototype/watering_can.tres b/resources/prototype/watering_can.tres
+deleted file mode 100644
+--- a/resources/prototype/watering_can.tres
++++ /dev/null
+@@ -1,11 +0,0 @@
+-[gd_resource type="Resource" load_steps=2 format=3]
+-
+-[ext_resource type="Script" path="res://scripts/model/item_definition.gd" id="1"]
+-
+-[resource]
+-script = ExtResource("1")
+-item_id = &"prototype_watering_can"
+-display_name = "水壶"
+-kind = "tool"
+-max_stack = 1
+-tool_action = &"water"
+diff --git a/scripts/model/farm_model.gd b/scripts/model/farm_model.gd
+deleted file mode 100644
+--- a/scripts/model/farm_model.gd
++++ /dev/null
+@@ -1,243 +0,0 @@
+-extends RefCounted
+-## 农业数据与规则：校验开垦、播种、浇水、收获，独立于场景/界面。
+-## 每格组合保存 tilled（开垦）、seed_id（种子）、watered（水分）和可选 growth（成长）。
+-
+-signal changed(map_id: StringName, cell: Vector2i)
+-
+-const Inventory = preload("res://scripts/model/inventory.gd")
+-
+-var _inventory: RefCounted
+-var _maps: Dictionary = {}
+-var _busy: bool = false
+-var _crop_rules: Dictionary = {}
+-
+-
+-func configure_growth(rules: Dictionary) -> StringName:
+-	# 生长由 Demo 显式启用；原 P0 不配置时仍保持原来的三属性地块。
+-	if _inventory == null or not _maps.is_empty() or not _crop_rules.is_empty() or rules.is_empty():
+-		return &"invalid_crop_rules"
+-	for seed in rules:
+-		var rule: Variant = rules[seed]
+-		var definition: Dictionary = _inventory.get_definition(seed)
+-		if definition.is_empty() or definition.kind != "seed" or not rule is Dictionary or not rule.has_all(["produce", "nights"]):
+-			return &"invalid_crop_rules"
+-		var produce: Dictionary = _inventory.get_definition(rule.produce)
+-		if produce.is_empty() or produce.kind != "material" or not rule.nights is int or rule.nights <= 0:
+-			return &"invalid_crop_rules"
+-	_crop_rules = rules.duplicate(true)
+-	return &""
+-
+-
+-func configure(inventory: RefCounted) -> StringName:
+-	if _inventory != null:
+-		return &"already_configured"
+-	if not inventory is Inventory or inventory.capacity() <= 0:
+-		return &"invalid_inventory"
+-	_inventory = inventory
+-	return &""
+-
+-
+-# 用“地图 ID + 格子坐标”定位土地，同时登记障碍、格子尺寸与操作距离。
+-func register_map(map_id: StringName, origin: Vector2, cell_size: int, dimensions: Vector2i,
+-		blocked_cells: Array[Vector2i], max_distance: float, map_to_world: Transform2D = Transform2D.IDENTITY) -> StringName:
+-	if _busy:
+-		return &"busy"
+-	if _inventory == null:
+-		return &"not_configured"
+-	if map_id == &"" or not origin.is_finite() or cell_size <= 0 or dimensions.x <= 0 or dimensions.y <= 0:
+-		return &"invalid_map"
+-	if not is_finite(max_distance) or max_distance <= 0 or not map_to_world.is_finite() or is_zero_approx(map_to_world.determinant()):
+-		return &"invalid_map"
+-	if _maps.has(map_id):
+-		return &"duplicate_map"
+-	var blocked: Dictionary = {}
+-	for cell in blocked_cells:
+-		if cell.x < 0 or cell.y < 0 or cell.x >= dimensions.x or cell.y >= dimensions.y:
+-			return &"invalid_map"
+-		blocked[cell] = true
+-	_maps[map_id] = {"origin":origin, "cell_size":cell_size, "dimensions":dimensions,
+-		"blocked":blocked, "max_distance":max_distance, "transform":map_to_world, "plots":{}}
+-	return &""
+-
+-
+-func get_plot(map_id: StringName, cell: Vector2i) -> Dictionary:
+-	if not _maps.has(map_id) or not _inside(_maps[map_id], cell):
+-		return {}
+-	return _maps[map_id].plots.get(cell, _empty_plot()).duplicate(true)
+-
+-
+-func get_plots(map_id: StringName) -> Dictionary:
+-	return _maps[map_id].plots.duplicate(true) if _maps.has(map_id) else {}
+-
+-
+-func try_apply(map_id: StringName, cell: Vector2i, feet: Vector2) -> Dictionary:
+-	if _busy:
+-		return _result(false, &"busy")
+-	_busy = true
+-	var result := _apply(map_id, cell, feet)
+-	_busy = false
+-	return result
+-
+-
+-func try_tool_in_front(map_id: StringName, cell: Vector2i, feet: Vector2, direction: Vector2) -> Dictionary:
+-	if _busy:
+-		return _result(false, &"busy")
+-	if direction not in [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT]:
+-		return _result(false, &"invalid_direction")
+-	if _inventory == null or _inventory.get_selected_action() not in [&"till",&"water"]:
+-		return _result(false, &"unsupported_item")
+-	_busy = true
+-	var result := _apply(map_id,cell,feet,direction)
+-	_busy = false
+-	return result
+-
+-
+-# 先校验目标再按当前物品决定动作；成熟作物优先收获，无需另选工具。
+-func _apply(map_id: StringName, cell: Vector2i, feet: Vector2, front_direction: Vector2 = Vector2.ZERO) -> Dictionary:
+-	if _inventory == null:
+-		return _result(false, &"not_configured")
+-	if not _maps.has(map_id):
+-		return _result(false, &"unknown_map")
+-	var map: Dictionary = _maps[map_id]
+-	if not _inside(map, cell):
+-		return _result(false, &"outside")
+-	if map.blocked.has(cell):
+-		return _result(false, &"blocked")
+-	var center: Vector2 = map.transform * (map.origin + (Vector2(cell) + Vector2.ONE * 0.5) * map.cell_size)
+-	if not feet.is_finite():
+-		return _result(false, &"too_far")
+-	if front_direction != Vector2.ZERO:
+-		# 新工具入口由真实脚底推导面前一格，不扩大旧点格距离或伪造站位。
+-		var local_feet: Vector2 = map.transform.affine_inverse()*feet
+-		var front: Vector2 = (local_feet+front_direction*map.cell_size-map.origin)/map.cell_size
+-		if cell != Vector2i(floori(front.x),floori(front.y)):
+-			return _result(false, &"not_in_front")
+-	elif feet.distance_to(center) > map.max_distance:
+-		return _result(false, &"too_far")
+-	var selection: Dictionary = _inventory.get_selection()
+-	var plot := get_plot(map_id, cell)
+-	if front_direction == Vector2.ZERO and is_mature(plot):
+-		return _harvest(map_id, cell, plot)
+-	if selection.slot_index < 0:
+-		return _result(false, &"no_selection")
+-	if selection.quantity <= 0:
+-		return _result(false, &"empty_slot")
+-	var definition: Dictionary = _inventory.get_definition(selection.item_id)
+-	var action: StringName = &"plant" if definition.kind == "seed" else definition.tool_action
+-	match action:
+-		&"till":
+-			if plot.tilled:
+-				return _result(false, &"already_tilled")
+-			plot.tilled = true
+-		&"plant":
+-			if not plot.tilled:
+-				return _result(false, &"not_tilled")
+-			if plot.seed_id != &"":
+-				return _result(false, &"already_seeded")
+-			if not _crop_rules.is_empty() and not _crop_rules.has(selection.item_id):
+-				return _result(false, &"unsupported_item")
+-			plot.seed_id = selection.item_id
+-		&"water":
+-			if not plot.tilled:
+-				return _result(false, &"not_tilled")
+-			if plot.watered:
+-				return _result(false, &"already_watered")
+-			plot.watered = true
+-		_:
+-			return _result(false, &"unsupported_item")
+-	# 扣种子和写地块同步完成后再通知；中间不能 await 或回调到界面。
+-	# begin_batch 暂缓库存通知，避免观察者看到“种子已扣、地块未种”的中间状态。
+-	if _inventory.begin_batch() != &"":
+-		return _result(false, &"inventory_busy")
+-	if action == &"plant":
+-		var removed: Dictionary = _inventory.try_remove(selection.slot_index, 1)
+-		if not removed.ok:
+-			_inventory.end_batch()
+-			return _result(false, removed.reason)
+-	map.plots[cell] = plot
+-	_inventory.end_batch()
+-	changed.emit(map_id, cell)
+-	return _result(true, action)
+-
+-
+-func _inside(map: Dictionary, cell: Vector2i) -> bool:
+-	return cell.x >= 0 and cell.y >= 0 and cell.x < map.dimensions.x and cell.y < map.dimensions.y
+-
+-
+-func _empty_plot() -> Dictionary:
+-	var plot := {"tilled":false, "seed_id":&"", "watered":false}
+-	if not _crop_rules.is_empty():
+-		plot["growth"] = 0
+-	return plot
+-
+-
+-func is_mature(plot: Dictionary) -> bool:
+-	return _crop_rules.has(plot.get("seed_id", &"")) and int(plot.get("growth", 0)) >= int(_crop_rules[plot.seed_id].nights)
+-
+-
+-# 整份收获物入包成功才清作物；满包时整株留地，成功保留耕地及水分。
+-func _harvest(map_id: StringName, cell: Vector2i, plot: Dictionary) -> Dictionary:
+-	var produce: StringName = _crop_rules[plot.seed_id].produce
+-	if _inventory.begin_batch() != &"":
+-		return _result(false, &"inventory_busy")
+-	var result: Dictionary = _inventory.try_add(produce, 1)
+-	if not result.ok:
+-		_inventory.end_batch()
+-		return result
+-	plot.seed_id = &""
+-	plot.growth = 0
+-	_maps[map_id].plots[cell] = plot
+-	_inventory.end_batch()
+-	changed.emit(map_id, cell)
+-	return {"ok":true, "reason":&"harvest", "item_id":produce, "quantity":1}
+-
+-
+-# 导出副本；settle_night=true 时只在副本中结算成长/清水，不改今天的田地。
+-# 世界模块据此先保存次日候选，失败仍留在今天。
+-func export_plots(map_id: StringName, settle_night: bool = false) -> Array:
+-	var entries: Array = []
+-	for cell in get_plots(map_id):
+-		var plot := get_plot(map_id, cell)
+-		var growth := int(plot.get("growth", 0))
+-		if settle_night and plot.watered and _crop_rules.has(plot.seed_id):
+-			growth = mini(growth + 1, int(_crop_rules[plot.seed_id].nights))
+-		entries.append({"cell":[cell.x, cell.y], "tilled":plot.tilled, "seed_id":String(plot.seed_id),
+-			"watered":false if settle_night else plot.watered, "growth":growth})
+-	return entries
+-
+-
+-# 全部格子校验通过（坐标、重复、作物、成长范围）后，再一次替换农田。
+-func restore_plots(map_id: StringName, entries: Array) -> StringName:
+-	if _busy or not _maps.has(map_id) or _crop_rules.is_empty():
+-		return &"invalid_farm_state"
+-	var map: Dictionary = _maps[map_id]
+-	if entries.size() > map.dimensions.x * map.dimensions.y:
+-		return &"invalid_farm_state"
+-	var candidate: Dictionary = {}
+-	for row in entries:
+-		if not row is Dictionary or not row.has_all(["cell", "tilled", "seed_id", "watered", "growth"]):
+-			return &"invalid_farm_state"
+-		if not row.cell is Array or row.cell.size() != 2 or not _integer(row.cell[0]) or not _integer(row.cell[1]):
+-			return &"invalid_farm_state"
+-		var cell := Vector2i(int(row.cell[0]), int(row.cell[1]))
+-		if not _inside(map, cell) or map.blocked.has(cell) or candidate.has(cell):
+-			return &"invalid_farm_state"
+-		if not row.tilled is bool or not row.tilled or not row.watered is bool or not row.seed_id is String or not _integer(row.growth):
+-			return &"invalid_farm_state"
+-		var seed := StringName(row.seed_id)
+-		var growth := int(row.growth)
+-		if (seed == &"" and growth != 0) or (seed != &"" and not _crop_rules.has(seed)) or growth < 0:
+-			return &"invalid_farm_state"
+-		if seed != &"" and growth > int(_crop_rules[seed].nights):
+-			return &"invalid_farm_state"
+-		candidate[cell] = {"tilled":true, "seed_id":seed, "watered":row.watered, "growth":growth}
+-	map.plots = candidate
+-	return &""
+-
+-
+-func _integer(value: Variant) -> bool:
+-	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and absf(float(value)) < 2147483647
+-
+-
+-func _result(ok: bool, reason: StringName) -> Dictionary:
+-	return {"ok":ok, "reason":reason}
+diff --git a/scripts/model/inventory.gd b/scripts/model/inventory.gd
+deleted file mode 100644
+--- a/scripts/model/inventory.gd
++++ /dev/null
+@@ -1,206 +0,0 @@
+-extends RefCounted
+-## 背包真实数据：槽位、物品数量、选中槽位由此管理，界面展示同一份数据。
+-## 不直接操作地图或文件；存档由世界模块调用导出/恢复接口。
+-
+-signal changed
+-
+-const Catalog = preload("res://scripts/model/item_catalog.gd")
+-
+-var _catalog: RefCounted
+-var _slots: Array[Dictionary] = []
+-var _selected_slot: int = -1
+-var _batch_open: bool = false
+-var _pending_change: bool = false
+-
+-
+-func configure(definitions: Array, slot_count: int) -> Dictionary:
+-	if _catalog != null:
+-		return _result(false, &"already_configured")
+-	if slot_count <= 0:
+-		return _result(false, &"invalid_capacity")
+-	var catalog := Catalog.new()
+-	var error: StringName = catalog.configure(definitions)
+-	if error != &"":
+-		return _result(false, error)
+-	var slots: Array[Dictionary] = []
+-	for index in range(slot_count):
+-		slots.append(_empty_slot())
+-	_catalog = catalog
+-	_slots = slots
+-	return _result(true)
+-
+-
+-func capacity() -> int:
+-	return _slots.size()
+-
+-
+-# 返回深拷贝，防止外部绕过增减物品接口直接改库存。
+-func get_slots() -> Array[Dictionary]:
+-	return _slots.duplicate(true)
+-
+-
+-func get_slot(index: int) -> Dictionary:
+-	if not _valid_slot(index):
+-		return {}
+-	return _slots[index].duplicate(true)
+-
+-
+-func get_definition(item_id: StringName) -> Dictionary:
+-	if _catalog == null:
+-		return {}
+-	return _catalog.get_definition(item_id)
+-
+-
+-func export_state() -> Dictionary:
+-	var slots: Array = []
+-	for slot in _slots:
+-		slots.append({"item_id": String(slot.item_id), "quantity": slot.quantity})
+-	return {"capacity": capacity(), "slots": slots, "selected": _selected_slot}
+-
+-
+-func restore_state(state: Dictionary) -> StringName:
+-	# 整份候选的槽数、物品、数量、选择索引全部通过后，才替换并通知。
+-	if _catalog == null or _batch_open:
+-		return &"inventory_busy"
+-	if not state.has_all(["capacity", "slots", "selected"]) or not _integer(state.capacity) or int(state.capacity) != capacity():
+-		return &"invalid_inventory_state"
+-	if not state.slots is Array or state.slots.size() != capacity() or not _integer(state.selected):
+-		return &"invalid_inventory_state"
+-	var selected := int(state.selected)
+-	if selected < -1 or selected >= capacity():
+-		return &"invalid_inventory_state"
+-	var candidate: Array[Dictionary] = []
+-	for slot in state.slots:
+-		if not slot is Dictionary or not slot.has_all(["item_id", "quantity"]) or not slot.item_id is String or not _integer(slot.quantity):
+-			return &"invalid_inventory_state"
+-		var quantity := int(slot.quantity)
+-		if quantity == 0:
+-			if slot.item_id != "":
+-				return &"invalid_inventory_state"
+-		elif quantity < 0 or get_definition(slot.item_id).is_empty() or quantity > int(get_definition(slot.item_id).max_stack):
+-			return &"invalid_inventory_state"
+-		candidate.append({"item_id": StringName(slot.item_id), "quantity": quantity})
+-	_slots = candidate
+-	_selected_slot = selected
+-	_notify_changed()
+-	return &""
+-
+-
+-func _integer(value: Variant) -> bool:
+-	return (value is int or value is float) and is_finite(float(value)) and float(value) == floor(float(value)) and absf(float(value)) < 2147483647
+-
+-
+-func try_add(item_id: StringName, quantity: int) -> Dictionary:
+-	if _catalog == null:
+-		return _result(false, &"not_configured")
+-	if quantity <= 0:
+-		return _result(false, &"invalid_quantity")
+-	var definition := get_definition(item_id)
+-	if definition.is_empty():
+-		return _result(false, &"unknown_item")
+-	var maximum: int = definition.max_stack
+-	var remaining := quantity
+-	var candidate: Array[Dictionary] = _slots.duplicate(true)
+-	# 先补同类堆叠再用空槽，全部放得下才提交；满包不部分入账。
+-	for slot in candidate:
+-		if slot.item_id == item_id:
+-			var added: int = mini(remaining, maximum - int(slot.quantity))
+-			slot.quantity += added
+-			remaining -= added
+-	for slot in candidate:
+-		if remaining > 0 and slot.quantity == 0:
+-			var added: int = mini(remaining, maximum)
+-			slot.item_id = item_id
+-			slot.quantity = added
+-			remaining -= added
+-	if remaining > 0:
+-		return _result(false, &"insufficient_space")
+-	_slots = candidate
+-	_notify_changed()
+-	return _result(true)
+-
+-
+-# 数量不足不变；扣空后清掉物品 ID，但不自动切换选中槽。
+-func try_remove(index: int, quantity: int) -> Dictionary:
+-	if _catalog == null:
+-		return _result(false, &"not_configured")
+-	if not _valid_slot(index):
+-		return _result(false, &"invalid_slot")
+-	if quantity <= 0:
+-		return _result(false, &"invalid_quantity")
+-	if _slots[index].quantity < quantity:
+-		return _result(false, &"insufficient_quantity")
+-	var candidate: Array[Dictionary] = _slots.duplicate(true)
+-	candidate[index].quantity -= quantity
+-	if candidate[index].quantity == 0:
+-		candidate[index] = _empty_slot()
+-	_slots = candidate
+-	_notify_changed()
+-	return _result(true)
+-
+-
+-func select_slot(index: int) -> Dictionary:
+-	if _catalog == null:
+-		return _result(false, &"not_configured")
+-	if not _valid_slot(index):
+-		return _result(false, &"invalid_slot")
+-	if index != _selected_slot:
+-		_selected_slot = index
+-		_notify_changed()
+-	return _result(true)
+-
+-
+-func get_selection() -> Dictionary:
+-	var selection: Dictionary = get_slot(_selected_slot)
+-	selection["slot_index"] = _selected_slot
+-	return selection
+-
+-
+-func get_selected_action() -> StringName:
+-	var slot := get_slot(_selected_slot)
+-	if slot.is_empty() or slot.quantity == 0:
+-		return &""
+-	var definition := get_definition(slot.item_id)
+-	return definition.tool_action if definition.kind == "tool" else &""
+-
+-
+-func _valid_slot(index: int) -> bool:
+-	return index >= 0 and index < _slots.size()
+-
+-
+-func begin_batch() -> StringName:
+-	# 仅合并通知，不是回滚：数据立即写入，changed 推迟到 end_batch。
+-	# 调用方要先校验，同步更新农田/地面等关联状态后再结束批次。
+-	if _catalog == null:
+-		return &"not_configured"
+-	if _batch_open:
+-		return &"batch_already_open"
+-	_batch_open = true
+-	_pending_change = false
+-	return &""
+-
+-
+-func end_batch() -> StringName:
+-	if not _batch_open:
+-		return &"no_open_batch"
+-	_batch_open = false
+-	var notify := _pending_change
+-	_pending_change = false
+-	if notify:
+-		changed.emit()
+-	return &""
+-
+-
+-func _notify_changed() -> void:
+-	if _batch_open:
+-		_pending_change = true
+-	else:
+-		changed.emit()
+-
+-
+-func _empty_slot() -> Dictionary:
+-	return {"item_id": &"", "quantity": 0}
+-
+-
+-func _result(ok: bool, reason: StringName = &"ok") -> Dictionary:
+-	return {"ok": ok, "reason": reason}
+diff --git a/scripts/model/item_catalog.gd b/scripts/model/item_catalog.gd
+deleted file mode 100644
+--- a/scripts/model/item_catalog.gd
++++ /dev/null
+@@ -1,33 +0,0 @@
+-extends RefCounted
+-## 按稳定物品 ID 查定义；初始化时校验并复制 Resource，避免共享可变资源。
+-## 外部修改资源时，不会悄悄改变已有背包的堆叠规则。
+-
+-const Definition = preload("res://scripts/model/item_definition.gd")
+-
+-var _definitions: Dictionary = {}
+-var _configured: bool = false
+-
+-
+-# 候选目录拒绝重复 ID/无效定义，全部通过后才启用。
+-func configure(definitions: Array) -> StringName:
+-	if _configured:
+-		return &"already_configured"
+-	if definitions.is_empty():
+-		return &"empty_catalog"
+-	var candidate: Dictionary = {}
+-	for definition in definitions:
+-		if not definition is Definition:
+-			return &"invalid_definition"
+-		var error: StringName = definition.validation_error()
+-		if error != &"":
+-			return error
+-		if candidate.has(definition.item_id):
+-			return &"duplicate_item_id"
+-		candidate[definition.item_id] = definition.snapshot()
+-	_definitions = candidate
+-	_configured = true
+-	return &""
+-
+-
+-func get_definition(item_id: StringName) -> Dictionary:
+-	return _definitions.get(item_id, {}).duplicate(true)
+diff --git a/scripts/model/item_definition.gd b/scripts/model/item_definition.gd
+deleted file mode 100644
+--- a/scripts/model/item_definition.gd
++++ /dev/null
+@@ -1,42 +0,0 @@
+-extends Resource
+-## .tres 物品静态定义，不记录玩家持有数量；@export 字段可在编辑器检查器中填。
+-## 空 ID/零上限用于暴露漏配，不是游戏默认值。
+-
+-@export var item_id: StringName = &""
+-@export var display_name: String = ""
+-@export_enum("material", "seed", "tool") var kind: String = "material"
+-@export var max_stack: int = 0
+-@export var tool_action: StringName = &""
+-
+-
+-# 返回配置错误原因；空字符串表示通过，工具还必须指定对应动作。
+-func validation_error() -> StringName:
+-	if not _valid_id(item_id):
+-		return &"invalid_item_id"
+-	if display_name.strip_edges().is_empty():
+-		return &"missing_display_name"
+-	if kind not in ["material", "seed", "tool"]:
+-		return &"invalid_kind"
+-	if max_stack <= 0:
+-		return &"invalid_max_stack"
+-	if kind == "tool" and not _valid_id(tool_action):
+-		return &"invalid_tool_action"
+-	if kind != "tool" and tool_action != &"":
+-		return &"unexpected_tool_action"
+-	return &""
+-
+-
+-# 复制成纯数据，供目录固定本次运行的物品规则。
+-func snapshot() -> Dictionary:
+-	return {"item_id": item_id, "display_name": display_name, "kind": kind,
+-		"max_stack": max_stack, "tool_action": tool_action}
+-
+-
+-func _valid_id(value: StringName) -> bool:
+-	var text := String(value)
+-	if text.is_empty() or text[0] < "a" or text[0] > "z":
+-		return false
+-	for character in text:
+-		if not ((character >= "a" and character <= "z") or (character >= "0" and character <= "9") or character == "_"):
+-			return false
+-	return true
+diff --git a/tests/MODEL_REUSE_README.md b/tests/MODEL_REUSE_README.md
+deleted file mode 100644
+--- a/tests/MODEL_REUSE_README.md
++++ /dev/null
+@@ -1,36 +0,0 @@
+-# S1 旧纯模型 / V08 适配验证
+-
+-这是独立临时副本中的技术测试入口，正常 V08 游戏没有接入这些模型或新增农业交互。没有磁盘存档、旧 HUD、旧 Store、日期推进或正式物种规则。两个原工程均不回写。
+-
+-旧代码来自 farm-story HEAD aac37ca136ea4dd9b88e667e31fdad0239888149：
+-- scripts/model 下 farm_model、inventory、item_catalog、item_definition 四个纯模型。
+-- item_model_test / farm_model_test 两个原样测试。
+-- 三个 prototype .tres 与一个 item_definition 测试资源。
+-这些 10 个文件按原字节复制，未复制旧 World / Rules / Store / 场景 / 美术。物品目录与定义是模型依赖，不是新版物品名单。两源完整哈希与分支上下文见任务目录 proof/source-before.json 和 deliverables/source-inputs.json。
+-
+-新代码只有 tests/reuse_model_adapter.gd、tests/reuse_adapter_test.gd、tools/run_reuse_probe.ps1 和本说明。适配桥明确接受动作，不把水壶意图变成旧模型的成熟优先收获；region ID 与 tile index 一起确定地块，使用 V08 的完整斜投影基向量计算旧模型 map_to_world。
+-
+-状态由测试中的 RefCounted 适配实例持有，区域节点可释放/重建；copy_wet_to_v08 仅在测试显式调用时投影湿土数组，不绑定正常 E 拾壶、装备、倒水落点回调或生产 UI。现有动画、音效、角色、移动和选格代码保持原样。正式会话所有权、F5 生命周期及动作提交时序接入仍需后续有限任务，不能将本验证说成新农业玩法已完成。
+-
+-## 测试夹具
+-
+-新测试使用 fixture_hoe / fixture_can / fixture_seed / fixture_produce；四槽、六份测试种子、一次成长结算、产物堆叠五份均只是显式测试值。没有指定真实物种、开局配给、天数、容量或新节气机制。other_region_fixture 仅为第二份模型地图键，不创建第三个游戏区域。成熟仅由旧 export_plots(settle_night=true) / restore_plots 在夹具中完成，不接睡觉或新日历。
+-
+-## 运行
+-
+-在带 proof/source-before.json 身份标记的本次唯一临时副本中运行，必要时用 -Godot 显式传入已安装引擎路径：
+-
+-~~~powershell
+-& .\tools\run_reuse_probe.ps1 -Mode Import
+-& .\tools\run_reuse_probe.ps1 -Mode LegacyItems
+-& .\tools\run_reuse_probe.ps1 -Mode LegacyFarm
+-& .\tools\run_reuse_probe.ps1 -Mode Adapter
+-& .\tools\run_reuse_probe.ps1 -Mode Regression
+-~~~
+-
+-启动器只允许稳定用户 Temp 下、与两源路径不同的目录。APPDATA / LOCALAPPDATA / TEMP / TMP、Godot 缓存、日志和 JSON 报告全部在任务目录；Adapter 在实例化游戏前确认实际 user:// 位置。不得从两个源工程直接运行复制/恢复操作。
+-
+-LegacyItems / LegacyFarm 是本轮实际重跑的原样测试。Adapter 的窗口缩放/指向属于 headless 引擎事件验证；Input.parse_input_event 以窗口像素注入，经 final_transform 进入 viewport 坐标，V08 已有选格代码不改。本轮没有原生桌面窗口、DPI、全屏、听感或生产存档验收。先前失败与修正记录在 proof/attempt-01..03，不能当通过结果。
+-
+-交付补丁只增加上述模型/测试/夹具与本测试桥，不包含完整 V08 运行基线及素材；重放需匹配 source-inputs.json 中 V08 60 文件的基线，并重建新的临时身份标记。未执行 Git 提交、推送或合并，供独立审查。
+-
+diff --git a/tests/farm_model_test.gd b/tests/farm_model_test.gd
+deleted file mode 100644
+--- a/tests/farm_model_test.gd
++++ /dev/null
+@@ -1,154 +0,0 @@
+-extends SceneTree
+-## Authoritative rules, notification consistency and inventory conservation.
+-
+-const Farm = preload("res://scripts/model/farm_model.gd")
+-const Inventory = preload("res://scripts/model/inventory.gd")
+-const Definition = preload("res://scripts/model/item_definition.gd")
+-const DEFINITIONS = [preload("res://resources/prototype/hoe.tres"), preload("res://resources/prototype/watering_can.tres"), preload("res://resources/prototype/test_seed.tres")]
+-
+-var checks: Array[Dictionary] = []
+-var inventory: RefCounted
+-var farm: RefCounted
+-var observations: Array[bool] = []
+-var reentry: Dictionary = {}
+-var batch_events: int = 0
+-const CELL := Vector2i(1, 1)
+-const FEET := Vector2(72, 72)
+-
+-
+-func _init() -> void:
+-	call_deferred("_run")
+-
+-
+-func _check(name: String, passed: bool) -> void:
+-	checks.append({"name":name, "passed":passed})
+-
+-
+-func _inventory_event() -> void:
+-	observations.append(farm.get_plot(&"a", CELL).seed_id == &"prototype_seed" and farm.get_plot(&"a", CELL).watered and inventory.get_slot(2).quantity == 9)
+-	reentry = farm.try_apply(&"a", CELL, FEET)
+-
+-
+-func _farm_event(_map: StringName, _cell: Vector2i) -> void:
+-	observations.append(farm.get_plot(&"a", CELL).seed_id == &"prototype_seed" and farm.get_plot(&"a", CELL).watered and inventory.get_slot(2).quantity == 9)
+-
+-
+-func _batch_event() -> void:
+-	batch_events += 1
+-
+-
+-func _run() -> void:
+-	var no_blocks: Array[Vector2i] = []
+-	var bad_blocks: Array[Vector2i] = [Vector2i(5,0)]
+-	var probe := Inventory.new()
+-	_check("unconfigured_batch_rejected", probe.begin_batch() == &"not_configured")
+-	probe.configure(DEFINITIONS, 6)
+-	probe.changed.connect(_batch_event)
+-	_check("unmatched_end_rejected", probe.end_batch() == &"no_open_batch")
+-	_check("batch_starts", probe.begin_batch() == &"")
+-	_check("nested_batch_rejected", probe.begin_batch() == &"batch_already_open")
+-	probe.try_add(&"prototype_seed", 2)
+-	probe.select_slot(0)
+-	_check("batch_holds_notifications_not_state", batch_events == 0 and probe.get_slot(0).quantity == 2)
+-	_check("batch_emits_once_after_commit", probe.end_batch() == &"" and batch_events == 1)
+-	probe.begin_batch()
+-	probe.try_remove(0, 3)
+-	probe.end_batch()
+-	_check("failed_batch_change_has_no_event", batch_events == 1 and probe.get_slot(0).quantity == 2)
+-	probe.changed.disconnect(_batch_event)
+-	inventory = Inventory.new()
+-	var rock := Definition.new()
+-	rock.item_id = &"test_rock"
+-	rock.display_name = "测试石块"
+-	rock.kind = "material"
+-	rock.max_stack = 1
+-	inventory.configure(DEFINITIONS + [rock], 6)
+-	inventory.try_add(&"prototype_hoe", 1)
+-	inventory.try_add(&"prototype_watering_can", 1)
+-	inventory.try_add(&"prototype_seed", 10)
+-	inventory.try_add(&"test_rock", 1)
+-	farm = Farm.new()
+-	_check("invalid_inventory_rejected", farm.configure(Inventory.new()) == &"invalid_inventory")
+-	_check("unconfigured_operation_rejected", farm.try_apply(&"a", CELL, FEET).reason == &"not_configured")
+-	_check("unconfigured_map_registration_rejected", farm.register_map(&"a", Vector2.ZERO, 48, Vector2i(5,4), no_blocks, 96) == &"not_configured")
+-	_check("configure_inventory", farm.configure(inventory) == &"")
+-	_check("cannot_replace_inventory", farm.configure(probe) == &"already_configured")
+-	_check("empty_map_id_rejected", farm.register_map(&"", Vector2.ZERO, 48, Vector2i(5,4), no_blocks, 96) == &"invalid_map")
+-	_check("zero_cell_size_rejected", farm.register_map(&"bad", Vector2.ZERO, 0, Vector2i(5,4), no_blocks, 96) == &"invalid_map")
+-	_check("empty_dimensions_rejected", farm.register_map(&"bad", Vector2.ZERO, 48, Vector2i(0,4), no_blocks, 96) == &"invalid_map")
+-	_check("nonfinite_range_rejected", farm.register_map(&"bad", Vector2.ZERO, 48, Vector2i(5,4), no_blocks, NAN) == &"invalid_map")
+-	_check("out_of_map_blocker_rejects_registration", farm.register_map(&"bad", Vector2.ZERO, 48, Vector2i(5,4), bad_blocks, 96) == &"invalid_map")
+-	var blockers: Array[Vector2i] = [Vector2i(2,1)]
+-	_check("register_map", farm.register_map(&"a", Vector2.ZERO, 48, Vector2i(5,4), blockers, 96) == &"")
+-	_check("duplicate_map_rejected", farm.register_map(&"a", Vector2.ZERO, 48, Vector2i(5,4), no_blocks, 96) == &"duplicate_map")
+-	_check("second_map_has_independent_transform", farm.register_map(&"b", Vector2.ZERO, 48, Vector2i(5,4), no_blocks, 96, Transform2D(0, Vector2(400,200))) == &"")
+-	_check("unknown_map_rejected", farm.try_apply(&"missing", CELL, FEET).reason == &"unknown_map")
+-	_check("invalid_map_view_is_empty", farm.get_plot(&"missing", CELL).is_empty() and farm.get_plots(&"missing").is_empty())
+-	_check("default_plot_has_combined_fields", farm.get_plot(&"a", CELL) == {"tilled":false,"seed_id":&"","watered":false})
+-	_check("no_automatic_tool", farm.try_apply(&"a", CELL, FEET).reason == &"no_selection")
+-	inventory.select_slot(5)
+-	_check("empty_slot_rejected", farm.try_apply(&"a", CELL, FEET).reason == &"empty_slot")
+-	inventory.select_slot(3)
+-	_check("unsupported_material_rejected", farm.try_apply(&"a", CELL, FEET).reason == &"unsupported_item")
+-	inventory.select_slot(0)
+-	var before: Array = inventory.get_slots()
+-	_check("negative_and_upper_boundary_rejected", farm.try_apply(&"a",Vector2i(-1,0),FEET).reason == &"outside" and farm.try_apply(&"a",Vector2i(5,0),FEET).reason == &"outside")
+-	_check("blocker_rejected", farm.try_apply(&"a",Vector2i(2,1),Vector2(120,72)).reason == &"blocked")
+-	_check("range_slightly_outside_rejected", farm.try_apply(&"a",Vector2i.ZERO,Vector2(120.01,24)).reason == &"too_far")
+-	_check("diagonal_uses_euclidean_range", farm.try_apply(&"a",Vector2i.ZERO,Vector2(96,96)).reason == &"too_far")
+-	_check("nonfinite_feet_rejected", farm.try_apply(&"a",CELL,Vector2(NAN,0)).reason == &"too_far")
+-	_check("invalid_targets_preserve_all_state", inventory.get_slots() == before and farm.get_plots(&"a").is_empty())
+-	_check("range_exact_boundary_allowed", farm.try_apply(&"a",Vector2i.ZERO,Vector2(120,24)).reason == &"till")
+-	_check("till_succeeds_without_consuming_tool", farm.try_apply(&"a",CELL,FEET).ok and inventory.get_slots() == before and farm.get_plot(&"a",CELL).tilled)
+-	_check("repeat_till_rejected", farm.try_apply(&"a",CELL,FEET).reason == &"already_tilled")
+-	inventory.select_slot(1)
+-	_check("water_raw_ground_rejected", farm.try_apply(&"a",Vector2i(3,2),Vector2(168,120)).reason == &"not_tilled")
+-	inventory.select_slot(2)
+-	_check("plant_raw_ground_preserves_seed", farm.try_apply(&"a",Vector2i(3,2),Vector2(168,120)).reason == &"not_tilled" and inventory.get_slot(2).quantity == 10)
+-	inventory.select_slot(1)
+-	_check("can_water_empty_tilled_plot", farm.try_apply(&"a",CELL,FEET).ok and farm.get_plot(&"a",CELL).watered and farm.get_plot(&"a",CELL).seed_id == &"")
+-	_check("repeat_water_rejected", farm.try_apply(&"a",CELL,FEET).reason == &"already_watered")
+-	inventory.select_slot(2)
+-	inventory.changed.connect(_inventory_event)
+-	farm.changed.connect(_farm_event)
+-	_check("plant_commits_seed_and_plot", farm.try_apply(&"a",CELL,FEET).ok and inventory.get_slot(2).quantity == 9 and farm.get_plot(&"a",CELL).seed_id == &"prototype_seed")
+-	_check("both_observers_see_combined_committed_state", observations == [true,true])
+-	_check("synchronous_reentry_rejected", reentry.reason == &"busy")
+-	_check("plant_preserves_preexisting_water", farm.get_plot(&"a",CELL).watered)
+-	_check("repeat_plant_has_no_consumption_or_events", farm.try_apply(&"a",CELL,FEET).reason == &"already_seeded" and inventory.get_slot(2).quantity == 9 and observations.size() == 2)
+-	inventory.changed.disconnect(_inventory_event)
+-	farm.changed.disconnect(_farm_event)
+-	_check("same_coordinates_do_not_alias_maps", not farm.get_plot(&"b",CELL).tilled)
+-	inventory.select_slot(0)
+-	_check("map_world_transform_applies_to_range", farm.try_apply(&"b",CELL,FEET).reason == &"too_far" and farm.try_apply(&"b",CELL,FEET+Vector2(400,200)).ok)
+-	var alt := Vector2i(1,2)
+-	var alt_feet := Vector2(72,120)
+-	farm.try_apply(&"a",alt,alt_feet)
+-	inventory.select_slot(2)
+-	farm.try_apply(&"a",alt,alt_feet)
+-	inventory.select_slot(1)
+-	_check("water_after_plant_keeps_seed", farm.try_apply(&"a",alt,alt_feet).ok and farm.get_plot(&"a",alt).seed_id == &"prototype_seed" and farm.get_plot(&"a",alt).watered and inventory.get_slot(2).quantity == 8)
+-	var copy: Dictionary = farm.get_plot(&"a",CELL)
+-	copy.seed_id = &"corrupt"
+-	var all_copy: Dictionary = farm.get_plots(&"a")
+-	all_copy.clear()
+-	_check("plot_read_views_are_detached", farm.get_plot(&"a",CELL).seed_id == &"prototype_seed" and not farm.get_plots(&"a").is_empty())
+-	blockers.append(Vector2i(4,0))
+-	inventory.select_slot(0)
+-	_check("map_configuration_copies_blockers", farm.try_apply(&"a",Vector2i(4,0),Vector2(216,24)).ok)
+-	inventory.begin_batch()
+-	_check("external_inventory_batch_rejects_operation", farm.try_apply(&"a",Vector2i(3,0),Vector2(168,24)).reason == &"inventory_busy" and not farm.get_plot(&"a",Vector2i(3,0)).tilled)
+-	inventory.end_batch()
+-	farm.try_apply(&"a",Vector2i(3,2),Vector2(168,120))
+-	inventory.try_remove(2,8)
+-	inventory.select_slot(2)
+-	_check("exhausted_seed_cannot_change_plot", farm.try_apply(&"a",Vector2i(3,2),Vector2(168,120)).reason == &"empty_slot" and farm.get_plot(&"a",Vector2i(3,2)).seed_id == &"")
+-	inventory.try_add(&"prototype_seed",1)
+-	_check("last_seed_consumed_once_no_auto_switch", farm.try_apply(&"a",Vector2i(3,2),Vector2(168,120)).ok and inventory.get_slot(2).quantity == 0 and inventory.get_selection().slot_index == 2)
+-	_check("next_attempt_after_last_seed_is_rejected", not farm.try_apply(&"a",Vector2i(3,2),Vector2(168,120)).ok and inventory.get_slot(2).quantity == 0)
+-	var failures := 0
+-	for check in checks:
+-		if not check.passed:
+-			failures += 1
+-	print("P1_07_MODEL=",JSON.stringify({"result":"PASS" if failures == 0 else "FAIL","checks":checks,"count":checks.size(),"failures":failures}))
+-	quit(0 if failures == 0 else 1)
+diff --git a/tests/fixtures/item_definition.tres b/tests/fixtures/item_definition.tres
+deleted file mode 100644
+--- a/tests/fixtures/item_definition.tres
++++ /dev/null
+@@ -1,11 +0,0 @@
+-[gd_resource type="Resource" load_steps=2 format=3]
+-
+-[ext_resource type="Script" path="res://scripts/model/item_definition.gd" id="1"]
+-
+-[resource]
+-script = ExtResource("1")
+-item_id = &"test_hoe"
+-display_name = "测试锄头"
+-kind = "tool"
+-max_stack = 1
+-tool_action = &"till"
+diff --git a/tests/item_model_test.gd b/tests/item_model_test.gd
+deleted file mode 100644
+--- a/tests/item_model_test.gd
++++ /dev/null
+@@ -1,176 +0,0 @@
+-extends SceneTree
+-## Model contracts and conservation; fixture numbers are not gameplay defaults.
+-
+-const Definition = preload("res://scripts/model/item_definition.gd")
+-const Catalog = preload("res://scripts/model/item_catalog.gd")
+-const Inventory = preload("res://scripts/model/inventory.gd")
+-
+-var checks: Array[Dictionary] = []
+-var changes: int = 0
+-var notifications: Array = []
+-
+-
+-func _init() -> void:
+-	call_deferred("_run")
+-
+-
+-func _check(name: String, passed: bool) -> void:
+-	checks.append({"name": name, "passed": passed})
+-
+-
+-func _definition(id: StringName, maximum: int, kind: String = "material", action: StringName = &"") -> Resource:
+-	var item := Definition.new()
+-	item.item_id = id
+-	item.display_name = "测试物品"
+-	item.max_stack = maximum
+-	item.kind = kind
+-	item.tool_action = action
+-	return item
+-
+-
+-func _totals(slots: Array) -> Dictionary:
+-	var totals: Dictionary = {}
+-	for slot in slots:
+-		if slot.quantity > 0:
+-			totals[slot.item_id] = int(totals.get(slot.item_id, 0)) + int(slot.quantity)
+-	return totals
+-
+-
+-func _run() -> void:
+-	var fixture_path := "res://tests/fixtures/item_definition.tres"
+-	for argument in OS.get_cmdline_user_args():
+-		if argument.begins_with("--fixture="):
+-			fixture_path = argument.trim_prefix("--fixture=")
+-	var hoe: Resource = load(fixture_path)
+-	_check("tres_definition_loads", hoe is Definition and hoe.item_id == &"test_hoe" and hoe.validation_error() == &"")
+-	_check("empty_definition_rejected", Definition.new().validation_error() == &"invalid_item_id")
+-	for id in [&"种子", &"Seed", &"2seed", &"seed-name", &"seed name"]:
+-		_check("invalid_id_" + String(id), _definition(id, 2).validation_error() == &"invalid_item_id")
+-	var bad: Resource = _definition(&"valid", 0)
+-	_check("zero_stack_rejected", bad.validation_error() == &"invalid_max_stack")
+-	bad.max_stack = -1
+-	_check("negative_stack_rejected", bad.validation_error() == &"invalid_max_stack")
+-	bad.max_stack = 1
+-	bad.display_name = "  "
+-	_check("blank_display_name_rejected", bad.validation_error() == &"missing_display_name")
+-	bad.display_name = "中文"
+-	bad.kind = "invalid"
+-	_check("unknown_kind_rejected", bad.validation_error() == &"invalid_kind")
+-	_check("tool_requires_action", _definition(&"hoe", 1, "tool").validation_error() == &"invalid_tool_action")
+-	_check("non_tool_cannot_claim_action", _definition(&"seed", 3, "seed", &"till").validation_error() == &"unexpected_tool_action")
+-	var catalog := Catalog.new()
+-	_check("empty_catalog_rejected", catalog.configure([]) == &"empty_catalog")
+-	_check("wrong_resource_rejected", catalog.configure([Resource.new()]) == &"invalid_definition")
+-	_check("null_definition_rejected", catalog.configure([null]) == &"invalid_definition")
+-	var seed: Resource = _definition(&"test_seed", 3, "seed")
+-	var duplicate: Resource = _definition(&"test_seed", 5, "seed")
+-	_check("duplicate_ids_reject_entire_catalog", catalog.configure([hoe, seed, duplicate]) == &"duplicate_item_id" and catalog.get_definition(&"test_hoe").is_empty())
+-	var wood: Resource = _definition(&"test_wood", 2)
+-	var water: Resource = _definition(&"test_water", 1, "tool", &"water")
+-	_check("catalog_accepts_valid_definitions", catalog.configure([hoe, seed, wood, water]) == &"")
+-	seed.display_name = "English seed"
+-	seed.max_stack = 999
+-	_check("catalog_snapshots_shared_resources", catalog.get_definition(&"test_seed").max_stack == 3 and catalog.get_definition(&"test_seed").display_name == "测试物品")
+-	var definition_copy: Dictionary = catalog.get_definition(&"test_seed")
+-	definition_copy.max_stack = 900
+-	_check("catalog_returns_detached_copies", catalog.get_definition(&"test_seed").max_stack == 3)
+-	_check("catalog_cannot_be_reconfigured", catalog.configure([wood]) == &"already_configured")
+-	_check("unknown_definition_is_explicit", catalog.get_definition(&"unknown").is_empty())
+-	seed.max_stack = 3
+-	var definitions: Array = [hoe, seed, wood, water]
+-	var inventory := Inventory.new()
+-	_check("unconfigured_add_rejected", inventory.try_add(&"test_seed", 1).reason == &"not_configured")
+-	_check("unconfigured_remove_rejected", inventory.try_remove(0, 1).reason == &"not_configured")
+-	_check("unconfigured_select_rejected", inventory.select_slot(0).reason == &"not_configured" and inventory.get_selected_action() == &"")
+-	_check("zero_capacity_rejected", inventory.configure(definitions, 0).reason == &"invalid_capacity" and inventory.capacity() == 0)
+-	_check("negative_capacity_rejected", inventory.configure(definitions, -1).reason == &"invalid_capacity")
+-	_check("invalid_config_does_not_publish_slots", inventory.configure([bad], 4).reason == &"invalid_kind" and inventory.capacity() == 0)
+-	_check("configured_slots_empty_unselected", inventory.configure(definitions, 3).ok and inventory.capacity() == 3 and inventory.get_selection() == {"slot_index": -1} and _totals(inventory.get_slots()).is_empty())
+-	inventory.changed.connect(func():
+-		changes += 1
+-		notifications.append(inventory.get_slots()))
+-	_check("inventory_cannot_reset", inventory.configure(definitions, 1).reason == &"already_configured" and inventory.capacity() == 3)
+-	_check("negative_slot_not_python_index", inventory.get_slot(-1).is_empty() and inventory.get_slot(3).is_empty())
+-	_check("zero_add_rejected", inventory.try_add(&"test_seed", 0).reason == &"invalid_quantity")
+-	_check("negative_add_rejected", inventory.try_add(&"test_seed", -1).reason == &"invalid_quantity")
+-	_check("unknown_add_rejected", inventory.try_add(&"unknown", 1).reason == &"unknown_item" and changes == 0)
+-	_check("add_splits_stack_without_selecting", inventory.try_add(&"test_seed", 4).ok and inventory.get_slot(0).quantity == 3 and inventory.get_slot(1).quantity == 1 and changes == 1 and inventory.get_selection().slot_index == -1)
+-	_check("observer_sees_complete_commit", notifications[0] == inventory.get_slots() and _totals(notifications[0])[&"test_seed"] == 4)
+-	_check("top_up_existing_before_empty", inventory.try_add(&"test_seed", 2).ok and inventory.get_slot(1).quantity == 3 and inventory.get_slot(2).quantity == 0)
+-	_check("fill_last_slot_with_tool", inventory.try_add(&"test_hoe", 1).ok and inventory.get_slot(2).item_id == &"test_hoe" and inventory.get_selected_action() == &"")
+-	var before: Array = inventory.get_slots()
+-	var before_changes := changes
+-	_check("full_inventory_rejects_whole_add", inventory.try_add(&"test_wood", 1).reason == &"insufficient_space" and before == inventory.get_slots() and changes == before_changes)
+-	_check("removal_overdraw_rejected", inventory.try_remove(1, 4).reason == &"insufficient_quantity" and before == inventory.get_slots())
+-	_check("zero_negative_removal_rejected", inventory.try_remove(0, 0).reason == &"invalid_quantity" and inventory.try_remove(0, -1).reason == &"invalid_quantity")
+-	_check("invalid_remove_slot_rejected", inventory.try_remove(-1, 1).reason == &"invalid_slot" and inventory.try_remove(3, 1).reason == &"invalid_slot" and changes == before_changes)
+-	_check("manual_tool_selection", inventory.select_slot(2).ok and inventory.get_selected_action() == &"till" and inventory.get_selection().item_id == &"test_hoe")
+-	before_changes = changes
+-	_check("same_selection_has_no_extra_event", inventory.select_slot(2).ok and changes == before_changes)
+-	_check("invalid_selection_preserves_tool", inventory.select_slot(-1).reason == &"invalid_slot" and inventory.select_slot(3).reason == &"invalid_slot" and inventory.get_selected_action() == &"till" and changes == before_changes)
+-	_check("selecting_seed_never_auto_selects_tool", inventory.select_slot(0).ok and inventory.get_selected_action() == &"")
+-	_check("drain_slot_clears_id_keeps_selection", inventory.try_remove(0, 3).ok and inventory.get_slot(0) == {"item_id": &"", "quantity": 0} and inventory.get_selection().slot_index == 0)
+-	_check("selected_slot_reads_live_contents", inventory.try_add(&"test_water", 1).ok and inventory.get_selected_action() == &"water" and inventory.get_selection().item_id == &"test_water")
+-	_check("draining_selected_tool_removes_action", inventory.try_remove(0, 1).ok and inventory.get_selected_action() == &"" and inventory.get_selection().slot_index == 0)
+-	_check("removing_empty_slot_rejected", inventory.try_remove(0, 1).reason == &"insufficient_quantity")
+-	_check("partial_remove", inventory.try_remove(1, 1).ok and inventory.get_slot(1).quantity == 2)
+-	before = inventory.get_slots()
+-	before_changes = changes
+-	_check("failed_add_rolls_back_top_up_and_new_stack", inventory.try_add(&"test_seed", 5).reason == &"insufficient_space" and inventory.get_slots() == before and changes == before_changes)
+-	_check("exact_remaining_capacity_succeeds", inventory.try_add(&"test_seed", 4).ok and _totals(inventory.get_slots())[&"test_seed"] == 6)
+-	var slots_copy: Array = inventory.get_slots()
+-	slots_copy[0].quantity = 999
+-	slots_copy.clear()
+-	var slot_copy: Dictionary = inventory.get_slot(0)
+-	slot_copy.item_id = &"corrupt"
+-	var selection_copy: Dictionary = inventory.get_selection()
+-	selection_copy.quantity = 123
+-	_check("all_slot_views_are_detached", inventory.get_slot(0).quantity == 3 and inventory.get_slot(0).item_id == &"test_seed")
+-	seed.max_stack = 1
+-	_check("inventory_owns_definition_snapshot", inventory.get_definition(&"test_seed").max_stack == 3)
+-	var other := Inventory.new()
+-	_check("capacity_is_configurable_per_instance", other.configure(definitions, 1).ok and other.capacity() == 1 and other.get_slot(0).quantity == 0 and inventory.capacity() == 3)
+-	var large := Inventory.new()
+-	var huge: Resource = _definition(&"huge", 9223372036854775807)
+-	_check("large_quantities_do_not_overflow", large.configure([huge], 1).ok and large.try_add(&"huge", 9223372036854775807).ok and large.try_add(&"huge", 1).reason == &"insufficient_space" and large.get_slot(0).quantity == 9223372036854775807)
+-	seed.max_stack = 3
+-	var sequence := Inventory.new()
+-	sequence.configure(definitions, 5)
+-	var random := RandomNumberGenerator.new()
+-	random.seed = 20261019
+-	var valid := true
+-	var ids: Array[StringName] = [&"test_seed", &"test_wood", &"test_hoe", &"test_water"]
+-	for step in range(250):
+-		var prior: Array = sequence.get_slots()
+-		var counts: Dictionary = _totals(prior)
+-		var amount := random.randi_range(1, 8)
+-		var item_id: StringName = ids[random.randi_range(0, 3)]
+-		var response: Dictionary
+-		if random.randi_range(0, 1) == 0:
+-			response = sequence.try_add(item_id, amount)
+-			if response.ok:
+-				counts[item_id] = int(counts.get(item_id, 0)) + amount
+-		else:
+-			var index := random.randi_range(-1, 5)
+-			response = sequence.try_remove(index, amount)
+-			if response.ok:
+-				item_id = prior[index].item_id
+-				counts[item_id] -= amount
+-				if counts[item_id] == 0:
+-					counts.erase(item_id)
+-		if not response.ok:
+-			valid = valid and sequence.get_slots() == prior
+-		valid = valid and _totals(sequence.get_slots()) == counts
+-		for slot in sequence.get_slots():
+-			if slot.quantity == 0:
+-				valid = valid and slot.item_id == &""
+-			else:
+-				var rule: Dictionary = sequence.get_definition(slot.item_id)
+-				valid = valid and not rule.is_empty() and slot.quantity > 0 and slot.quantity <= rule.max_stack
+-	_check("250_operations_conserve_counts_bounds_and_rejected_state", valid)
+-	var failures := 0
+-	for check in checks:
+-		if not check.passed:
+-			failures += 1
+-	print("P1_05_RESULT=", JSON.stringify({"result": "PASS" if failures == 0 else "FAIL", "checks": checks, "count": checks.size(), "failures": failures, "sequence_operations": 250}))
+-	quit(0 if failures == 0 else 1)
+diff --git a/tests/reuse_adapter_test.gd b/tests/reuse_adapter_test.gd
+deleted file mode 100644
+--- a/tests/reuse_adapter_test.gd
++++ /dev/null
+@@ -1,346 +0,0 @@
+-extends SceneTree
+-## Fixture-only S1 validation. No new farm gameplay, crop roster or save format.
+-const Main = preload("res://scripts/main.gd")
+-const Region = preload("res://scripts/region.gd")
+-const Geo = preload("res://scripts/geometry.gd")
+-const Bridge = preload("res://tests/reuse_model_adapter.gd")
+-const Inventory = preload("res://scripts/model/inventory.gd")
+-const Definition = preload("res://scripts/model/item_definition.gd")
+-const OTHER := &"other_region_fixture"
+-var checks: Array[Dictionary] = []
+-var bridge: RefCounted
+-var scene: Node2D
+-var hover_failure: Dictionary = {}
+-
+-func _initialize() -> void:
+-	_run.call_deferred()
+-
+-func record(label: String, okay: bool, details: Dictionary = {}) -> void:
+-	checks.append({"test": label, "passed": okay, "details": details})
+-	print("%s %s %s" % ["PASS" if okay else "FAIL", label, JSON.stringify(details)])
+-
+-func ticks(count: int) -> void:
+-	for i in count:
+-		await physics_frame
+-
+-func definition(id: StringName, kind: String, maximum: int, action: StringName = &"") -> Resource:
+-	var value := Definition.new()
+-	value.item_id = id
+-	value.display_name = String(id)
+-	value.kind = kind
+-	value.max_stack = maximum
+-	value.tool_action = action
+-	return value
+-
+-func fixture_inventory() -> RefCounted:
+-	var result := Inventory.new()
+-	var definitions := [definition(&"fixture_hoe", "tool", 1, &"till"), definition(&"fixture_can", "tool", 1, &"water"),
+-		definition(&"fixture_seed", "seed", 16), definition(&"fixture_produce", "material", 5)]
+-	result.configure(definitions, 4)
+-	result.try_add(&"fixture_hoe", 1)
+-	result.try_add(&"fixture_can", 1)
+-	result.try_add(&"fixture_seed", 6)
+-	return result
+-
+-func fixture_growth() -> Dictionary:
+-	return {&"fixture_seed": {"produce": &"fixture_produce", "nights": 1}}
+-
+-func total(item: StringName) -> int:
+-	var result := 0
+-	for slot: Dictionary in bridge.inventory.get_slots():
+-		if slot.item_id == item:
+-			result += slot.quantity
+-	return result
+-
+-func digest() -> Dictionary:
+-	return {"inventory": bridge.inventory.export_state(),
+-		"farm": bridge.farm.get_plots(&"farm"), "other": bridge.farm.get_plots(OTHER)}
+-
+-func view_digest(target: Node) -> Dictionary:
+-	return {"wet": target.wet_tiles.duplicate(), "models": digest(),
+-		"counts": [target.pickup_count, target.water_successes, target.water_sound_count, target.click_attempts],
+-		"phase": target.phase, "watering_age": target.watering_age, "watering_tile": target.watering_tile,
+-		"audio_playing": target.water_sound.playing, "audio_events": target.audio_events.duplicate(true)}
+-
+-func apply(index: int, action: StringName, map_id: StringName = &"farm") -> Dictionary:
+-	var target: Dictionary = bridge.resolve(map_id, index)
+-	return bridge.apply_action(map_id, index, target.center, action)
+-
+-func unchanged_rejection(label: String, map_id: StringName, index: int, feet: Vector2, action: StringName, reason: StringName) -> void:
+-	var before := digest()
+-	var result: Dictionary = bridge.apply_action(map_id, index, feet, action)
+-	record(label, not result.ok and result.reason == reason and digest() == before, {"reason": String(result.reason)})
+-
+-func walk(point: Vector2) -> bool:
+-	var goal := Geo.project(point)
+-	scene.player.driven = true
+-	for i in 800:
+-		if scene.phase != "idle":
+-			return false
+-		if scene.player.position.distance_to(goal) < 3:
+-			scene.player.drive_vector = Vector2.ZERO
+-			await ticks(2)
+-			return true
+-		scene.player.drive_vector = (goal - scene.player.position).normalized()
+-		await ticks(1)
+-	scene.player.drive_vector = Vector2.ZERO
+-	return false
+-
+-func route(points: Array) -> bool:
+-	for point: Vector2 in points:
+-		if not await walk(point):
+-			return false
+-	return true
+-
+-func idle() -> bool:
+-	for i in 180:
+-		if scene.phase == "idle" and not scene.player.movement_locked:
+-			return true
+-		await ticks(1)
+-	return false
+-
+-func cross(destination: String) -> Dictionary:
+-	var count: int = scene.transition_count
+-	scene.player.driven = true
+-	scene.player.drive_vector = Vector2.DOWN if destination == "farm" else Vector2.UP
+-	for i in 400:
+-		await ticks(1)
+-		if scene.region.region_id == destination:
+-			break
+-	var arrived: bool = await idle()
+-	var start: Vector2 = scene.player.position
+-	await ticks(20) # Keep holding after fade; verify real physical continuation.
+-	scene.player.drive_vector = Vector2.ZERO
+-	await ticks(2)
+-	var continued: float = scene.player.position.distance_to(start)
+-	return {"ok": arrived and scene.region.region_id == destination and scene.transition_count == count + 1 and continued > 15,
+-		"held_continued_px": continued, "transition_count": scene.transition_count}
+-
+-func enter_farm() -> bool:
+-	if not await route(Region.COURT_PATH):
+-		return false
+-	return (await cross("farm")).ok
+-
+-func hover_all() -> bool:
+-	hover_failure = {}
+-	for index in Region.COLS * Region.ROWS:
+-		var event := InputEventMouseMotion.new()
+-		# Synthetic native-style events enter in window pixels. Godot converts
+-		# through final_transform before V08 receives viewport event.position.
+-		event.position = scene.get_viewport().get_final_transform() * (scene.get_canvas_transform() * scene.region.tile_center(index))
+-		Input.parse_input_event(event)
+-		await ticks(3)
+-		if scene.region.target_tile != index:
+-			hover_failure = scene._hover_diagnostics()
+-			hover_failure["expected_index"] = index
+-			hover_failure["actual_index"] = scene.region.target_tile
+-			hover_failure["injected_position"] = [event.position.x, event.position.y]
+-			return false
+-		var resolved: Dictionary = bridge.resolve(StringName(scene.region.region_id), scene.region.target_tile)
+-		if not resolved.ok or resolved.center.distance_to(scene.region.tile_center(index)) > 0.001:
+-			return false
+-	return true
+-
+-func _run() -> void:
+-	var user_path := ProjectSettings.globalize_path("user://").replace("\\", "/")
+-	var appdata := OS.get_environment("APPDATA").replace("\\", "/").trim_suffix("/") + "/"
+-	var isolated := user_path.to_lower().begins_with(appdata.to_lower()) and "/runtime-profile/adapter/" in appdata.to_lower()
+-	record("actual_user_data_isolated_before_gameplay", isolated, {"user_data": user_path})
+-	if not isolated:
+-		_finish()
+-		return
+-	bridge = Bridge.new()
+-	record("unconfigured_bridge_rejects_map_registration", bridge.register_v08_farm(Main.WATER_RANGE) == &"not_configured")
+-	record("configure_only_legacy_pure_models_with_explicit_fixtures", bridge.configure(fixture_inventory(), fixture_growth()) == &"")
+-	record("register_actual_v08_projected_patch", bridge.register_v08_farm(Main.WATER_RANGE) == &"")
+-	var projected := Transform2D(Geo.GROUND_X, Geo.GROUND_Y, Vector2(1400, 230))
+-	record("register_separate_region_fixture_not_a_new_scene", bridge.register_patch(OTHER, Region.PLOT.position, int(Region.TILE_SIZE), Vector2i(Region.COLS, Region.ROWS), projected, Main.WATER_RANGE) == &"")
+-	record("duplicate_patch_registration_rejected", bridge.register_v08_farm(Main.WATER_RANGE) == &"duplicate_map")
+-	var centers_match := true
+-	for index in Region.COLS * Region.ROWS:
+-		var expected := Geo.project(Region.PLOT.position + Vector2(index % Region.COLS + 0.5, floori(float(index) / Region.COLS) + 0.5) * Region.TILE_SIZE)
+-		centers_match = centers_match and bridge.resolve(&"farm", index).center.distance_to(expected) < 0.001
+-	record("all_six_cells_use_full_skew_projection", centers_match)
+-	var center: Vector2 = bridge.resolve(&"farm", 0).center
+-	unchanged_rejection("unknown_region_has_no_fallback_to_same_tile_index", &"missing", 0, center, &"till", &"unknown_patch")
+-	unchanged_rejection("negative_index_rejected_atomically", &"farm", -1, center, &"till", &"outside")
+-	unchanged_rejection("upper_index_rejected_atomically", &"farm", 6, center, &"till", &"outside")
+-	unchanged_rejection("unknown_action_rejected_atomically", &"farm", 0, center, &"fixture_unknown", &"unsupported_action")
+-	unchanged_rejection("no_tool_selection_rejected_without_equipping", &"farm", 0, center, &"water", &"no_selection")
+-	bridge.inventory.select_slot(2)
+-	unchanged_rejection("plant_raw_ground_keeps_seeds", &"farm", 0, center, &"plant", &"not_tilled")
+-
+-	root.size = Vector2i(1280, 800)
+-	scene = Main.new()
+-	root.add_child(scene)
+-	await ticks(12)
+-	var arrived := await enter_farm()
+-	record("actual_v08_physics_path_and_held_exit_reach_farm", arrived)
+-	if not arrived:
+-		_finish()
+-		return
+-	record("normal_view_hover_maps_all_six_current_tiles", await hover_all())
+-	scene.overview = true
+-	scene._update_camera()
+-	await ticks(3)
+-	record("overview_hover_maps_all_six_current_tiles", await hover_all())
+-	scene.overview = false
+-	scene.follow_zoom = 0.85
+-	root.size = Vector2i(2560, 1494)
+-	scene._update_camera()
+-	await ticks(3)
+-	var resized_hover := await hover_all()
+-	record("resized_zoomed_headless_view_hover_maps_all_six_tiles", resized_hover, hover_failure)
+-	root.size = Vector2i(1280, 800)
+-	scene.follow_zoom = 1.10
+-	scene._update_camera()
+-	await ticks(3)
+-	record("actual_physics_approaches_first_patch", await walk(Vector2(480, 530)))
+-	var pointer := InputEventMouseMotion.new()
+-	pointer.position = scene.get_viewport().get_final_transform() * (scene.get_canvas_transform() * scene.region.tile_center(0))
+-	Input.parse_input_event(pointer)
+-	await ticks(3)
+-	var target_index: int = scene.region.target_tile
+-	bridge.inventory.select_slot(0)
+-	var before := digest()
+-	var till: Dictionary = bridge.apply_action(StringName(scene.region.region_id), target_index, scene.player.position, &"till")
+-	record("actual_hover_and_real_feet_feed_legacy_till", target_index == 0 and till.ok and till.reason == &"till" and total(&"fixture_seed") == 6)
+-	unchanged_rejection("repeated_till_keeps_inventory_and_plot", &"farm", 0, scene.player.position, &"till", &"already_tilled")
+-	unchanged_rejection("explicit_action_does_not_silently_use_selected_hoe", &"farm", 0, scene.player.position, &"water", &"action_mismatch")
+-	bridge.inventory.select_slot(1)
+-	record("water_tilled_empty_tile", bridge.apply_action(&"farm", 0, scene.player.position, &"water").ok)
+-	bridge.inventory.select_slot(2)
+-	record("plant_consumes_exactly_one_seed_and_preserves_water", bridge.apply_action(&"farm", 0, scene.player.position, &"plant").ok and total(&"fixture_seed") == 5 and bridge.farm.get_plot(&"farm", Vector2i.ZERO).watered)
+-	unchanged_rejection("duplicate_plant_does_not_consume_seed", &"farm", 0, center, &"plant", &"already_seeded")
+-	bridge.inventory.select_slot(1)
+-	unchanged_rejection("duplicate_water_keeps_state", &"farm", 0, center, &"water", &"already_watered")
+-	bridge.inventory.select_slot(0)
+-	var edge: Vector2 = bridge.resolve(&"farm", 2).center
+-	record("candidate_range_exact_boundary_uses_projected_world_units", bridge.apply_action(&"farm", 2, edge + Vector2(Main.WATER_RANGE, 0), &"till").ok)
+-	unchanged_rejection("candidate_range_just_outside_rejected", &"farm", 5, bridge.resolve(&"farm", 5).center + Vector2(Main.WATER_RANGE + 0.01, 0), &"till", &"too_far")
+-	unchanged_rejection("nonfinite_feet_rejected_without_state_change", &"farm", 5, Vector2(NAN, 0), &"till", &"too_far")
+-	unchanged_rejection("other_region_requires_its_own_projected_position", OTHER, 0, center, &"till", &"too_far")
+-	record("other_region_same_index_can_be_tilled_independently", apply(0, &"till", OTHER).ok and bridge.farm.get_plot(&"farm", Vector2i.ZERO).seed_id == &"fixture_seed")
+-	bridge.inventory.select_slot(2)
+-	record("other_region_seed_uses_shared_inventory_once", apply(0, &"plant", OTHER).ok and total(&"fixture_seed") == 4)
+-	bridge.inventory.select_slot(1)
+-	record("other_region_water_does_not_alias_farm", apply(0, &"water", OTHER).ok and bridge.wet_view(OTHER)[0] and bridge.wet_view(&"farm")[0])
+-	record("actual_physics_approaches_second_patch", await walk(Vector2(540, 530)))
+-	bridge.inventory.select_slot(0)
+-	record("second_tile_till", bridge.apply_action(&"farm", 1, scene.player.position, &"till").ok)
+-	bridge.inventory.select_slot(2)
+-	record("second_tile_plant", bridge.apply_action(&"farm", 1, scene.player.position, &"plant").ok)
+-	bridge.inventory.select_slot(1)
+-	record("second_tile_water", bridge.apply_action(&"farm", 1, scene.player.position, &"water").ok)
+-	bridge.inventory.select_slot(0)
+-	record("dry_fixture_tile_till", apply(4, &"till").ok)
+-	bridge.inventory.select_slot(2)
+-	record("dry_fixture_tile_plant", apply(4, &"plant").ok)
+-	before = digest()
+-	var settled: Array = bridge.farm.export_plots(&"farm", true)
+-	record("fixture_night_export_is_detached_and_does_not_advance_live_state", digest() == before)
+-	var invalid_plots: Array = settled.duplicate(true)
+-	var first_cell := Vector2i(invalid_plots[0].cell[0], invalid_plots[0].cell[1])
+-	var original_first: Dictionary = bridge.farm.get_plot(&"farm", first_cell)
+-	var first_would_change: bool = invalid_plots[0].watered != original_first.watered or invalid_plots[0].growth != original_first.growth
+-	invalid_plots[-1].cell = invalid_plots[0].cell.duplicate()
+-	var before_invalid_farm := digest()
+-	var farm_error: StringName = bridge.farm.restore_plots(&"farm", invalid_plots)
+-	record("late_duplicate_farm_restore_rejects_target_other_map_and_inventory_atomically", first_would_change and farm_error == &"invalid_farm_state" and digest() == before_invalid_farm, {"reason": String(farm_error), "first_row_would_change": first_would_change})
+-	record("fixture_settlement_restores_only_this_map", bridge.farm.restore_plots(&"farm", settled) == &"" and bridge.wet_view(OTHER)[0])
+-	var restored_farm := digest()
+-	settled[0].watered = not settled[0].watered
+-	settled[0].growth = 0
+-	settled[0].cell[0] = -1
+-	record("successful_farm_restore_does_not_alias_input_rows_or_cells", digest() == restored_farm)
+-	record("watered_tiles_mature_and_clear_water_dry_tile_does_not_grow", bridge.farm.is_mature(bridge.farm.get_plot(&"farm", Vector2i(0, 0))) and bridge.farm.is_mature(bridge.farm.get_plot(&"farm", Vector2i(1, 0))) and bridge.farm.get_plot(&"farm", Vector2i(1, 1)).growth == 0 and not bridge.wet_view(&"farm").has(true))
+-	bridge.inventory.select_slot(1)
+-	unchanged_rejection("water_intent_on_mature_crop_never_auto_harvests", &"farm", 0, center, &"water", &"explicit_harvest_required")
+-	unchanged_rejection("immature_harvest_is_not_reinterpreted_as_watering", &"farm", 4, bridge.resolve(&"farm", 4).center, &"harvest", &"not_mature")
+-	record("explicit_harvest_adds_exactly_one_and_clears_crop", apply(0, &"harvest").ok and total(&"fixture_produce") == 1 and bridge.farm.get_plot(&"farm", Vector2i.ZERO).seed_id == &"" and bridge.farm.get_plot(&"farm", Vector2i.ZERO).tilled)
+-	unchanged_rejection("duplicate_harvest_cannot_duplicate_produce", &"farm", 0, center, &"harvest", &"not_mature")
+-	record("fill_fixture_inventory_capacity", bridge.inventory.try_add(&"fixture_produce", 4).ok)
+-	unchanged_rejection("full_inventory_keeps_entire_mature_plant", &"farm", 1, bridge.resolve(&"farm", 1).center, &"harvest", &"insufficient_space")
+-	bridge.inventory.try_remove(3, 1)
+-	record("freed_space_allows_one_harvest", apply(1, &"harvest").ok and total(&"fixture_produce") == 5)
+-	var inventory_before: Dictionary = bridge.inventory.export_state()
+-	var different: Dictionary = inventory_before.duplicate(true)
+-	different.slots[3].quantity = 4
+-	different.selected = 2
+-	var incoming: Dictionary = different.duplicate(true)
+-	var farm_before: Dictionary = bridge.farm.get_plots(&"farm")
+-	record("different_valid_inventory_restore_returns_success", bridge.inventory.restore_state(incoming) == &"" and bridge.inventory.export_state() == different and bridge.farm.get_plots(&"farm") == farm_before)
+-	incoming.slots[3].quantity = 1
+-	record("inventory_restore_does_not_alias_input", bridge.inventory.export_state() == different)
+-	var invalid: Dictionary = different.duplicate(true)
+-	invalid.slots[0] = {"item_id": "", "quantity": 0}
+-	invalid.slots[3].quantity = -1
+-	record("late_invalid_inventory_restore_is_atomic", bridge.inventory.restore_state(invalid) == &"invalid_inventory_state" and bridge.inventory.export_state() == different)
+-	record("restore_original_inventory_fixture", bridge.inventory.restore_state(inventory_before) == &"" and bridge.inventory.export_state() == inventory_before)
+-	record("water_remaining_dry_fixture_for_view_projection", apply(4, &"water").ok)
+-	var view_effects := [scene.pickup_count, scene.water_successes, scene.water_sound_count, scene.can_equipped, scene.player.position]
+-	record("explicit_copy_projects_model_water_to_existing_v08_view", bridge.copy_wet_to_v08(scene, &"farm") == &"" and scene.wet_tiles == bridge.wet_view(&"farm") and scene.wet_tiles[4])
+-	record("view_projection_replays_no_audio_action_or_inventory", view_effects == [scene.pickup_count, scene.water_successes, scene.water_sound_count, scene.can_equipped, scene.player.position] and not scene.water_sound.playing and bridge.inventory.export_state() == inventory_before)
+-	# Independent frozen Main fixture: no E/tool event or gameplay hook is added.
+-	var pouring_fixture := Main.new()
+-	root.add_child(pouring_fixture)
+-	pouring_fixture.set_process(false)
+-	pouring_fixture.set_physics_process(false)
+-	pouring_fixture.player.set_physics_process(false)
+-	pouring_fixture._load_region("farm", true)
+-	pouring_fixture.phase = "idle"
+-	pouring_fixture.can_equipped = true
+-	pouring_fixture.player.can_equipped = true
+-	pouring_fixture.watering_age = 0.2
+-	pouring_fixture.watering_tile = 4
+-	pouring_fixture.player.pour_age = 0.2
+-	pouring_fixture.player.pour_target = pouring_fixture.region.tile_center(4)
+-	record("independent_idle_pour_fixture_has_different_wet_projection", pouring_fixture.phase == "idle" and pouring_fixture.watering_age >= 0 and pouring_fixture.region.region_id == "farm" and pouring_fixture.wet_tiles != bridge.wet_view(&"farm"))
+-	var before_pour_restore := view_digest(pouring_fixture)
+-	var pour_restore_error: StringName = bridge.copy_wet_to_v08(pouring_fixture, &"farm")
+-	record("idle_active_pour_rejects_view_restore_without_state_counts_or_audio_changes", pour_restore_error == &"busy" and view_digest(pouring_fixture) == before_pour_restore, {"reason": String(pour_restore_error)})
+-	pouring_fixture.free()
+-	scene.wet_tiles[4] = false
+-	record("view_mirror_does_not_alias_model", bridge.wet_view(&"farm")[4])
+-	bridge.copy_wet_to_v08(scene, &"farm")
+-	var stable := digest()
+-	var inventory_id: int = bridge.inventory.get_instance_id()
+-	for turn in 2:
+-		var old_region: WeakRef = weakref(scene.region)
+-		record("walk_existing_return_path_%d" % turn, await route([Region.CAN_POINT, Region.FARM_ARRIVAL]))
+-		var to_court: Dictionary = await cross("courtyard")
+-		record("held_physical_return_to_courtyard_%d" % turn, to_court.ok, to_court)
+-		record("disposed_region_does_not_own_or_reset_models_%d" % turn, old_region.get_ref() == null and digest() == stable and bridge.inventory.get_instance_id() == inventory_id)
+-		var visual_before: Array = scene.wet_tiles.duplicate()
+-		record("courtyard_rejects_farm_view_copy_%d" % turn, bridge.copy_wet_to_v08(scene, &"farm") == &"wrong_region" and scene.wet_tiles == visual_before)
+-		record("actual_reentry_to_farm_%d" % turn, await enter_farm())
+-		record("reentry_uses_same_map_identity_and_state_%d" % turn, digest() == stable and bridge.copy_wet_to_v08(scene, &"farm") == &"" and scene.wet_tiles[4] and bridge.wet_view(OTHER)[0])
+-	var before_reset: Array = scene.wet_tiles.duplicate()
+-	scene.request_reset()
+-	record("view_restore_during_real_reset_is_rejected", bridge.copy_wet_to_v08(scene, &"farm") == &"busy" and scene.wet_tiles == before_reset)
+-	await idle()
+-	record("normal_R_does_not_erase_external_test_owned_models", digest() == stable)
+-	var another := Bridge.new()
+-	record("new_fixture_instance_has_no_automatic_previous_state_restore", another.configure(fixture_inventory(), fixture_growth()) == &"" and another.register_v08_farm(Main.WATER_RANGE) == &"" and not another.wet_view(&"farm").has(true) and another.farm.get_plots(&"farm").is_empty())
+-	_finish()
+-
+-func _finish() -> void:
+-	var passed := true
+-	for check in checks:
+-		passed = passed and check.passed
+-	var hashes := {}
+-	for path in ["scripts/main.gd", "scripts/actor.gd", "scripts/region.gd", "scripts/geometry.gd", "tests/run_tests.gd",
+-			"scripts/model/farm_model.gd", "scripts/model/inventory.gd", "scripts/model/item_catalog.gd", "scripts/model/item_definition.gd",
+-			"tests/item_model_test.gd", "tests/farm_model_test.gd", "tests/reuse_model_adapter.gd", "tests/reuse_adapter_test.gd", "tools/run_reuse_probe.ps1"]:
+-		hashes[path] = FileAccess.get_sha256("res://" + path)
+-	var report := {"kind": "S1 pure-model/V08 explicit test adapter; no normal-gameplay wiring",
+-		"engine": Engine.get_version_info().string, "passed": passed, "checks": checks, "source_sha256": hashes,
+-		"runtime_paths": {"user_data": ProjectSettings.globalize_path("user://"), "appdata": OS.get_environment("APPDATA"), "localappdata": OS.get_environment("LOCALAPPDATA"), "temp": OS.get_environment("TEMP"), "tmp": OS.get_environment("TMP")},
+-		"fixtures": {"slots": 4, "seed_quantity": 6, "growth_settlements": 1, "produce_stack": 5, "other_region_is_only_a_model_fixture": true},
+-		"limits": ["No native GUI/fullscreen/DPI run", "No normal V08 E/tool/watering landing hook or new farm UI", "No disk save, calendar, seasons, moisture model or perennial rules", "No production reset/ownership policy beyond explicit test pairing"]}
+-	var file := FileAccess.open("res://evidence/reuse-adapter-tests.json", FileAccess.WRITE)
+-	file.store_string(JSON.stringify(report, "  "))
+-	file.close()
+-	print("S1 REUSE RESULT: %s (%d checks)" % ["PASS" if passed else "FAIL", checks.size()])
+-	quit(0 if passed else 1)
+-
+diff --git a/tests/reuse_model_adapter.gd b/tests/reuse_model_adapter.gd
+deleted file mode 100644
+--- a/tests/reuse_model_adapter.gd
++++ /dev/null
+@@ -1,101 +0,0 @@
+-extends RefCounted
+-## S1 test-only bridge. No normal V08 input hook, calendar or disk persistence.
+-const Farm = preload("res://scripts/model/farm_model.gd")
+-const Region = preload("res://scripts/region.gd")
+-const Geo = preload("res://scripts/geometry.gd")
+-
+-var farm: RefCounted
+-var inventory: RefCounted
+-var _layouts: Dictionary = {}
+-
+-func configure(source_inventory: RefCounted, fixture_growth: Dictionary) -> StringName:
+-	if farm != null:
+-		return &"already_configured"
+-	var candidate := Farm.new()
+-	var error: StringName = candidate.configure(source_inventory)
+-	if error != &"":
+-		return error
+-	error = candidate.configure_growth(fixture_growth)
+-	if error != &"":
+-		return error
+-	inventory = source_inventory
+-	farm = candidate
+-	return &""
+-
+-func register_v08_farm(candidate_range: float) -> StringName:
+-	return register_patch(&"farm", Region.PLOT.position, int(Region.TILE_SIZE),
+-		Vector2i(Region.COLS, Region.ROWS), Transform2D(Geo.GROUND_X, Geo.GROUND_Y, Vector2.ZERO), candidate_range)
+-
+-func register_patch(map_id: StringName, origin: Vector2, cell_size: int, dimensions: Vector2i,
+-		map_to_world: Transform2D, candidate_range: float) -> StringName:
+-	if farm == null:
+-		return &"not_configured"
+-	var blockers: Array[Vector2i] = []
+-	var error: StringName = farm.register_map(map_id, origin, cell_size, dimensions, blockers, candidate_range, map_to_world)
+-	if error == &"":
+-		_layouts[map_id] = {"origin": origin, "cell_size": cell_size, "dimensions": dimensions, "transform": map_to_world}
+-	return error
+-
+-func resolve(map_id: StringName, index: int) -> Dictionary:
+-	if not _layouts.has(map_id):
+-		return _failure(&"unknown_patch")
+-	var layout: Dictionary = _layouts[map_id]
+-	var size: Vector2i = layout.dimensions
+-	if index < 0 or index >= size.x * size.y:
+-		return _failure(&"outside")
+-	var cell := Vector2i(index % size.x, index / size.x)
+-	var center: Vector2 = layout.transform * (layout.origin + (Vector2(cell) + Vector2.ONE * 0.5) * layout.cell_size)
+-	return {"ok": true, "map_id": map_id, "cell": cell, "center": center}
+-
+-func apply_action(map_id: StringName, index: int, feet_world: Vector2, action: StringName) -> Dictionary:
+-	var target := resolve(map_id, index)
+-	if not target.ok:
+-		return target
+-	if action not in [&"till", &"plant", &"water", &"harvest"]:
+-		return _failure(&"unsupported_action")
+-	var plot: Dictionary = farm.get_plot(map_id, target.cell)
+-	var mature: bool = farm.is_mature(plot)
+-	# Legacy try_apply prefers harvest regardless of tool; V08's explicit water
+-	# intent must never silently turn into a harvest.
+-	if mature and action != &"harvest":
+-		return _failure(&"explicit_harvest_required")
+-	if action == &"harvest":
+-		if not mature:
+-			return _failure(&"not_mature")
+-	else:
+-		var selected: Dictionary = inventory.get_selection()
+-		if selected.get("quantity", 0) <= 0:
+-			return _failure(&"no_selection")
+-		var definition: Dictionary = inventory.get_definition(selected.get("item_id", &""))
+-		var selected_action: StringName = &"plant" if definition.get("kind", "") == "seed" else StringName(definition.get("tool_action", ""))
+-		if selected_action != action:
+-			return _failure(&"action_mismatch")
+-	return farm.try_apply(map_id, target.cell, feet_world)
+-
+-func wet_view(map_id: StringName) -> Array[bool]:
+-	var values: Array[bool] = []
+-	if not _layouts.has(map_id):
+-		return values
+-	var size: Vector2i = _layouts[map_id].dimensions
+-	for index in size.x * size.y:
+-		var cell := Vector2i(index % size.x, index / size.x)
+-		values.append(farm.get_plot(map_id, cell).watered)
+-	return values
+-
+-func copy_wet_to_v08(scene: Node, map_id: StringName) -> StringName:
+-	if not is_instance_valid(scene) or not is_instance_valid(scene.region):
+-		return &"invalid_view"
+-	if scene.phase != "idle" or scene.watering_age >= 0:
+-		return &"busy"
+-	if map_id != &"farm" or String(scene.region.region_id) != String(map_id):
+-		return &"wrong_region"
+-	var values: Array[bool] = wet_view(map_id)
+-	if values.size() != Region.COLS * Region.ROWS or values.size() != scene.wet_tiles.size():
+-		return &"invalid_view"
+-	# An explicit test-only projection, never a second normal-gameplay authority.
+-	scene.wet_tiles = values
+-	return &""
+-
+-func _failure(reason: StringName) -> Dictionary:
+-	return {"ok": false, "reason": reason}
+-
+diff --git a/tools/run_reuse_probe.ps1 b/tools/run_reuse_probe.ps1
+deleted file mode 100644
+--- a/tools/run_reuse_probe.ps1
++++ /dev/null
+@@ -1,44 +0,0 @@
+-param(
+-    [ValidateSet('Import','LegacyItems','LegacyFarm','Adapter','Regression')][string]$Mode = 'Adapter',
+-    [string]$Godot = 'D:\godot\Godot_v4.7.2-stable_win64.exe'
+-)
+-$ErrorActionPreference = 'Stop'
+-$project = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+-$taskRoot = Split-Path -Parent $project
+-$stableTemp = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'AppData\Local\Temp'))
+-if (-not $taskRoot.StartsWith($stableTemp.TrimEnd('\') + '\',[StringComparison]::OrdinalIgnoreCase)) { throw 'Temporary isolated project required; nothing started.' }
+-$marker = Join-Path $taskRoot 'proof\source-before.json'
+-if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) { throw 'Missing two-source identity marker; nothing started.' }
+-$source = Get-Content -LiteralPath $marker -Raw -Encoding UTF8 | ConvertFrom-Json
+-if ([IO.Path]::GetFullPath($source.isolated_project) -ne $project -or [IO.Path]::GetFullPath($source.original_project) -eq $project -or [IO.Path]::GetFullPath($source.old_source_root) -eq $project) { throw 'Source/isolation identity check failed; nothing started.' }
+-if (-not (Test-Path -LiteralPath $Godot -PathType Leaf)) { throw 'Existing Godot not found; no installation.' }
+-$previous = @{APPDATA=$env:APPDATA; LOCALAPPDATA=$env:LOCALAPPDATA; TEMP=$env:TEMP; TMP=$env:TMP}
+-$started = [DateTime]::UtcNow
+-try {
+-    $profile = Join-Path $taskRoot ('runtime-profile\' + $Mode)
+-    $env:APPDATA = Join-Path $profile 'Roaming'
+-    $env:LOCALAPPDATA = Join-Path $profile 'Local'
+-    $env:TEMP = Join-Path $profile 'Temp'
+-    $env:TMP = $env:TEMP
+-    New-Item -ItemType Directory -Force -Path $env:APPDATA,$env:LOCALAPPDATA,$env:TEMP,(Join-Path $project 'evidence') | Out-Null
+-    $log = Join-Path $taskRoot ('proof\' + $Mode.ToLowerInvariant() + '.log')
+-    $arguments = @('--headless','--audio-driver','Dummy','--path',$project,'--log-file',$log)
+-    if ($Mode -eq 'Import') { $arguments += @('--editor','--import','--quit') }
+-    else {
+-        $scriptPath = @{LegacyItems='res://tests/item_model_test.gd'; LegacyFarm='res://tests/farm_model_test.gd'; Adapter='res://tests/reuse_adapter_test.gd'; Regression='res://tests/run_tests.gd'}[$Mode]
+-        $arguments += @('--fixed-fps','60','--script',$scriptPath)
+-    }
+-    $quoted = $arguments | ForEach-Object { '"' + $_.Replace('"','\"') + '"' }
+-    $engine = Start-Process -FilePath $Godot -ArgumentList $quoted -WorkingDirectory $project -WindowStyle Hidden -Wait -PassThru
+-    $receipt = @{mode=$Mode; engine_exit_code=$engine.ExitCode; project=$project; log=$log; appdata=$env:APPDATA; localappdata=$env:LOCALAPPDATA; temp=$env:TEMP; started_utc=$started.ToString('o'); finished_utc=[DateTime]::UtcNow.ToString('o'); audio_driver='Dummy'; headless=$true}
+-    $receipt | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $taskRoot ('proof\' + $Mode.ToLowerInvariant() + '-receipt.json')) -Encoding UTF8
+-    Write-Output ($Mode + ': engine exit ' + $engine.ExitCode)
+-    if ($engine.ExitCode -ne 0) { throw ('Godot failed; see ' + $log) }
+-}
+-finally {
+-    $env:APPDATA = $previous.APPDATA
+-    $env:LOCALAPPDATA = $previous.LOCALAPPDATA
+-    $env:TEMP = $previous.TEMP
+-    $env:TMP = $previous.TMP
+-}
+-

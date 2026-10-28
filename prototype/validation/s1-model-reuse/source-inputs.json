@@ -1,0 +1,329 @@
+{
+  "schema": "s1-model-reuse-frozen-inputs-v1",
+  "conclusion_basis": "Frozen input copies only; this package is not a standalone runtime. Legacy original end-state readback was denied and not executed.",
+  "v08_context": {
+    "head": "286896868ff7786fa6cf0633e01407b591984f42",
+    "branch": "prototype/local-passage-20261027",
+    "source_file_count": 60,
+    "source_manifest": {
+      ".gitignore": {
+        "sha256": "03a96fe1b3ceda954a6d82f0cde7889d9452fa0a119c4d35641ff98780ad8373",
+        "bytes": 41
+      },
+      "assets/audio/SOURCE.md": {
+        "sha256": "e54e19fd2ebdde9feef3502470a644c5194b88bc2cdd15b11a0a7d627f7964c1",
+        "bytes": 2141
+      },
+      "assets/audio/trial-processing.json": {
+        "sha256": "f5b4ba199e3dc0513db098e7fab872d2de3c777a36b7a1a4ea8775e6901204cf",
+        "bytes": 1092
+      },
+      "assets/audio/watering-04-trial-v01.wav": {
+        "sha256": "108e33e061c1586146f13793f6f623199a0a76eb751335ea9e65020345beefad",
+        "bytes": 134444
+      },
+      "assets/audio/watering-04-trial-v01.wav.import": {
+        "sha256": "d0d9608a3c19bc6f78ba271299181d7bc7d2d8ed816cea9ba0594be0415977da",
+        "bytes": 534
+      },
+      "assets/heroine/directions.json": {
+        "sha256": "6b4851d387f9b32fcd33ebe50a89650dddc3c623cfd033a0ba1d15379d8ae809",
+        "bytes": 4538
+      },
+      "assets/heroine/lu-zhiqing-four-directions-v0.3.png": {
+        "sha256": "b4b112fa8ffe2442b5be26d99d6262d2593addc0e24dbe8ce7daf3ed906796a6",
+        "bytes": 1195104
+      },
+      "assets/heroine/lu-zhiqing-four-directions-v0.3.png.import": {
+        "sha256": "9d70099c694ee3b900eaabcaca85e37538d2b74ddecbe427777f077b4c6454a4",
+        "bytes": 1012
+      },
+      "assets/heroine/SOURCE.md": {
+        "sha256": "1d5624c9c49ad3e40f06017fcf695c7d20f91c67b76e9ff46596b51411e7149b",
+        "bytes": 2089
+      },
+      "assets/walk-soft/animation.json": {
+        "sha256": "3f879fde9d36f3ae22b580ffe9b098437209f551ab1cf07b2ae37a7f010f8c36",
+        "bytes": 5105
+      },
+      "assets/walk-soft/down/frame-00.png": {
+        "sha256": "ff420dc3d7f3a1d97c3936fb1d5f3bd8902cbcac3e00ad54919cae2e206c63f9",
+        "bytes": 204640
+      },
+      "assets/walk-soft/down/frame-00.png.import": {
+        "sha256": "8f1409981c14edece721d5f35fdde9ea625c60ee9db5bb10b54e495168369139",
+        "bytes": 949
+      },
+      "assets/walk-soft/down/frame-01.png": {
+        "sha256": "e50c6127d2184e4651b7d07184388483ca772c69addc6ecb647cbc6fec0ee282",
+        "bytes": 203355
+      },
+      "assets/walk-soft/down/frame-01.png.import": {
+        "sha256": "77c8d11047316dc8c45cf461c172cd296f750c37e72b69318db266bae97963b8",
+        "bytes": 950
+      },
+      "assets/walk-soft/down/frame-02.png": {
+        "sha256": "a3653cb35f0aff531fddac11c3bcdc8bbab6102e53b1b38ea0389a845952d5a2",
+        "bytes": 202213
+      },
+      "assets/walk-soft/down/frame-02.png.import": {
+        "sha256": "5ddd2ea74f997d271fc9ec21107eacdb29b7a6bdf6f630b35be9837ee3b3795e",
+        "bytes": 950
+      },
+      "assets/walk-soft/down/frame-03.png": {
+        "sha256": "9cc8f06d1d0402930e428cd68f4044ed3d244edf568fb58ab46e1f7898b2a7e3",
+        "bytes": 202109
+      },
+      "assets/walk-soft/down/frame-03.png.import": {
+        "sha256": "65f4511559f04bde2139480164283c6e6d9fa95beed3ea303ff93b1f759509d7",
+        "bytes": 950
+      },
+      "assets/walk-soft/down/frame-04.png": {
+        "sha256": "dce5cbc1cba0f79b0e634d9c271edc55b45f748d396e2746e35c1892c59b61b3",
+        "bytes": 203879
+      },
+      "assets/walk-soft/down/frame-04.png.import": {
+        "sha256": "61258eb813d0cba0f6d176b1411bd4c53b646f1c2de923dc2a5821acf2a1cf96",
+        "bytes": 950
+      },
+      "assets/walk-soft/down/frame-05.png": {
+        "sha256": "73751a044445f1279efa6f97ee114aa92cf74c19d782f544457070a1e1531dc0",
+        "bytes": 200381
+      },
+      "assets/walk-soft/down/frame-05.png.import": {
+        "sha256": "120a46eebfced9748f7fb098368e5cb566a1eba99c7ce20e4cd6a65eeae410c4",
+        "bytes": 949
+      },
+      "assets/walk-soft/SOURCE.md": {
+        "sha256": "45cb101417093f5707dd6f32c7b08832f247cf1b2426997dcf11a6ff8d121ef3",
+        "bytes": 1943
+      },
+      "assets/walk-soft/up/frame-00.png": {
+        "sha256": "5349607e31f7ad360ef0792f9f6bddcd1032b1e5ae785165836160b756b77d8a",
+        "bytes": 237117
+      },
+      "assets/walk-soft/up/frame-00.png.import": {
+        "sha256": "23c691a414d0e02c918f94e1dbfe7799ceb854a7c2a22685e90cbd30b10e0da8",
+        "bytes": 948
+      },
+      "assets/walk-soft/up/frame-01.png": {
+        "sha256": "1ba93cc7a716c8af2fbb256ba6ee6e1f951d6ae65e48ad918a3ac3ac68fcc3ef",
+        "bytes": 238360
+      },
+      "assets/walk-soft/up/frame-01.png.import": {
+        "sha256": "e207e64db18c8ddbdb838ee254944c3628f9bc52c8d4d80e1a129c858fa06790",
+        "bytes": 948
+      },
+      "assets/walk-soft/up/frame-02.png": {
+        "sha256": "b6b7ad25deb52d8b96ee443cefe98e721125fcc99d22a31bc6625afb2c7b22ce",
+        "bytes": 233787
+      },
+      "assets/walk-soft/up/frame-02.png.import": {
+        "sha256": "83b6f4761308d2f585df35910143cf63032377a1048024b980128c9503443ac6",
+        "bytes": 948
+      },
+      "assets/walk-soft/up/frame-03.png": {
+        "sha256": "4a57f4334cc416767916d03062194c6a4db3ddf64040be39c8dc56c77a9d1e80",
+        "bytes": 238051
+      },
+      "assets/walk-soft/up/frame-03.png.import": {
+        "sha256": "365e3e7fb287dadeb8c2551774a2b14af9b34e4df71559845c0b75aad46569e8",
+        "bytes": 948
+      },
+      "assets/walk-soft/up/frame-04.png": {
+        "sha256": "8370ae22813a15e4873a3155dee5c0c567b8c34ae4af84f2bdc59c3d128f70be",
+        "bytes": 240720
+      },
+      "assets/walk-soft/up/frame-04.png.import": {
+        "sha256": "a6ed60670ff7e5e8107cbfa05e0ba662e053d798292fabae59ff3fad19b9efa2",
+        "bytes": 947
+      },
+      "assets/walk-soft/up/frame-05.png": {
+        "sha256": "8be4f90c6875f8f60dcad2f98c010a64441d64ac95c6e6885e9cb7dc18cebc74",
+        "bytes": 236524
+      },
+      "assets/walk-soft/up/frame-05.png.import": {
+        "sha256": "92510960715fb0ebe3ca3a3211977941fb145eb0e5870d2a7fe2b4695759b945",
+        "bytes": 948
+      },
+      "launch.cmd": {
+        "sha256": "b2ed899c17031efe8cc84e62640efac7fed36a87c9527fa79e6dc4ca7bee44cb",
+        "bytes": 112
+      },
+      "main.tscn": {
+        "sha256": "5aa35040ee1861d90f4f4249c105d59ee694709bf14e9da3d1bcd0454db4dc5e",
+        "bytes": 175
+      },
+      "project.godot": {
+        "sha256": "cce578ee9042193806277d5514e439585c2f27d5733ea236112efee2b8086981",
+        "bytes": 648
+      },
+      "README.md": {
+        "sha256": "d5403a70e1f8d8ee0cddb29e7f912359dd64ea5be0b7d0b27118bd89e3d28b32",
+        "bytes": 3276
+      },
+      "regions/courtyard.tscn": {
+        "sha256": "85988f9402de5a70754f0e8820819d1d4514b13abe05c6b84ff23c2393f8293e",
+        "bytes": 194
+      },
+      "regions/farm.tscn": {
+        "sha256": "68695a421cc5f1be6437d4b3472c26bc8b3745c1c80419b3d8a5f574558273ce",
+        "bytes": 193
+      },
+      "scripts/actor.gd": {
+        "sha256": "b155e9bc10712f4c4aef81e5b462fa3cec2a387e56951ce7433a6592d2b5d8e7",
+        "bytes": 9488
+      },
+      "scripts/actor.gd.uid": {
+        "sha256": "2bdbf0134f703551370f49af2315b9e99d450c0159ef8e16b10d28c5ae33fdc0",
+        "bytes": 19
+      },
+      "scripts/geometry.gd": {
+        "sha256": "d175d2e456995508919800325157742be93ad3800571ebacc0b14f3a1ed1029a",
+        "bytes": 829
+      },
+      "scripts/geometry.gd.uid": {
+        "sha256": "b6e00c79b0590b0ab14325113d3895d1c4d3e362a9e50bb5976dc686baa929ee",
+        "bytes": 20
+      },
+      "scripts/main.gd": {
+        "sha256": "6cc8745d9254a25e33d67bd191a16ba944d239af137d2adc9d380c03e957b0c3",
+        "bytes": 23256
+      },
+      "scripts/main.gd.uid": {
+        "sha256": "244e0255b92c2affbfbc730dc947af5ed450c74e145e4656b6ca6526f8762193",
+        "bytes": 20
+      },
+      "scripts/prop.gd": {
+        "sha256": "c7fff69fb7110fc1234147f8d6c5caf5782b14a69b858f354201eeed5b93e754",
+        "bytes": 3247
+      },
+      "scripts/prop.gd.uid": {
+        "sha256": "0e8e0f0e90b91c19d4edfc55d348649a8f8b71426c87311faebc5f67e4a811ed",
+        "bytes": 20
+      },
+      "scripts/region.gd": {
+        "sha256": "81f71b472d614bfb0f60275728d040fa4c4dba6d21685dcd4303a54b14d0b20a",
+        "bytes": 10060
+      },
+      "scripts/region.gd.uid": {
+        "sha256": "d11c2560fcf7620812d7163532d57fd11ae540068858b917cbffdebd4c340e44",
+        "bytes": 20
+      },
+      "scripts/tree.gd": {
+        "sha256": "b38d1488caabf3da3f2300c76f1df71e678d7bbca9525883ffc68ea3616e2c99",
+        "bytes": 605
+      },
+      "scripts/tree.gd.uid": {
+        "sha256": "67e9c0db1869ade4d8c4832eb5ed0ba3bf29dc9ef0276471fc607b509fd3115b",
+        "bytes": 20
+      },
+      "scripts/water_audio.gd": {
+        "sha256": "3c76b3142169c0f6d1b7e01c617ed39ba76b9e90f22caef975bc2b91132a51e6",
+        "bytes": 1981
+      },
+      "scripts/water_audio.gd.uid": {
+        "sha256": "eaccaf82b599eb2b0f373262128e389b0788db011f80ad6df859aeedcb7b03d3",
+        "bytes": 20
+      },
+      "TEST_RESULTS.md": {
+        "sha256": "1e2d643a483c5507c14a03b440734377e135cd6fb54e8142dc491421f7c69c41",
+        "bytes": 5472
+      },
+      "tests/run_tests.gd": {
+        "sha256": "13a97eec45866eea18d4a06552f17618b4114f5cf6d05ab0cfe9d5a20539d71d",
+        "bytes": 24911
+      },
+      "tests/run_tests.gd.uid": {
+        "sha256": "010183ebe14715025b5c1698872085b66404007fbc529aa39924a953d0d39ce9",
+        "bytes": 20
+      },
+      "tools/run.ps1": {
+        "sha256": "12e549b3a8464012d46d0ecb690065faf03ba7268b55dd08c99a66c5114340d3",
+        "bytes": 2544
+      },
+      "tools/window_check.py": {
+        "sha256": "b5b92d8eb01195a840feb8c4c4fea5eeccc7fdbec39bf0f6261ad0444fc0bb2d",
+        "bytes": 32845
+      }
+    },
+    "original_60_files_verified_unchanged_in_p3": true,
+    "root_untracked_delta": "An unattributed temporary directory was observed; content was not inspected or modified."
+  },
+  "legacy_source_context": {
+    "project_label": "User-supplied legacy farm-story project",
+    "last_verified_head": "aac37ca136ea4dd9b88e667e31fdad0239888149",
+    "last_verified_branch": "feat/demo-garden-placement-01",
+    "source_file_count": 10,
+    "source_manifest": {
+      "scripts/model/farm_model.gd": {
+        "sha256": "51bf1fc5ee5ec6878956426de2e1766db4dd76d9577a4d02c226521707f150cb",
+        "bytes": 10090
+      },
+      "scripts/model/inventory.gd": {
+        "sha256": "a02e82bfec77d504f8fbf0836c21763d3ba484edb25440098cb94a996b09338a",
+        "bytes": 6390
+      },
+      "scripts/model/item_catalog.gd": {
+        "sha256": "b2043a31656aaf433a547af3368288dc5a689722ac9f3929ce41ac6b2068890e",
+        "bytes": 1077
+      },
+      "scripts/model/item_definition.gd": {
+        "sha256": "ddbcb70776e06829198af500db24c8cc6a409ed929280c90685d636040690180",
+        "bytes": 1510
+      },
+      "tests/farm_model_test.gd": {
+        "sha256": "249e70350f6f009afd5bfd98cc7edaa1d337d286f184f9e49838064093d485b2",
+        "bytes": 9728
+      },
+      "tests/item_model_test.gd": {
+        "sha256": "babe2abed660a43f83226432cb1a2a8ac5c3a0b4e302cedbdc806c812c67555f",
+        "bytes": 11414
+      },
+      "resources/prototype/hoe.tres": {
+        "sha256": "e105e4f6a07cbc76abec84eceaee37f2fb45310ab80f35091afbe81306ddeda5",
+        "bytes": 274
+      },
+      "resources/prototype/watering_can.tres": {
+        "sha256": "b60ef59d17ddc69bb1323ca513f5e4c80c01eb36e4ee7e8493f7aa9ba4319d81",
+        "bytes": 284
+      },
+      "resources/prototype/test_seed.tres": {
+        "sha256": "63f294309019a5fdc0fbe695b8b9c757b68d997e3de0dbaa3e56ff03458df20e",
+        "bytes": 260
+      },
+      "tests/fixtures/item_definition.tres": {
+        "sha256": "8936af417e1331df6999ec1150c531d6b2f283cfd558f84e15c59d20980c5ec1",
+        "bytes": 275
+      }
+    },
+    "last_original_verification_utc": "2026-10-28T14:15:19.140004+00:00",
+    "current_original_readback": "BLOCKED_NOT_EXECUTED",
+    "manifest_kind": "Last successfully verified source baseline; all 10 frozen copies match these hashes."
+  },
+  "new_files_sha256": {
+    "tests/reuse_model_adapter.gd": "6e025537a5543ed3abf6e394421e9c45f6af409cf67fdfee4b5639e14d812f24",
+    "tests/reuse_adapter_test.gd": "bbfd515a24f32050356055b227deba95ecf24b2fa8c19a30dc8a941088a1b653",
+    "tools/run_reuse_probe.ps1": "ee6dacdb706971505d535ae9028623ee2332239de5fc7a32e9dc01bfc53f5869",
+    "tests/MODEL_REUSE_README.md": "f42d2bcfd5b8926b707a8444512c6d85567d22be7eb6a9d33f7870f5f35a0b3a"
+  },
+  "frozen_copies_match_recorded_hashes": true,
+  "patch_source_file_count": 14,
+  "source_scope": {
+    "legacy_dependencies": "Four complete pure-model scripts, two unchanged baseline tests and four small text Resource fixtures; required for executable replay.",
+    "new_probe_files": [
+      "tests/reuse_model_adapter.gd",
+      "tests/reuse_adapter_test.gd",
+      "tools/run_reuse_probe.ps1",
+      "tests/MODEL_REUSE_README.md"
+    ],
+    "authorization_basis": "Explicit user authorization for necessary reuse of supplied project code in the same user private brush-and-plow repository.",
+    "notices_in_selected_frozen_files": "No third-party copyright/SPDX/license notice found in the selected frozen files; no public or repository-wide license inferred.",
+    "excluded": [
+      "legacy Store/World/Rules/HUD/scenes/art/save data",
+      "full V08 runtime and assets",
+      "original conversation/design-source archives",
+      "caches/screenshots/raw logs/downloads"
+    ]
+  }
+}

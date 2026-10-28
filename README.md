@@ -4,7 +4,9 @@
 
 ## 当前进度与分支入口（2026-10-28）
 
-**最新GDD、已确认方向与CH11-R01初版审核状态统一从 [main](https://github.com/wz901943-cmyk/brush-and-plow/tree/main) 读取，入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。**[docs/homestead-zoning-20261027文档分支](https://github.com/wz901943-cmyk/brush-and-plow/tree/docs/homestead-zoning-20261027)保留整理历史。下列V1／V2／V3为私有 `prototype/local-passage-20261027` 分支中的早期独立占位原型，保留历史入口，不代表目前只有三份验证样例；原型分支内GDD仍是旧快照，不将原型代码并入文档。
+**已合并GDD基线与CH11-R01初版审核状态从 [main](https://github.com/wz901943-cmyk/brush-and-plow/tree/main) 读取。新版完整排期先在 [docs/homestead-zoning-20261027文档分支](https://github.com/wz901943-cmyk/brush-and-plow/tree/docs/homestead-zoning-20261027)及草稿PR交付，待Astra审查，尚未合并main。**本分支入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。下列V1／V2／V3是私有 `prototype/local-passage-20261027` 分支中的早期独立占位原型，保留历史入口；原型内GDD仍是旧快照，不将原型代码并入本次文档。
+
+**用户已审阅并授权同步的完整排期：**[PLAN-R01](GDD/PRODUCTION_PLAN.md)现以Notion最新全文为依据，包含[AGR-01](GDD/planning/AGR_01.md)、[DESIGN-COVERAGE-R01](GDD/planning/DESIGN_COVERAGE_R01.md)及[DEMO-01](GDD/planning/DEMO_01.md)。保留56小时总投入、无硬期限及内容／实施待定边界；原四周表为历史候选节奏，新增工作须按依赖和容量重排。此次交付供后续Astra只读审查，不把待开始项标成完成。
 
 | 原型 | 分支入口 | 当前范围 |
 |---|---|---|
@@ -47,6 +49,10 @@
 | 用途 | 文件 | 当前性质 |
 |---|---|---|
 | 正式 GDD 目录、章节状态及依赖 | [GDD_MASTER](GDD/GDD_MASTER.md) | CH01/CH02待审查；CH11-R01初版已审核通过；CH08局部设计中；CH10完整正文未开始 |
+| 新版完整制作排期 | [PLAN-R01](GDD/PRODUCTION_PLAN.md) | 用户已审阅规划版；完整同步Notion补充，草稿PR待Astra审查，未合并main |
+| 作物动物名录及种养规则设计 | [AGR-01](GDD/planning/AGR_01.md) | 唯一农业养殖设计工作包；A／B／C三段门槛，工作仍待开始 |
+| 全部设计工作覆盖与依赖 | [DESIGN-COVERAGE-R01](GDD/planning/DESIGN_COVERAGE_R01.md) | 14个DES条目及AGR引用，保留全文和验收，不是新增系统或全部设计已完成 |
+| 公开Demo范围与门槛 | [DEMO-01](GDD/planning/DEMO_01.md) | 待开始；S3验收后独立确认，制作／测试／实际公开分别授权 |
 | 来源、题号归属、待确认修改及治理规则 | [设计登记表](GDD/DESIGN_REGISTER.md) | 管理记录，不是新玩法批准书 |
 | 视觉、关系、家园分区与主角物料 | [参考归档索引](art/reference/2026-10-27/README.md) | 17份物料及本次3份配套记录；附来源／SHA256，V05仅获指定体验效果认可，非冻结规范或正式地图 |
 | 300 题定位入口 | [原始选择索引](design-review/2026-10-26/decisions-300.md) | 原始回答的提取索引，保留不改 |
@@ -65,6 +71,11 @@ D:\brush&plow\
 ├─ GDD/
 │  ├─ GDD_MASTER.md
 │  ├─ DESIGN_REGISTER.md
+│  ├─ PRODUCTION_PLAN.md            # 已审阅规划同步版，草稿PR待Astra审查
+│  ├─ planning/
+│  │  ├─ AGR_01.md
+│  │  ├─ DESIGN_COVERAGE_R01.md
+│  │  └─ DEMO_01.md
 │  ├─ experiences/                  # 首次浇水规格与待审验收建议
 │  └─ chapters/
 │     ├─ 01-game-overview.md
@@ -107,4 +118,6 @@ D:\brush&plow\
 
 初始化检查时只发现上述 7 份既有资料，没有既有 README、正式 GDD 或独立世界观、美术规范、地图设计稿，因此没有重复建设或迁移原文件。当前世界观稿直接维护在 CH02；当前17份物料已见 art/reference/2026-10-27/，其中美术、关系与布局参考均非冻结规范或正式地图；V05仅获上述指定体验效果认可，不是正式角色资产定稿。对话末尾提到的附件不在本地这 7 份资料内，不作为已取得的正式设计文件。
 
-**本次仅按单独授权交付CH11-R01初版审核状态及必要索引，其他任务不自动发布。CH01／CH02／CH10仍无整章批准；CH11初版已审核通过，内部候选／待定／待验证继续保留，不启动素材制作、Godot验证或开发。**此前仅本地同步、PR交付和归档停止点保留历史范围，不删除分支或反向改写历史。
+**CH11审核状态此前已独立交付。此次只同步最新完整排期、三份配套全文与必要索引，创建草稿PR供后续Astra审查，不合并main，不改游戏、原型、素材或原始300问。**CH01／CH02／CH10无整章批准；CH11初版已审核通过，内部待定保持。既有原件、分支与历史保留。
+
+当前认可的是规划版本与文档同步，具体内容、物种、地图数、时长、数值、日期和实施仍未定；旧“待审／仅本地／不发布”文字在来源正文中保留历史背景，以[登记表第三十一节](GDD/DESIGN_REGISTER.md#三十一新版完整排期notion同步与草稿pr2026-10-28)的当前授权边界为准。本次不另行发起Astra任务。

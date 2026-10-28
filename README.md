@@ -4,7 +4,7 @@
 
 ## 当前进度与分支入口（2026-10-28）
 
-**[main保留已发布设计基线](https://github.com/wz901943-cmyk/brush-and-plow/tree/main)；当前世界观、节庆与CH11-R01工作稿已备份到 [docs/homestead-zoning-20261027文档分支](https://github.com/wz901943-cmyk/brush-and-plow/tree/docs/homestead-zoning-20261027)，尚未合并main。**本分支入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。下列V1／V2／V3为已备份到私有 `prototype/local-passage-20261027` 分支的早期独立占位原型，保留历史入口，不代表目前只有三份验证样例；原型分支内的GDD及其“最新设计看main”指向是保存时的旧快照，当前工作稿应读取本分支。
+**最新GDD、已确认决定与待审查稿统一从 [main](https://github.com/wz901943-cmyk/brush-and-plow/tree/main) 读取，入口为 [GDD_MASTER](GDD/GDD_MASTER.md)。**本轮世界观、节庆与CH11-R01由 [docs/homestead-zoning-20261027文档分支](https://github.com/wz901943-cmyk/brush-and-plow/tree/docs/homestead-zoning-20261027)整理交付，该分支保留工作历史。下列V1／V2／V3为私有 `prototype/local-passage-20261027` 分支中的早期独立占位原型，保留历史入口，不代表目前只有三份验证样例；原型分支内的GDD仍为继承旧快照，应读取main的当前设计，不将原型代码并入文档。
 
 | 原型 | 分支入口 | 当前范围 |
 |---|---|---|
@@ -12,9 +12,9 @@
 | V2 家园空间 | [README](https://github.com/wz901943-cmyk/brush-and-plow/blob/prototype/local-passage-20261027/prototype/homestead-space-v02/README.md) | 生活庭院、种养分区与空间尺度候选 |
 | V3 区域切换 | [README](https://github.com/wz901943-cmyk/brush-and-plow/blob/prototype/local-passage-20261027/prototype/region-transition-v03/README.md) | 庭院↔村庄一对候选出口，含免松键版 |
 
-用户已初步认可三版整体体验，认可范围与既有测试结果见[验证补记 V-P001](GDD/DESIGN_REGISTER.md#十四占位原型有限验证与用户体验补记2026-10-27)。这不冻结正式尺寸、参数或美术规范。以下保留各次归档阶段记录；其中“只归档、不开发”等表述指当时范围。本轮仅文档维护与指定文档分支保存，不重跑测试或授权后续自动实现、无限同步及合并。
+用户已初步认可三版整体体验，认可范围与既有测试结果见[验证补记 V-P001](GDD/DESIGN_REGISTER.md#十四占位原型有限验证与用户体验补记2026-10-27)。这不冻结正式尺寸、参数或美术规范。以下保留各次归档阶段记录；其中“只归档、不开发”等表述指当时范围。本轮仅交付指定文档与已批准归档，不重跑游戏测试；本次获授权PR合并以外的后续实现、同步或合并不自动启动。
 
-**当前本地设计：**[首次农场浇水体验规格](GDD/experiences/first-farm-watering-v0.1.md)已整理D-F001确认的流程、开场及操作；其中实现范围建议与独立[验收清单](GDD/experiences/first-farm-watering-acceptance-v0.1.md)保留草案属性。后续原型与有限体验反馈另记V-P002，不将清单整体批准或逐项预填通过，也不默认作为故事开场。
+**局部体验设计：**[首次农场浇水体验规格](GDD/experiences/first-farm-watering-v0.1.md)已整理D-F001确认的流程、开场及操作；其中实现范围建议与独立[验收清单](GDD/experiences/first-farm-watering-acceptance-v0.1.md)保留草案属性。后续原型与有限体验反馈另记V-P002，不将清单整体批准或逐项预填通过，也不默认作为故事开场。
 
 **当前故事开场：**[D-W005与CH02前两日方向](GDD/chapters/02-world-and-narrative.md#43-开场前两日与第二天自由日常d-w005)明确芷清起初探望祖辈、整理旧屋，办完就走；第一日平静安顿，第二日独自附近自由探索，不设固定任务链或强制回屋收尾。具体人物／对白／地点路线、开放边界及后续改变计划的事件待设计；浇水原型不默认作为剧情开场。
 
@@ -34,7 +34,7 @@
 
 **当前交付：CH01-R01、CH02-R01、CH11-R01待人工审查；CH08局部设计中，完整规则未完成；CH10参考已归档但完整正文未开始，其余9章正文未开始。**文档工作树既有17份参考／静态小样物料及3份配套记录保持原样；根工作树新包与云端试案不冒充此处分支归档。D-A004／D-A005及D-W011—D-W013均只认可指定范围，不构成整章批准。
 
-本轮文档首次发布记录为[0fdb7d7](https://github.com/wz901943-cmyk/brush-and-plow/commit/0fdb7d76ac65aff6e9c7d97f0ff10105ff1bb6f2)，包括此前本地提交`13dd159`和CH11整理。用户另行明确允许祖先提交中的3张主角PNG及3份配套说明／核验记录随历史发布；准确范围见[设计登记表第二十七节](GDD/DESIGN_REGISTER.md#二十七文档分支发布与入口一致性维护2026-10-28)。其他新素材、原型代码、原始300问归档不在本轮发布范围，不合并main或创建PR；此前各轮“不提交推送”等文字保留当时范围，不成为后续无限同步授权。
+本轮文档首次分支发布记录为[0fdb7d7](https://github.com/wz901943-cmyk/brush-and-plow/commit/0fdb7d76ac65aff6e9c7d97f0ff10105ff1bb6f2)，包括此前本地提交`13dd159`和CH11整理，当次尚未合并main。祖先提交中的3张主角PNG及3份配套记录获单独发布允许，范围见[第二十七节](GDD/DESIGN_REGISTER.md#二十七文档分支发布与入口一致性维护2026-10-28)；本次正常PR合并交付及main入口口径见[第二十八节](GDD/DESIGN_REGISTER.md#二十八本次文档pr合并授权与main入口口径2026-10-28)。其他新素材、原型代码与原始300问归档仍排除，此前各轮“不提交推送／不合并”等文字保留历史范围，不成为后续无限同步授权。
 
 ## 唯一文档根目录
 
@@ -107,4 +107,4 @@ D:\brush&plow\
 
 初始化检查时只发现上述 7 份既有资料，没有既有 README、正式 GDD 或独立世界观、美术规范、地图设计稿，因此没有重复建设或迁移原文件。当前世界观稿直接维护在 CH02；当前17份物料已见 art/reference/2026-10-27/，其中美术、关系与布局参考均非冻结规范或正式地图；V05仅获上述指定体验效果认可，不是正式角色资产定稿。对话末尾提到的附件不在本地这 7 份资料内，不作为已取得的正式设计文件。
 
-**本轮停止于CH11-R01与必要索引整理、授权文档分支保存及范围核验；不自动推进素材制作、Godot验证或代码开发，不合并main。CH01／CH02／CH10／CH11均无整章批准。**此前区域入口等归档停止点为对应历史阶段，不删除或反向改写。
+**本轮停止于核对通过的文档与6个既有归档文件通过正常PR交付main；不自动推进素材制作、Godot验证或代码开发，保留各分支与历史。CH01／CH02／CH10／CH11均无整章批准，CH11-R01仍为待审查初稿。**此前区域入口等归档停止点为对应历史阶段，不删除或反向改写。

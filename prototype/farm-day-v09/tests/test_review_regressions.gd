@@ -71,7 +71,7 @@ func run() -> void:
 	var old: RefCounted=World.new_game()
 	old.region_id="farm"
 	old.position=Geo.project(Layout.CAN_POINT)
-	old.pickup_can(old.position)
+	old.select_slot(1)
 	old.select_slot(0)
 	old.commit_action(1,&"till",Layout.tile_center(1))
 	old.select_slot(2)
@@ -156,7 +156,7 @@ func audio_pause() -> void:
 	var care: RefCounted=World.new_game()
 	care.region_id="farm"
 	care.position=Geo.project(Layout.CAN_POINT)
-	care.pickup_can(care.position)
+	care.select_slot(1)
 	care.position=Layout.tile_center(0)+Vector2(0,50)
 	game=FocusGame.new()
 	root.add_child(game)

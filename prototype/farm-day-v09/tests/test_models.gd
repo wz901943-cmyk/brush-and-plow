@@ -20,7 +20,7 @@ func fixture() -> RefCounted:
 	var state: RefCounted = World.new_game()
 	state.region_id = "farm"
 	state.position = Geo.project(Layout.CAN_POINT)
-	state.pickup_can(state.position)
+	state.select_slot(1)
 	return state
 
 func action(state: RefCounted,index: int,kind: StringName) -> Dictionary:
@@ -36,14 +36,14 @@ func _run() -> void:
 	check("user_directory_isolated",not profile.is_empty() and user.begins_with(profile+"/"))
 	if not checks[0].passed: _finish(); return
 	var state: RefCounted = World.new_game()
-	check("starting_supply_not_growth_promise",state.total(Params.SEED)==8 and state.total(Params.HOE)==1 and state.total(Params.CAN)==0 and state.total(Params.PRODUCE)==0)
+	check("starting_supply_not_growth_promise",state.total(Params.SEED)==8 and state.total(Params.HOE)==1 and state.total(Params.CAN)==1 and state.total(Params.PRODUCE)==0)
 	check("family_crop_and_raw_free_patch",state.plot(0).seed_id==Params.SEED and not state.plot(1).tilled)
 	check("initial_complete_snapshot_valid",World.from_snapshot(state.capture()).ok)
-	check("home_cannot_pick_can",state.pickup_can(Geo.project(Layout.CAN_POINT)).reason==&"too_far")
+	check("new_game_can_owned_in_reserved_slot",state.can_picked and state.inventory.get_slot(1).item_id==Params.CAN)
 	state = fixture()
-	check("near_pickup_equips_exactly_one",state.can_picked and state.total(Params.CAN)==1 and state.selected_action()==&"water")
+	check("select_starting_can_equips_exactly_one",state.can_picked and state.total(Params.CAN)==1 and state.selected_action()==&"water")
 	var before: Dictionary = state.capture()
-	check("duplicate_pickup_atomic",state.pickup_can(state.position).reason==&"already_equipped" and same(state.capture(),before))
+	check("reselecting_can_grants_nothing",state.select_slot(1).ok and same(state.capture(),before))
 	check("wrong_tool_raw_no_effect",action(state,1,&"till").reason==&"action_mismatch" and same(state.capture(),before))
 	state.select_slot(0)
 	check("range_refusal",state.commit_action(1,&"till",Layout.tile_center(1)+Vector2(200,0)).reason==&"too_far" and not state.plot(1).tilled)

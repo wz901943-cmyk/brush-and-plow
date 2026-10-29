@@ -33,6 +33,7 @@ var held_action: StringName = &"till"
 var tool_age := -1.0
 var can_equipped := false
 var pour_age := -1.0
+var tea_age := -1.0
 var pour_target := Vector2.ZERO
 var debug_contact := false
 var sprite: Sprite2D
@@ -169,6 +170,15 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func _draw_overlays() -> void:
+	if tea_age >= 0:
+		var lift := smoothstep(0.1,0.8,tea_age)*(1.0-smoothstep(Params.TEA_SECONDS-0.5,Params.TEA_SECONDS,tea_age))
+		var hand := Vector2(10,-28-10*lift)
+		overlays.draw_line(Vector2(16,-28),hand,Color("e4c6b3"),3)
+		overlays.draw_rect(Rect2(hand-Vector2(5,4),Vector2(10,9)),Color("eee5ce"))
+		overlays.draw_rect(Rect2(hand-Vector2(5,4),Vector2(10,9)),Color("78654f"),false,1.5)
+		overlays.draw_line(hand+Vector2(-4,-3),hand+Vector2(4,-3),Color("a28b61"),2)
+		overlays.draw_arc(hand+Vector2(6,0),3,-PI/2,PI/2,12,Color("78654f"),1.4)
+		return
 	if debug_contact:
 		overlays.draw_arc(Vector2.ZERO, RADIUS, 0, TAU, 32, Color("f5d982"), 1.5)
 		overlays.draw_line(Vector2(-5, 0), Vector2(5, 0), Color("f5d982"), 1)

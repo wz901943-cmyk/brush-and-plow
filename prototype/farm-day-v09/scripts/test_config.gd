@@ -1,6 +1,6 @@
 extends RefCounted
 ## Internal V09 test parameters, NOT final game values or a content/slot promise.
-const BUILD := "V09-internal-greenleaf-05"
+const BUILD := "V09-internal-greenleaf-06"
 const SLOT_LABEL := "greenleaf_v09_internal"
 const DAY_SECONDS := 1200.0
 const WAKE_HOUR := 8.0
@@ -15,6 +15,9 @@ const VISIBLE_HEIGHT := 72.0
 const ACTION_RANGE := 98.0
 const PICKUP_RANGE := 66.0
 const SLEEP_RANGE := 84.0
+# Old-table sample only: no material price, food cost or healing rule is implied.
+const TABLE_RANGE := 80.0
+const TEA_SECONDS := 3.0
 const HOE := &"v09_hoe"
 const CAN := &"v09_can"
 const SEED := &"v09_greenleaf_seed"

@@ -165,9 +165,45 @@ func _run() -> void:
 	payload.payload=String(payload.payload)+" "
 	write_text(corrupt.path,JSON.stringify(payload))
 	check("tampered_checksum_rejected",not corrupt.load_snapshot().ok)
-	payload.version=2
-	write_text(corrupt.path,JSON.stringify(payload))
-	check("unknown_format_rejected",not corrupt.load_snapshot().ok)
+	# Independent legal donors: changing only the version must not inherit the
+	# damaged checksum above. The v1 donor also isolates the version allowlist
+	# from the later version-to-corner-field consistency check.
+	var legal_text: String=FileAccess.get_file_as_string(store.path)
+	var versions: RefCounted=Slot.new("versions_"+str(OS.get_process_id()))
+	write_text(versions.path,legal_text)
+	payload=JSON.parse_string(legal_text)
+	check("legal_v2_version_donor",versions.load_snapshot().ok and payload.checksum==String(payload.payload).sha256_text())
+	payload.version=Slot.VERSION+1
+	var invalid_text := JSON.stringify(payload)
+	write_text(versions.path,invalid_text)
+	var rejected: Dictionary=versions.load_snapshot()
+	check("unknown_format_rejected",not rejected.ok and rejected.reason==&"invalid_save" and payload.checksum==String(payload.payload).sha256_text() and same(state.capture(),before) and FileAccess.get_file_as_string(versions.path)==invalid_text)
+	var legacy_payload: Dictionary=JSON.parse_string(legal_text)
+	var legacy_snapshot: Dictionary=JSON.parse_string(legacy_payload.payload)
+	legacy_snapshot.erase("home_corner")
+	legacy_payload.version=Slot.LEGACY_VERSION
+	legacy_payload.payload=JSON.stringify(legacy_snapshot,"",true,true)
+	legacy_payload.checksum=String(legacy_payload.payload).sha256_text()
+	write_text(versions.path,JSON.stringify(legacy_payload))
+	check("legal_v1_version_donor",versions.load_snapshot().ok and legacy_payload.checksum==String(legacy_payload.payload).sha256_text())
+	legacy_payload.version=Slot.VERSION+1
+	invalid_text=JSON.stringify(legacy_payload)
+	write_text(versions.path,invalid_text)
+	rejected=versions.load_snapshot()
+	check("unknown_format_v1_donor_rejected",not rejected.ok and rejected.reason==&"invalid_save" and legacy_payload.checksum==String(legacy_payload.payload).sha256_text() and same(state.capture(),before) and FileAccess.get_file_as_string(versions.path)==invalid_text)
+	# Correct checksum + otherwise valid whole snapshot, wrong version/field
+	# pairing. Read rejection must leave the entire live world and file intact.
+	legacy_payload.version=Slot.VERSION
+	invalid_text=JSON.stringify(legacy_payload)
+	write_text(versions.path,invalid_text)
+	rejected=versions.load_snapshot()
+	check("v2_missing_corner_rejected_whole_world_unchanged",World.from_snapshot(legacy_snapshot).ok and not rejected.ok and rejected.reason==&"invalid_save" and legacy_payload.checksum==String(legacy_payload.payload).sha256_text() and same(state.capture(),before) and FileAccess.get_file_as_string(versions.path)==invalid_text)
+	payload=JSON.parse_string(legal_text)
+	payload.version=Slot.LEGACY_VERSION
+	invalid_text=JSON.stringify(payload)
+	write_text(versions.path,invalid_text)
+	rejected=versions.load_snapshot()
+	check("v1_extra_corner_rejected_whole_world_unchanged",World.from_snapshot(JSON.parse_string(payload.payload)).ok and not rejected.ok and rejected.reason==&"invalid_save" and payload.checksum==String(payload.payload).sha256_text() and same(state.capture(),before) and FileAccess.get_file_as_string(versions.path)==invalid_text)
 	write_text(corrupt.path,"x".repeat(Slot.MAX_BYTES+1))
 	check("oversized_file_not_overwritten",corrupt.inspect().reason==&"oversized" and corrupt.save_snapshot(before,"",true).reason==&"unreadable")
 	check("slot_name_no_traversal",Slot.new("../elsewhere").path.is_empty() and Slot.new("BAD").path.is_empty())

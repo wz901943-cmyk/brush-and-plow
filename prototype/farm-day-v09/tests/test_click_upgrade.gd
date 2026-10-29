@@ -40,7 +40,9 @@ func same(a: Variant,b: Variant) -> bool:
 
 func write_old(store: RefCounted, snapshot: Dictionary) -> String:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(Slot.ROOT))
-	var body := JSON.stringify(snapshot,"",true,true)
+	var legacy := snapshot.duplicate(true)
+	legacy.erase("home_corner")
+	var body := JSON.stringify(legacy,"",true,true)
 	var text := JSON.stringify({"version":1,"commit":"0123456789abcdef0123456789abcdef","checksum":body.sha256_text(),"payload":body},"",true,true)
 	var file := FileAccess.open(store.path,FileAccess.WRITE)
 	file.store_string(text)

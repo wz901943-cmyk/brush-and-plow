@@ -6,6 +6,7 @@ const TreeProp = preload("res://scripts/tree.gd")
 const Layout = preload("res://scripts/layout.gd")
 const Txt = preload("res://scripts/texts.gd")
 const Params = preload("res://scripts/test_config.gd")
+const TableProp = preload("res://scripts/table_prop.gd")
 const HOME = Layout.HOME
 const COURT = Layout.COURT
 const COURT_SPAWN = Layout.COURT_SPAWN
@@ -51,6 +52,16 @@ func setup(actor: CharacterBody2D, state: Node) -> void:
 	portal_rect = Rect2(Geo.project(COURT_EXIT if region_id == "courtyard" else FARM_EXIT) - Vector2(65, 28), Vector2(130, 56))
 	bounds = Layout.bounds(region_id)
 	_building(HOME if region_id == "courtyard" else SHED, "home_building" if region_id == "courtyard" else "farm_shed")
+	if region_id == "courtyard":
+		var table := TableProp.new()
+		table.session = session
+		table.position = Geo.project(Vector2(Layout.OLD_TABLE.get_center().x,Layout.OLD_TABLE.end.y))
+		sorted.add_child(table)
+		var seat := TableProp.new()
+		seat.session = session
+		seat.front_only = true
+		seat.position = Geo.project(Layout.TABLE_SEAT)+Vector2(0,2)
+		sorted.add_child(seat)
 	for point: Vector2 in Layout.trees(region_id):
 		_tree(point)
 	for item: Dictionary in Layout.obstacles(region_id):
@@ -126,8 +137,14 @@ func _draw() -> void:
 		draw_colored_polygon(Geo.points(COURT), Color("e8e3cf"))
 		draw_colored_polygon(Geo.rect_points(Rect2(160, 400, 120, 190)), Color("cbd2b5"))
 		_path([Vector2(315, 325), Vector2(340, 480), Vector2(510, 635), COURT_ARRIVAL, COURT_EXIT], 50)
+		var stage: int = session.world.home_corner.color
+		var corner := Geo.rect_points(Layout.TABLE_CORNER)
+		draw_colored_polygon(corner,[Color("efeee6"),Color("e5ddc9"),Color("ead1a8")][stage])
+		draw_polyline(corner+PackedVector2Array([corner[0]]),Color("a7997c"),1.4)
+		draw_circle(Geo.project(Layout.TABLE_SEAT),Params.TABLE_RANGE,Color(0.49,0.48,0.36,0.07))
+		_text(Txt.t("table.stage"+str(stage),{},session.language),Vector2(500,350),17)
+		_text(Txt.t("table.use" if session.world.home_corner.repaired else "table.repair",{},session.language),Vector2(485,585),16)
 		_text(Txt.t("area.home", {}, session.language), Vector2(160, 95), 24)
-		_text(Txt.t("home.note", {}, session.language), Vector2(370, 490), 17)
 		draw_circle(Geo.project(Layout.SLEEP_POINT), 19, Color(0.36,0.55,0.49,0.2))
 		_text(Txt.t("home.sleep", {}, session.language), Layout.SLEEP_POINT + Vector2(-80, 75), 17)
 	else:

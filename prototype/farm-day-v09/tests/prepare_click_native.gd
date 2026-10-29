@@ -28,6 +28,7 @@ func _initialize() -> void:
 	var decoded: Dictionary = World.from_snapshot(data)
 	if not decoded.ok: push_error("Invalid legacy fixture"); quit(1); return
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(Slot.ROOT))
+	data.erase("home_corner")
 	var body := JSON.stringify(data,"",true,true)
 	var file := FileAccess.open(store.path,FileAccess.WRITE)
 	file.store_string(JSON.stringify({"version":1,"commit":"0123456789abcdef0123456789abcdef","checksum":body.sha256_text(),"payload":body},"",true,true))

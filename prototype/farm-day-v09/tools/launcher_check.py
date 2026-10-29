@@ -42,7 +42,7 @@ def main():
             time.sleep(.1)
         else: raise RuntimeError('No new normal V09 launch identified')
         qa.focus()
-        qa.check('actual_launch_cmd_opens_current_build',info['build']=='V09-internal-greenleaf-05',engine=info['version']['string'],**qa.dimensions())
+        qa.check('actual_launch_cmd_opens_current_build',info['build']=='V09-internal-greenleaf-06',engine=info['version']['string'],**qa.dimensions())
         qa.check('normal_profile_isolated',Path(info['slot']).is_relative_to(BASE/'.local-data'/'profiles'/'play-v09'))
         qa.check('normal_profile_not_saved_by_smoke',not Path(info['slot']).exists())
         print(qa.screenshot('v09-actual-launch-cmd'),flush=True)

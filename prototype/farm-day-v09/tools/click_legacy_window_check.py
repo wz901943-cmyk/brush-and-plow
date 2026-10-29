@@ -20,6 +20,8 @@ def run(qa):
     s = qa.state()
     qa.check('legacy_loaded_joint_state_and_one_can', s['region'] == 'farm' and s['day'] == 2 and s['world']['can_picked'] and s['world']['inventory']['slots'][1]['quantity'] == 1 and s['world']['inventory']['slots'][2]['quantity'] == 7 and s['world']['inventory']['slots'][3]['quantity'] == original_count and len(s['world']['inventory']['slots']) == 4)
     qa.check('legacy_load_never_rewrites_file', slot.read_bytes() == before)
+    if 'home_corner' in s['world']:
+        qa.check('legacy_new_corner_defaults_unrepaired_outline',s['world']['home_corner']['color']==0 and not s['world']['home_corner']['repaired'] and not s['world']['home_corner']['used'])
     qa.check('legacy_upgrade_hint_only_when_needed', ('补入' in s['hint']) == (not owned), hint=s['hint'])
     qa.key(ord('I'))
     qa.screenshot('v09-05-' + ('owned' if owned else 'unowned') + '-inventory')

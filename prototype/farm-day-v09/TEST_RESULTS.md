@@ -1,79 +1,114 @@
-# V09-06 旧桌角落：候选实际验证
+# V09-07阶段收尾：安装与有限试玩认可
 
-基线为已合并V09-05 / PR #7，提交 `a0b7bf24a5b9022eb5b83f0fe8a11e8a67708c84`。本候选 `V09-internal-greenleaf-06`，实际Godot `4.7.2.stable.official.ed1daf0bf`，Windows / OpenGL Compatibility。用户已确认本批修复后淡彩、主动坐下喝茶完整结束后首次浓彩且不消耗食物；Astra独立185项通过，未发现P0–P2；两项非阻断P3测试/记录经6.1-sol/max限复核关闭，无新增阻碍，允许内部试玩发布；用户体验仍待验收，Git发布状态以对应提交/PR为准。
+2026-10-29独立审查无P0–P2，唯一P3无选中浮签问题已按下方记录修复并完成中文11/11、英文11/11差异复测。未重跑历史回归或长稳。
 
-## 最终实际结果
+随后安装到本地原launch.cmd入口：安装前确认无Godot进程；旧版完整103源码文件及新增5文件清单已本地备份，实际更新9个已有文件并新增5个，最终108文件哈希匹配。只做一次隔离profile headless导入和一次主场景8帧短启动，两者exit0、无脚本错误，构建V09-internal-greenleaf-07、实际Godot4.7.2稳定官方版。短启动经显式--quit-after 8正常结束，不是用户可交互窗口测试。安装后默认profile内7个文件哈希与安装前一致，根HEAD/分支/index保留；不关闭用户窗口、不接管键鼠。
 
-| 检查 | 结果 | 实际覆盖 |
+用户在2026-10-29 09:30UTC试玩后认可本次紧凑HUD局部体验。没有将这条反馈扩大为原生全屏/独占全屏、DPI、多显示器或失焦每项专项通过，也不是整个S3或最终美术验收。历史不明退出观察项仍保留。
+
+本次提交收尾仅在候选README/TEST_RESULTS补充这些事实，运行代码、测试代码及资产与已审P3修复候选相同；不为纯记录更新重跑测试。下方保留的实现/修复阶段记录中的“未安装、未提交”是当时状态，后续状态以本节及实际Git提交/PR记录为准。远程发布另等本批范围确认，尚未推送、创建PR或合并。
+
+---
+
+# 独立审查P3：无选中名称浮签（本次差异复测）
+
+独立审查无P0–P2，发现合法快照 `selected=-1` 且末槽青菜×2 时，浮签误读 `slots[-1]`。修复仅在 `compact_hud.gd`：无有效选中槽时隐藏并清空名称，跳过浮签布局；有选中时正常恢复。模型、保存、主输入和素材未改。
+
+本轮只运行 `BP_HUD_SELECTION_ONLY=1` 对应专项，中文 **11/11**、英文 **11/11**，两个Godot进程exit0且无脚本错误。包括合法夹具、无工具/无按下槽、隐藏空名称、缩放与刷新、键盘重选末槽/水壶、再次清选、鼠标重选和库存保持。报告为 `hud-hud07-p3-caption-zh.json` / `hud-hud07-p3-caption-en.json`，原始日志与launch收据同profile归档。正常测试模式也包含新增用例，但没有重跑整套或长稳；下方448条是上轮已审查候选的保留证据，不是修后全量重跑。
+
+```powershell
+$env:BP_HUD_SELECTION_ONLY='1'
+try {
+    & .\tools\run.ps1 -Mode Hud -Profile hud-caption-replay-zh -Language zh
+    & .\tools\run.ps1 -Mode Hud -Profile hud-caption-replay-en -Language en
+} finally {
+    Remove-Item Env:\BP_HUD_SELECTION_ONLY -ErrorAction SilentlyContinue
+}
+```
+
+本轮没有桌面键鼠、原生窗口测试或重渲染。下方GPU图片属于P3修复前的有效选中场景，保留作已审查布局证据，不冒充本次无选中画面。未安装、提交或发布。完整清单、正反补丁、P3局部补丁与重放哈希已在外部审查包刷新；原103源文件和用户资料保护保持。
+
+---
+
+# V09-07 紧凑 HUD：本轮实际验证
+
+候选构建 `V09-internal-greenleaf-07`；基线 PR #8 / `2538228fc48ae4b681060ceb73125bf279e56a3d`，实际引擎 `4.7.2.stable.official.ed1daf0bf`。本轮不安装到原工程，不提交/推送/合并。以下均为本轮真正执行；基线06的历史原生测试没有冒充07覆盖。用户只认可了静态v02布局，运行效果待验收。
+
+## 结果与方法
+
+| 检查 | 实际结果 | 证据（相对 `.local-data/evidence/`） |
 |---|---:|---|
-| headless导入 | exit0，无脚本错误 | `table-final-import`；同时核查日志，不只看退出码 |
-| V09模型/保存 | 83/83 | 本轮`table-p3-models-final`，原整播浇收/满包/日结/完整快照及失败保护；适配保存版本2 |
-| V09场景输入 | 58/58 | `table-final-scene`，Godot正常键鼠事件路由、碰撞、往返、原点击收获/初始水壶、暂停、睡眠与存取档、字号探针 |
-| 原点击与旧槽专项 | 41/41 | `table-final-click`，重复/持按/双击、UI拦截、远距、满包、旧未持壶和已持壶兼容 |
-| 保存故障/音频暂停 | 30/30 | `review-table-final`，实际Windows源/目标文件句柄故障、备份可加载、多重暂停；农事正常代码保留 |
-| 原恢复新进程 | 5/5 | 同profile，真实故障后的缺失主档/有效备份启动恢复 |
-| 新旧桌状态/场景/真实故障 | 64/64 | `table-final-corner`，固定角落ID、三合法状态、深复制、非法输入、旧v1默认/碰撞位置迁移、普通E与按钮、取消/忙碌/库存失焦暂停/R、完成与重复、睡眠保存、读旧档、完整拒绝、实际失败后淡彩备份恢复 |
-| 新旧桌备份启动新进程 | 7/7 | 同profile，真实失败遗留缺失主档/淡彩备份，启动确认后修复状态与淡彩恢复，不补算喝茶；F6才另存v2 |
-| 旧桌正常原生窗口 | 31/31 | `qa-table-corner-02`，Windows SendInput真实步行/桌体碰撞、E修复/喝茶、取消、I与点击自建焦点窗、R、完整/重复喝茶、正常农事往返/浇水/睡眠保存/成熟点击收获和联合读档 |
-| 浓彩新进程原生恢复 | 4/4 | 同独立槽重新启动，按钮载入修复/浓彩/日数/收获库存，空闲超过测试喝茶时长仍不自动喝茶或新增计数 |
-| 恢复后正常步行观察 | 4/4 | 新进程从农场正常走回庭院，再走到旧桌，实际查看浓彩角落；含一项持键出入口检查 |
-| 旧V09满包槽原生回归 | 19/19 | `qa-legacy-owned-table-final`，明确v1夹具：新增角落默认未修复线稿；满包保株/提示/双击；全屏和独占全屏下实际点击/浇水、存取档及往返 |
-| 喝茶中途实际退出 | 7/7 | `qa-table-exit-final`，正常修复并F6保存淡彩，开始喝茶但未完成，正常退出确认冻结动作并退出；保存文件SHA不变 |
-| 中途退出后新进程 | 4/4 | 同独立槽新进程按钮载入，仍为已修复/未使用/淡彩且没有活动喝茶；再等3.3秒不升色、不扣物品 |
-| 真实launch.cmd | 3/3 + 2/2 | ShellExecute等效双击实际CMD，核对06构建/独立默认profile/未保存；查看退出确认后正常退出，未自动保存 |
-| QA退出不自动保存 | 1/1（多轮重复同项） | 只退出本任务收据对应窗口，退出前后测试槽SHA不变，重复执行不累加 |
+| headless 导入 | exit0，最终日志无脚本错误 | `launch-hud07-final-import.json`、`hud07-final-import.log` |
+| 新 HUD 简中路由 | 80/80，exit0 | `hud-hud07-final-hud-zh3.json` |
+| 新 HUD 英文探针 | 80/80，exit0 | `hud-hud07-final-hud-en3.json` |
+| 原场景/正常事件路线 | 58/58，exit0 | `scene-hud07-final-scene2.json` |
+| 模型/联合保存 | 83/83，exit0 | `models-hud07-final-models.json` |
+| 点击收获/旧持壶槽 | 41/41，exit0 | `click-upgrade-hud07-final-click2.json` |
+| 旧桌状态/场景/真实文件故障 | 64/64，exit0 | `table-state-table-hud07-final.json` |
+| 旧桌备份新进程恢复 | 7/7，exit0 | `table-startup-table-hud07-final.json` |
+| 真实文件故障/多重暂停 | 30/30，exit0 | `review-review-hud07-final.json` |
+| 缺失主档备份新进程恢复 | 5/5，exit0 | `recovery-startup-review-hud07-final.json` |
 
-当前自动证据合计 **288项**（本轮仅重跑模型83项，其余205项运行时未变并沿用前轮结果），原生功能检查 **69项**、真实启动/退出冒烟 **5项**沿用，未重跑整轮玩法。没有把历史05结果或重复退出累加为新覆盖。所有最终断言通过。
+合计 **448条断言**，含两种语言重复、夹具有效性和边界断言，不是448种独立玩法。模型83项运行之后仅补齐HUD短失败提示和渲染/测试夹具；模型、保存、模型测试文件哈希此后未变。新HUD最终80项、场景58项和点击41项均覆盖补齐提示后的运行时。
 
-## P3局部复核（本轮）
+新HUD通过 `Input.parse_input_event` 经真实 Godot Viewport、Control 和 `_unhandled_input` 路由。尺寸覆盖1280×800、960×600、1600×1000、2560×1494、2560×1600；上/下空白、装饰卡、按钮底下真实田格采用明确的同帧 canvas-offset 夹具，验证透明区可浇水、按钮不穿透。还检查鼠标/键盘切槽、同槽重复点按、忙碌拒绝后选中态、库存/菜单暂停与恢复、普通镜头收获/重复点击、无工具/无效目标/远距短提示。58项原场景检查包含按键实际移动碰撞和家园农场往返；没有把测试瞬移说成正常步行。
 
-Astra独立185项无阻断；其中两项P3证据补强：未知格式从校验正确的合法v2/v1独立文件仅改版本后拒绝，v1供体可避免后续字段映射检查掩盖版本白名单；另用正确校验码分别构造v2缺角落字段、v1错带角落字段，断言精确invalid_save、完整现场和文件字节不变。增加5项，模型由78变为83并实际重跑全83通过。生产运行时及资产未改。PATCH_REPLAY的遗留pending标记修正为实际完成，更新补丁正反重放仍精确103/99。
+窗口尺寸是 headless Viewport/Window 测试，失焦为既有可控焦点夹具，**不是原生 Windows 最大化/全屏/焦点/DPI 实测**。没有新增 OS 键鼠操作。本轮未运行旧69项原生功能、旧25分钟/20分钟长测或实际launch.cmd双击；启动器和入口文件哈希与已验证基线保持，未以旧结果冒称新界面实测。
 
-## 关键语义与边界
+保存故障包含本机真实源/目标文件句柄失败，失败后备份和新进程恢复仍可用。TableCorner→TableStartup 与 ReviewFaults→RecoveryStartup 依次使用同一隔离profile；前一进程的日志/launch/game收据归档到 `table-hud07-final-first-process/` 和 `review-hud07-final-first-process/`，未被第二进程覆盖。与用户默认槽分离。
 
-- 修复功能、首次完整使用、颜色分别保存为 `home_corner.repaired / used / color`，固定ID为 `homestead.old_table_corner`。只允许未修复/未使用/0、已修复/未使用/1、已修复/已使用/2三种组合，非法组合原子拒绝。
-- 修复是这次不扣材料或金钱的内部测试确认，尚非正式维修数值。喝茶3秒有效时间/范围80及桌体/角落位置是集中测试参数，农事参数和库存容量未改；不新增料理、食物/体力效果或物品奖励。
-- 临时喝茶倒计时不入档；进行中保存/载入/重开被阻止。I/失焦暂停，Esc取消，R/场景交接取消；普通靠近/开菜单/取消/读档不触发完成。完成首次才将1变2，再次喝茶不增加永久进度或物品。
-- 颜色画在固定庭院区域，与桌子实例无绑定；本轮没有家具移动功能，未进行家具移动试玩，不声称已验证完整移动系统。日结、睡眠、往返保持颜色；天气/季节尚未实现，本次没有模拟这些系统。
-- 保存封装v2包含新角落字段，v1必须没有该字段并完整验证后迁移为默认线稿；已有/未持壶兼容保留。只有旧合法点落入新增桌体才移到旁边安全座位；旧墙内/非法新v2点仍拒绝。读取不改盘。
-- 读档和备份恢复按已有手动快照语义回到那份进度，旧淡彩或v1快照不会混入未保存的新浓彩。永久性不改成跨所有历史快照的隐式最大值合并。较早备份恢复淡彩是明确恢复旧进度，不是日常环境倒退。
-- 核对实际Windows源句柄阻止替换：主档缺失、备份含精确淡彩/修复状态；失败不改现场浓彩世界；F7/新进程可恢复淡彩，恢复不补算使用。故障→启动的日志及收据分别归档，避免同profile覆盖故障证据。
+## 实际画面
+
+使用现有Godot OpenGL3 Compatibility/AMD 780M，通过看不见、不可激活的Win32父窗口嵌入渲染，不显示原生交互窗、不发送桌面输入。各轮有真实PID/退出码0/前台句柄前后相同的收据：
+
+- `hud07-final-home/viewport.png`：实际1280×800，庭院/旧桌局部E提示。
+- `hud07-final-farm-target/viewport.png`：实际1280×800，农场目标高亮/局部左键浇水提示；仅指针位置使用本地事件夹具。
+- `hud07-final-en960/viewport.png`：实际960×600，小尺寸英文长度/字体检查。
+
+已逐图查看实际像素，节气显示“待接入”/Pending；无上下通栏，中文、工具图标与选中态可读。它们是生产场景渲染和受控状态夹具，不是外部概念图，也不证明操作系统全屏/失焦已测。另保留初次农场无指针图 `hud07-final-farm/`。所有渲染音频驱动Dummy，未重新评价水声听感。
+
+## 本轮失败与处理
+
+- 初次导入exit0但日志有新增texts缩进解析错误；该轮不算通过。统一制表符后最终导入及脚本运行无解析错误。
+- 初轮HUD75断言有3个选择态失败：Button先自动切换，权威数据未变时set_item早退未复位；改为每次先 `set_pressed_no_signal` 同步，再决定是否重绘。最终含同槽/忙碌拒绝检查通过。
+- 旧点击41项初轮唯一失败是旧断言依赖Button.text；新槽是图标。改为检查可见性、真实item_id、tooltip及工具唯一数量；行为断言保持，最终41通过。
+- 两次79项新增远距提示夹具失败：R重置点本来靠近家门，E正确打开睡眠确认；改为用按键真实走到交互范围外再按E，最终80×2通过，没有为错误夹具改玩法。
+- Table/Review首轮误用不符合脚本安全前缀的profile，仅执行隔离保护即拒绝1项，未跑故障体；改用独立 `table-`/`review-` 前缀，完整重跑通过。失败JSON、日志保留。
+- 隐藏渲染的首个农场指针夹具被后续帧覆盖，没有把它算高亮图；稳定镜头后冻结渲染夹具、经本地鼠标事件设置目标并断言0号格，再生成最终目标图。生产指针代码未因该夹具更改。
 
 ## 重放
 
-在本工程目录，使用新的隔离profile。下列同名故障→启动流程必须按顺序；再次重放请换名字。保存故障脚本只作用于测试profile。
+在本候选目录，用新的profile名；下面不是原生桌面自动控制：
 
 ```powershell
-& .\tools\run.ps1 -Mode Import -Profile table-replay-import
-& .\tools\run.ps1 -Mode Models -Profile table-replay-models
-& .\tools\run.ps1 -Mode Scene -Profile table-replay-scene
-& .\tools\run.ps1 -Mode ClickUpgrade -Profile table-replay-click
-& .\tools\run.ps1 -Mode TableCorner -Profile table-replay-corner
-# 先归档本轮log及launch收据，再运行新进程，避免证据覆盖
-& .\tools\run.ps1 -Mode TableStartup -Profile table-replay-corner
-& .\tools\run.ps1 -Mode ReviewFaults -Profile review-table-replay
-# 同样先归档log及launch收据
-& .\tools\run.ps1 -Mode RecoveryStartup -Profile review-table-replay
+& .\tools\run.ps1 -Mode Import -Profile hud-replay-import
+& .\tools\run.ps1 -Mode Hud -Profile hud-replay-zh -Language zh
+& .\tools\run.ps1 -Mode Hud -Profile hud-replay-en -Language en
+& .\tools\run.ps1 -Mode Scene -Profile hud-replay-scene
+& .\tools\run.ps1 -Mode Models -Profile hud-replay-models
+& .\tools\run.ps1 -Mode ClickUpgrade -Profile hud-replay-click
+& .\tools\run.ps1 -Mode TableCorner -Profile table-hud-replay
+# 先复制本轮log、launch和game收据到单独目录，再运行：
+& .\tools\run.ps1 -Mode TableStartup -Profile table-hud-replay
+& .\tools\run.ps1 -Mode ReviewFaults -Profile review-hud-replay
+# 同样先归档上一进程收据和日志，再运行：
+& .\tools\run.ps1 -Mode RecoveryStartup -Profile review-hud-replay
 ```
 
-普通原生流程用 `-Mode Play -Profile qa-table-replay -QA`，然后 `python .\tools\table_window_check.py --profile qa-table-replay`。正常退出后同profile新进程执行 `--resume`。喝茶中途退出在全新 `qa-table-exit-replay` 运行 `--interrupt-exit`；它会经正常确认退出；随后同profile新进程运行 `--pale-resume`。原生驱动只接受相应启动收据PID、标题及新鲜遥测，实际Windows输入须经正式工具授权，不对用户原窗口发键鼠。
+可选真实GPU离屏图（Windows、已有GPU驱动与Python标准库；不安装依赖、不操作桌面）：
 
-旧槽满包GUI先在全新 `qa-legacy-owned-...` 执行 `-Mode PrepareClick`，再同名 `-Mode Play -QA` 和 `tools/click_legacy_window_check.py`。这是清楚标注的合法旧快照夹具后真实输入，未冒称从新局种满包。
+```powershell
+python .\tools\render_hud_hidden.py --case courtyard --language zh --size 1280x800 --name hud-review-home
+python .\tools\render_hud_hidden.py --case farm --language zh --size 1280x800 --name hud-review-farm
+python .\tools\render_hud_hidden.py --case courtyard --language en --size 960x600 --name hud-review-en
+```
 
-## 实际失败、修复与画面检查
+每次用新name，产物仅在忽略的`.local-data`；脚本只终止它自行创建且超时/意外激活的渲染进程，不操作其他进程。
 
-初轮模型49项中的首存、场景29项中的首存失败；点击兼容脚本因无法取得加载后的world报错未完成。原因是新增版本判断用数组成员匹配，JSON解析的浮点数版本未与整数成员匹配。已改为数值比较，v1/v2实际文件和完整283项最终重跑通过。该首轮无窗口失败进程经收据/路径/启动时间/命令行验证后明确结束，退出码-1及日志保留；它与历史未知进程消失无混同。
+## 剩余边界
 
-首轮31项窗口检查功能通过，但实际查看截图发现原有“固定农田…”长文字穿过旧桌/人物；删除这条重复场景文字后，最终31项完整重跑并重新查看三态与喝茶画面。没有改主角原图、尺寸、发衣色或动画帧。
-
-本机144DPI（150%），正常1280×800；旧槽回归实际使用Godot全屏mode3 2560×1602及独占全屏mode4 2560×1600，核实点击和浇水。查看了线稿、淡彩、喝茶占位、浓彩、恢复淡彩及实际启动/退出确认截图。坐姿仅为原静态图、座位遮挡下肢及举杯占位，不是新制完整坐姿动画；三态观感和使用手感待用户验收。
-
-所有生产运行时文件在最终283项和最终正常窗口测试后未改；之后只新增并实际执行原生中途退出/恢复测试模式及更新说明。正常原生流程重启复用profile，通用日志/收据由后一次进程替换；首轮31项结果JSON与工具观察的正常退出保留。故障链和中途退出链的前后进程另行归档。失败记录、已归档日志/收据、结果JSON和实际截图保存在 `.local-data/evidence`，测试数据在 `.local-data/profiles`，均不进入源码候选。
-
-## 未覆盖与保护
-
-- 本轮没有重跑完整20分钟活动日或从新局累计七株到满包；旧模型58/53项未单独重跑，未计入283。本轮正常GUI补了“睡眠→保存→农田收获→联合加载”及新角落状态，并未复刻整套旧Demo。
-- 未测多DPI/多显示器、Linux/macOS、手柄、导出分发、断电/磁盘损坏或多实例压力；没实现天气/季节倒退或可移动家具，不能把代码归属检查说成这些系统实测。
-- 喝茶没有新增音效或正式资源消耗。现有14个角色/水声二进制保持，原声音主观接受不扩大成本批所有音画通过。
-- 历史长时QA进程消失原因仍未知，保留观察项。本轮受控测试有启动收据与正常退出码；这不证明历史问题关闭。未读取受限旧目录或系统安全日志。
-- 开发验证阶段只改独立候选，原D盘05源码另做99文件基线保护。批准发布后才校验并安全同步原入口，保留用户存档、设置和现有窗口；安装/回滚记录另留。完整源码清单及正反补丁重放见本轮审查包。独立审查及P3限复核已通过；06用户验收仍待。Git发布状态以对应提交/PR为准。
+- 待独立代码审查、用户对实际大小/工具识别/提示时机的体验；本轮没有全菜单美术制作。
+- 真实窗口最大化、拖动/焦点返回、系统全屏/独占全屏、不同DPI/多显示器及原生鼠标仍需后续获准窗口验收。模拟坐标和旧版本实测不能替代。
+- 完整节气系统/开局节气/日期映射未实现或冻结，节气占位是明确缺口，不用“春分”假装已有数据。
+- 历史专用PID不明消失未在本轮复现或归因，继续保留观察项；没有宣称已修复。
+- 原D盘运行工程103文件哈希、根HEAD/分支/index结束核验一致；不访问用户默认存档、不安装候选、不关闭用户窗口。源资产14件及模型/保存代码与基线一致。补丁和源码清单位于本轮外部审查包，排除`.godot`、`.local-data`、新生成UID、日志/截图/保存资料。

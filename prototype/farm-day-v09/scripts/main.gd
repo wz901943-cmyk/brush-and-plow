@@ -1,6 +1,7 @@
 extends Node2D
 ## V09 internal. Only explicit commands touch the dedicated manual save slot.
 const Params = preload("res://scripts/test_config.gd")
+const CompactHud = preload("res://scripts/compact_hud.gd")
 const Txt = preload("res://scripts/texts.gd")
 const Geo = preload("res://scripts/geometry.gd")
 const Layout = preload("res://scripts/layout.gd")
@@ -45,6 +46,7 @@ var action_feet := Vector2.ZERO
 var action_committed := false
 var action_audio := false
 var hint := ""
+var hint_key := ""
 var hint_remaining := 0.0
 var modal_kind := ""
 var modal_expected_day := -1
@@ -54,6 +56,7 @@ var modal_box: VBoxContainer
 var modal_feedback: Label
 var modal_buttons: Dictionary = {}
 var hotbar: Array[Button] = []
+var compact_hud: Control
 var hud: Label
 var feedback: Label
 var shade: ColorRect
@@ -112,10 +115,7 @@ func _bind_world(value: RefCounted) -> void:
 func _model_changed() -> void:
 	player.can_equipped = can_equipped
 	player.held_action = world.selected_action()
-	for i in hotbar.size():
-		var item: Dictionary = world.inventory.get_slot(i)
-		hotbar[i].text = str(i+1)+"  "+Txt.item(item.item_id,language)+" ×"+str(item.quantity)
-		hotbar[i].set_pressed_no_signal(world.inventory.get_selection().slot_index == i)
+	if is_instance_valid(compact_hud): compact_hud.update_inventory(world.inventory.export_state())
 	if is_instance_valid(region): region.queue_redraw()
 
 func _load_region(id: String, use_saved: bool) -> void:
@@ -174,17 +174,7 @@ func _process(delta: float) -> void:
 	_update_aim()
 	if hint_remaining > 0 and not paused: hint_remaining -= delta
 	shade.color.a = fade_amount
-	hud.text = Txt.t("hud.title",{"area":region.display_name,"day":world.day,"clock":_clock_text()},language)+"\n"+Txt.t("hud.keys",{},language)+"\n"+Txt.t("hud.note",{},language)
-	var target_text := Txt.t("target.none",{},language)
-	if region.target_tile >= 0:
-		var plot: Dictionary = world.plot(region.target_tile)
-		var state_id := "plot.raw" if not plot.tilled else ("plot.empty" if plot.seed_id == &"" else ("plot.mature" if world.bridge.farm.is_mature(plot) else "plot.seed"))
-		target_text = Txt.t("target.cell",{"n":region.target_tile+1,"state":Txt.t(state_id,{"growth":plot.get("growth",0),"needed":Params.GROWTH_NIGHTS},language)},language)
-	if tea_age >= 0:
-		feedback.text = Txt.t("table.drinking",{"seconds":maxi(0,ceili(Params.TEA_SECONDS-tea_age))},language)+"\n"+Txt.t("table.cancel",{},language)
-	else:
-		if world.region_id == "courtyard": target_text = Txt.t("table.status",{"stage":Txt.t("table.stage"+str(world.home_corner.color),{},language)},language)
-		feedback.text = (hint if hint_remaining > 0 else Txt.t("hint.start",{},language))+"\n"+target_text
+	_update_compact_hud()
 	if qa:
 		telemetry_elapsed += delta
 		if telemetry_elapsed >= 0.10:
@@ -215,8 +205,41 @@ func _update_camera() -> void:
 		camera.zoom = Vector2.ONE*follow_zoom
 	camera.force_update_scroll()
 
+func _hud_slot_selected(index: int) -> void:
+	_select_slot(index)
+	# A rejected busy selection must not leave a button visually selected.
+	compact_hud.update_inventory(world.inventory.export_state())
+
+func _update_compact_hud() -> void:
+	compact_hud.update_info(world.day,_clock_text(),region.display_name,not modal_kind.is_empty())
+	var key := ""
+	var message := ""
+	if tea_age >= 0:
+		key = "Esc"
+		message = Txt.t("hud.tea",{"seconds":maxi(0,ceili(Params.TEA_SECONDS-tea_age))},language)
+	elif hint_remaining > 0 and not hint_key.is_empty() and Txt.has_compact_hint(hint_key):
+		message = Txt.compact_hint(hint_key,language)
+	elif hint_remaining > 0 and hint_key.is_empty() and not hint.is_empty():
+		# Existing model failure reasons are already brief and remain authoritative.
+		message = hint
+	elif world.region_id == "courtyard":
+		if world.corner_access(player.position).ok:
+			key = "E"
+			message = Txt.t("hud.table.use" if world.home_corner.repaired else "hud.table.repair",{},language)
+		elif player.position.distance_to(Geo.project(Layout.SLEEP_POINT)) <= Params.SLEEP_RANGE:
+			key = "E"
+			message = Txt.t("hud.sleep",{},language)
+	elif region.target_tile >= 0 and action_age < 0:
+		var kind: StringName = &"harvest" if world.bridge.farm.is_mature(world.plot(region.target_tile)) else world.selected_action()
+		var allowed: Dictionary = world.preview_action(region.target_tile,kind,player.position)
+		if allowed.ok:
+			key = Txt.t("hud.click",{},language)
+			message = Txt.t("hud.action."+String(kind),{},language)
+	var feet: Vector2 = get_viewport().get_canvas_transform()*player.position
+	compact_hud.set_context(key,message,feet)
+
 func _world_area(point: Vector2) -> bool:
-	return modal_kind.is_empty() and point.y > 92 and point.y < get_viewport_rect().size.y-116 and Rect2(Vector2.ZERO,get_viewport_rect().size).has_point(point)
+	return modal_kind.is_empty() and Rect2(Vector2.ZERO,get_viewport_rect().size).has_point(point) and not compact_hud.blocks_world(point)
 
 func _update_aim() -> void:
 	if not is_instance_valid(region): return
@@ -224,6 +247,11 @@ func _update_aim() -> void:
 	region.target_tile = region.tile_at(get_viewport().get_canvas_transform().affine_inverse()*aim_screen) if _world_area(aim_screen) else -1
 
 func _input(event: InputEvent) -> void:
+	# Track viewport coordinates before Controls consume an event. A decorative
+	# HUD must not leave an old target highlighted beneath a live button.
+	if event is InputEventMouseMotion or event is InputEventMouseButton:
+		aim_screen = event.position
+		_update_aim()
 	# Observe releases even when a Control consumes them, so a UI click/drag
 	# cannot leave the next world press locked or become a held-button action.
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
@@ -443,6 +471,7 @@ func _do_load() -> void:
 	_set_hint("hint.recovered" if loaded.get("source", "") == "backup" else ("hint.loaded_table_position" if loaded.get("relocated_for_table",false) else ("hint.loaded_can_upgrade" if loaded.get("upgraded_can", false) else ("hint.loaded_corner_upgrade" if loaded.get("upgraded_corner",false) else "hint.loaded"))))
 
 func _set_hint(id: String, values: Dictionary = {}, literal := false) -> void:
+	hint_key = "" if literal else id
 	hint = id if literal else Txt.t(id,values,language)
 	hint_remaining = 4
 	last_action = hint
@@ -458,34 +487,15 @@ func _setup_hud() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_theme_font_override("font",font)
 	layer.add_child(root)
-	var top := ColorRect.new()
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.offset_bottom = 92
-	top.color = Color(0.96,0.96,0.90,0.96)
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(top)
-	hud = _label(root,18)
-	hud.position = Vector2(20,8)
-	var bottom := ColorRect.new()
-	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top = -116
-	bottom.color = Color(0.96,0.96,0.90,0.97)
-	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(bottom)
-	feedback = _label(bottom,17)
-	feedback.position = Vector2(20,8)
-	var row := HBoxContainer.new()
-	row.position = Vector2(20,63)
-	row.add_theme_constant_override("separation",12)
-	bottom.add_child(row)
-	for i in Params.INVENTORY_SLOTS:
-		var button := Button.new()
-		button.toggle_mode = true
-		button.custom_minimum_size = Vector2(230,40)
-		button.add_theme_font_size_override("font_size",18)
-		button.pressed.connect(_select_slot.bind(i))
-		row.add_child(button)
-		hotbar.append(button)
+	compact_hud = CompactHud.new()
+	root.add_child(compact_hud)
+	compact_hud.build(font,language)
+	compact_hud.slot_selected.connect(_hud_slot_selected)
+	compact_hud.inventory_requested.connect(_open_menu.bind("menu.inventory"))
+	compact_hud.menu_requested.connect(_open_menu.bind("menu.pause"))
+	hotbar = compact_hud.hotbar
+	hud = compact_hud.clock_label
+	feedback = compact_hud.prompt_label
 	shade = ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.color = Color(0.12,0.15,0.12,0)

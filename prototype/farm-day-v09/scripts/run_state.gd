@@ -1,5 +1,5 @@
 extends RefCounted
-## V09 live state. Manual snapshots are detached; loading never grants supplies.
+## V09 live state. Detached snapshots; only a validated legacy missing can is upgraded once.
 signal changed
 const Params = preload("res://scripts/test_config.gd")
 const Layout = preload("res://scripts/layout.gd")
@@ -15,6 +15,7 @@ var clock_seconds := Params.DAY_SECONDS * Params.WAKE_HOUR / 24.0
 var region_id := "courtyard"
 var position := Geo.project(Layout.COURT_SPAWN)
 var facing := "down"
+# Retain the V09 snapshot key for compatibility; it now means tool ownership.
 var can_picked := false
 var revision := 0
 
@@ -35,8 +36,10 @@ static func new_game() -> RefCounted:
 	for i in Params.INVENTORY_SLOTS:
 		slots.append({"item_id": "", "quantity": 0})
 	slots[0] = {"item_id": String(Params.HOE), "quantity": 1}
+	slots[1] = {"item_id": String(Params.CAN), "quantity": 1}
 	slots[2] = {"item_id": String(Params.SEED), "quantity": Params.INITIAL_SEEDS}
 	state.inventory.restore_state({"capacity": Params.INVENTORY_SLOTS, "slots": slots, "selected": 0})
+	state.can_picked = true
 	var plots: Array = []
 	for i in Params.FAMILY_PLANTED:
 		plots.append({"cell": [i % Layout.COLS, floori(float(i) / Layout.COLS)], "tilled": true,
@@ -78,7 +81,15 @@ static func from_snapshot(data: Variant) -> Dictionary:
 	candidate.position = point
 	candidate.facing = data.facing
 	candidate.can_picked = data.can_picked
-	return {"ok": true, "world": candidate}
+	# Only fully valid older, unowned-can snapshots are upgraded. The detached
+	# candidate owns its data; no input/live state or disk file is partially changed.
+	var upgraded: bool = not candidate.can_picked
+	if upgraded:
+		var added: Dictionary = candidate.inventory.try_add(Params.CAN, 1)
+		if not added.ok:
+			return _error(&"legacy_tool_space")
+		candidate.can_picked = true
+	return {"ok": true, "world": candidate, "upgraded_can": upgraded}
 
 func total(id: StringName) -> int:
 	var count := 0
@@ -103,26 +114,6 @@ func select_slot(index: int) -> Dictionary:
 		revision += 1
 		changed.emit()
 	return result
-
-func pickup_can(feet: Vector2) -> Dictionary:
-	if can_picked:
-		return _error(&"already_equipped")
-	if region_id != "farm" or not feet.is_finite() or feet.distance_to(Geo.project(Layout.CAN_POINT)) > Params.PICKUP_RANGE:
-		return _error(&"too_far")
-	if inventory.begin_batch() != &"":
-		return _error(&"busy")
-	var added: Dictionary = inventory.try_add(Params.CAN, 1)
-	if added.ok:
-		can_picked = true
-		for i in inventory.capacity():
-			if inventory.get_slot(i).item_id == Params.CAN:
-				inventory.select_slot(i)
-				break
-	inventory.end_batch()
-	if added.ok:
-		revision += 1
-		changed.emit()
-	return added
 
 func preview_action(index: int, action: StringName, feet: Vector2) -> Dictionary:
 	if region_id != "farm":

@@ -35,6 +35,7 @@ var overview := false
 var follow_zoom := 1.10
 var show_collisions := false
 var aim_screen := Vector2(-1000,-1000)
+var left_press_active := false
 var feedback_tile := -1
 var action_age := -1.0
 var action_kind: StringName = &""
@@ -216,14 +217,27 @@ func _update_aim() -> void:
 	# Both event.position and get_mouse_position already have viewport coordinates.
 	region.target_tile = region.tile_at(get_viewport().get_canvas_transform().affine_inverse()*aim_screen) if _world_area(aim_screen) else -1
 
+func _input(event: InputEvent) -> void:
+	# Observe releases even when a Control consumes them, so a UI click/drag
+	# cannot leave the next world press locked or become a held-button action.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		left_press_active = false
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		aim_screen = event.position
 		_update_aim()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if left_press_active: return
+		left_press_active = true
+		if event.double_click: return
 		aim_screen = event.position
 		_update_aim()
-		if _world_area(aim_screen): _start_action(world.selected_action())
+		if _world_area(aim_screen):
+			var kind: StringName = world.selected_action()
+			if region.target_tile >= 0 and world.bridge.farm.is_mature(world.plot(region.target_tile)):
+				kind = &"harvest"
+			_start_action(kind)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 		if key == KEY_ESCAPE:
@@ -237,7 +251,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		match key:
 			KEY_1,KEY_2,KEY_3,KEY_4: _select_slot(key-KEY_1)
 			KEY_E: _interact()
-			KEY_F: _start_action(&"harvest")
 			KEY_I: _open_menu("menu.inventory")
 			KEY_F6: _save()
 			KEY_F7: _open_dialog("load")
@@ -309,9 +322,7 @@ func _interact() -> void:
 		if player.position.distance_to(Geo.project(Layout.SLEEP_POINT)) <= Params.SLEEP_RANGE: _open_dialog("sleep")
 		else: _set_hint("hint.far")
 	else:
-		var result: Dictionary = world.pickup_can(player.position)
-		if result.ok: counters.pickup += 1; _set_hint("hint.picked")
-		else: _set_hint("hint.can_owned" if result.reason == &"already_equipped" else "hint.pickup_far")
+		_set_hint("hint.can_owned")
 
 func try_exit() -> bool:
 	if phase != "idle" or not portal_armed or not region.portal_rect.has_point(player.position) or not modal_kind.is_empty(): return false
@@ -375,7 +386,9 @@ func _save() -> void:
 func _do_load() -> void:
 	if phase != "idle" or action_age >= 0: _set_hint("hint.busy"); return
 	var loaded: Dictionary = slot.load_snapshot()
-	if not loaded.ok: _set_hint("hint.slot_missing" if loaded.reason == &"missing" else "hint.load_error"); return
+	if not loaded.ok:
+		_set_hint("hint.legacy_tool_space" if loaded.reason == &"legacy_tool_space" else ("hint.slot_missing" if loaded.reason == &"missing" else "hint.load_error"))
+		return
 	_cancel_action()
 	_bind_world(loaded.world)
 	disk_token = loaded.token
@@ -384,7 +397,7 @@ func _do_load() -> void:
 	phase = "restoring"
 	restore_frames = 2
 	counters.load += 1
-	_set_hint("hint.recovered" if loaded.get("source", "") == "backup" else "hint.loaded")
+	_set_hint("hint.recovered" if loaded.get("source", "") == "backup" else ("hint.loaded_can_upgrade" if loaded.get("upgraded_can", false) else "hint.loaded"))
 
 func _set_hint(id: String, values: Dictionary = {}, literal := false) -> void:
 	hint = id if literal else Txt.t(id,values,language)
@@ -566,7 +579,8 @@ func _confirm() -> void:
 
 func _open_start(valid: bool) -> void:
 	var recovery: bool = slot.inspect().reason == &"recovery_available"
-	_modal_begin("start","dialog.recovery.title" if recovery else "dialog.start.title", "dialog.recovery.body" if recovery else ("dialog.start.body" if valid else "hint.load_error"))
+	var tool_conflict: bool = slot.inspect().reason == &"legacy_tool_space"
+	_modal_begin("start","dialog.tool_space.title" if tool_conflict else ("dialog.recovery.title" if recovery else "dialog.start.title"), "hint.legacy_tool_space" if tool_conflict else ("dialog.recovery.body" if recovery else ("dialog.start.body" if valid else "hint.load_error")))
 	if valid: _modal_button("continue","dialog.recovery.continue" if recovery else "dialog.start.continue",_continue_start)
 	_modal_button("new","dialog.start.new",_open_dialog.bind("new"))
 
@@ -575,6 +589,7 @@ func _continue_start() -> void:
 	_do_load()
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT: left_press_active = false
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_instance_valid(world): _open_dialog("quit")
 
 func _capture() -> void:

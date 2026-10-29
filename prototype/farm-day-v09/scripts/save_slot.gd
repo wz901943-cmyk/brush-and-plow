@@ -131,11 +131,13 @@ func _read(file_path: String) -> Dictionary:
 		return result
 	var decoded := World.from_snapshot(payload.data)
 	if not decoded.ok:
+		if decoded.reason == &"legacy_tool_space": result.reason = &"legacy_tool_space"
 		return result
 	result.ok = true
 	result.reason = &"loaded"
 	result["world"] = decoded.world
 	result["commit"] = data.commit
+	result["upgraded_can"] = decoded.get("upgraded_can", false)
 	return result
 
 func _write_checked(file_path: String, text: String) -> Error:

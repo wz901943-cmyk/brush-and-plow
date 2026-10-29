@@ -162,13 +162,6 @@ func _draw() -> void:
 				var okay: bool = player.position.distance_to(center) <= session.WATER_RANGE
 				draw_polyline(poly + PackedVector2Array([poly[0]]), Color("eaf8de") if okay else Color("f1c777"), 4)
 				draw_arc(center + Vector2(0, -4), 7, 0, TAU, 18, Color("fff6d2"), 1.5)
-		if not session.world.can_picked:
-			var can := Geo.project(CAN_POINT)
-			draw_circle(can, 24, Color(0.37, 0.55, 0.53, 0.12))
-			draw_style_box(_can_box(), Rect2(can + Vector2(-11, -21), Vector2(22, 20)))
-			draw_arc(can + Vector2(-10, -15), 8, 1.4, 4.8, 15, Color("4b7879"), 3)
-			draw_line(can + Vector2(10, -13), can + Vector2(23, -20), Color("4b7879"), 5)
-			_text(Txt.t("farm.can", {}, session.language), CAN_POINT + Vector2(-95, 65), 17, Color("426b69"))
 		if session.watering_age >= 0 and session.feedback_tile >= 0:
 			var target: Vector2 = tile_center(session.feedback_tile)
 			# Fine separated drops accelerate downward into this tile. There is no
@@ -202,14 +195,6 @@ func _draw() -> void:
 
 func draw_ellipse_leaf(point: Vector2, right: bool) -> void:
 	draw_colored_polygon(PackedVector2Array([point + Vector2(-7, 0), point + Vector2(0, -4 if right else 4), point + Vector2(7, 0), point + Vector2(0, 4 if right else -4)]), Color("859775"))
-
-func _can_box() -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color("82aaab")
-	box.border_color = Color("4b7879")
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(3)
-	return box
 
 func _text(text: String, point: Vector2, size: int, color := Color("62665a")) -> void:
 	draw_string(font, Geo.project(point), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)

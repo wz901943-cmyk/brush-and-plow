@@ -1,5 +1,11 @@
 # 《晴耕雨画》设计文档总索引
 
+## 独立日历与节气图标候选 V11
+
+[启动与操作](prototype/farm-day-calendar-icons-v11/README.md) · [差异验证与边界](prototype/farm-day-calendar-icons-v11/TEST_RESULTS.md)。入口为该目录的 `launch.cmd`，窗口标记 `V11-calendar-icons-02`。每节气7天、全年168天，第1年夏至第1天开场，大寒到立春换年；日期卡含24个原创简笔画图标，窗口保持等比并扩展可见范围。
+
+本批独立复核与整体试玩认可已完成；原生全屏/DPI/失焦专项未逐项验证。此目录自包含且使用独立测试profile，原V09/V10和既有存档保留，不将临河美术样板或全游戏新功能混入本次发布。下文历史记录保留其原阶段口径。
+
 ## 内部试玩工程 V09
 
 [启动方式与操作键](prototype/farm-day-v09/README.md) · [固定构建测试记录](prototype/farm-day-v09/TEST_RESULTS.md)。`V09-internal-greenleaf-04` 是含全部14个运行资产的独立Godot工程，需本机已安装Godot 4.7.2；不依赖旧原型目录或旧存档。

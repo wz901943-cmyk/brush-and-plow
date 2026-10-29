@@ -110,7 +110,7 @@ func _run() -> void:
 	game = Scene.instantiate()
 	root.add_child(game)
 	await frames(10)
-	check("new_scene_tool_visible_and_no_pickup",game.hotbar[1].text.contains(Txt.item(Params.CAN)) and game.world.total(Params.CAN)==1 and game.counters.pickup==0)
+	check("new_scene_tool_visible_and_no_pickup",game.hotbar[1].is_visible_in_tree() and game.hotbar[1].item_id==String(Params.CAN) and game.hotbar[1].tooltip_text==Txt.item(Params.CAN,game.language) and game.world.total(Params.CAN)==1 and game.counters.pickup==0)
 	await tap(KEY_2)
 	check("new_game_key2_equips_without_farm_visit",game.can_equipped)
 	# Four held-slot cases: mature click is a single explicit harvest intent.

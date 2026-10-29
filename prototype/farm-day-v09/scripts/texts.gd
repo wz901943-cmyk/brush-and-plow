@@ -1,6 +1,39 @@
 extends RefCounted
 ## Stable internal text IDs; English is a small layout/font probe, not a full release translation.
 const ZH := {
+	"hud.term": "节气",
+	"hud.term.pending": "待接入",
+	"hud.day": "第{day}天",
+	"hud.menu": "菜单（Esc）",
+	"hud.inventory": "库存（I）",
+	"hud.click": "左键",
+	"hud.table.use": "坐下喝茶休息",
+	"hud.table.repair": "修好旧桌",
+	"hud.sleep": "休息到下一天",
+	"hud.tea": "喝茶中 · 还剩{seconds}秒；取消本次休息",
+	"hud.action.till": "整地",
+	"hud.action.plant": "播种",
+	"hud.action.water": "浇水",
+	"hud.action.harvest": "收获",
+	"hud.saved": "已手动保存",
+	"hud.loaded": "已载入测试进度",
+	"hud.recovered": "已恢复有效备份；F6可另存",
+	"hud.save_error": "保存失败；上一有效档保留",
+	"hud.recoverable": "保存未完成；F7恢复备份",
+	"hud.load_error": "载入失败；当前进度未变",
+	"hud.slot_missing": "还没有手动保存的进度",
+	"hud.conflict": "另一窗口已更新存档；未覆盖",
+	"hud.busy": "当前动作结束后再操作",
+	"hud.far": "再靠近一点",
+	"hud.invalid": "请指向一格田地",
+	"hud.no_tool": "先选择工具或种子",
+	"hud.action_failed": "操作未完成，现场保留",
+	"hud.tool_space": "旧槽缺少工具空位，现场与原档保留",
+	"hud.can_upgrade": "已载入；水壶已无损补入",
+	"hud.corner_upgrade": "已载入；旧桌角落待修复",
+	"hud.position_upgrade": "已载入；落点已移到安全位置",
+	"hud.full": "库存已满，整株保留",
+	"hud.sleep_done": "已进入下一天；F6可手动保存",
 	"table.stage0": "旧桌角落 · 线稿 / 未修复",
 	"table.stage1": "旧桌角落 · 淡彩 / 可使用",
 	"table.stage2": "旧桌角落 · 浓彩 / 已留下生活痕迹",
@@ -90,6 +123,39 @@ const ZH := {
 	"debug.test": "测试值：{slots}槽 / 种子{seeds} / {nights}次有效日结成熟 / 约20分钟日；非正式规格"
 }
 const EN := {
+	"hud.term": "Solar term",
+	"hud.term.pending": "Pending",
+	"hud.day": "Day {day}",
+	"hud.menu": "Menu (Esc)",
+	"hud.inventory": "Inventory (I)",
+	"hud.click": "LMB",
+	"hud.table.use": "Sit and drink tea",
+	"hud.table.repair": "Repair the old table",
+	"hud.sleep": "Sleep to the next day",
+	"hud.tea": "Tea: {seconds}s left; cancel this rest",
+	"hud.action.till": "Till",
+	"hud.action.plant": "Plant",
+	"hud.action.water": "Water",
+	"hud.action.harvest": "Harvest",
+	"hud.saved": "Manually saved",
+	"hud.loaded": "Snapshot loaded",
+	"hud.recovered": "Valid backup restored; F6 saves",
+	"hud.save_error": "Save failed; previous snapshot kept",
+	"hud.recoverable": "Save failed; F7 restores backup",
+	"hud.load_error": "Load failed; live state kept",
+	"hud.slot_missing": "No manual snapshot yet",
+	"hud.conflict": "Another window changed the slot",
+	"hud.busy": "Wait for the current action",
+	"hud.far": "Move a little closer",
+	"hud.invalid": "Point at a farm tile",
+	"hud.no_tool": "Select a tool or seeds first",
+	"hud.action_failed": "Action failed; live state kept",
+	"hud.tool_space": "Old slot has no tool space; state kept",
+	"hud.can_upgrade": "Loaded; watering can restored",
+	"hud.corner_upgrade": "Loaded; old table not repaired",
+	"hud.position_upgrade": "Loaded at a safe nearby position",
+	"hud.full": "Inventory full; whole plant kept",
+	"hud.sleep_done": "Next day; F6 saves manually",
 	"home.sleep": "Home door: E to rest",
 	"hint.save_recoverable": "Save failed; the previous valid backup is available. F7 restores it.",
 	"hint.recovered": "Previous valid backup restored. F6 writes a new manual save.",
@@ -130,3 +196,20 @@ static func reason(code: StringName, language: String = "zh") -> String:
 		&"save_conflict":"hint.conflict", &"missing":"hint.slot_missing"}.get(code, "hint.action_failed")
 	return t(id, {}, language)
 
+
+const COMPACT_HINTS := {
+	"hint.saved":"hud.saved", "hint.loaded":"hud.loaded", "hint.recovered":"hud.recovered",
+	"hint.save_error":"hud.save_error", "hint.save_recoverable":"hud.recoverable",
+	"hint.load_error":"hud.load_error", "hint.slot_missing":"hud.slot_missing",
+	"hint.conflict":"hud.conflict", "hint.busy":"hud.busy", "hint.loaded_can_upgrade":"hud.can_upgrade",
+	"hint.loaded_corner_upgrade":"hud.corner_upgrade", "hint.loaded_table_position":"hud.position_upgrade",
+	"hint.full":"hud.full", "hint.sleep":"hud.sleep_done",
+	"hint.far":"hud.far", "hint.invalid":"hud.invalid", "hint.no_tool":"hud.no_tool",
+	"hint.action_failed":"hud.action_failed", "hint.legacy_tool_space":"hud.tool_space"
+}
+
+static func has_compact_hint(id: String) -> bool:
+	return COMPACT_HINTS.has(id)
+
+static func compact_hint(id: String, language: String) -> String:
+	return t(COMPACT_HINTS[id],{},language)

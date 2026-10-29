@@ -1,6 +1,6 @@
 extends RefCounted
 ## Internal V09 test parameters, NOT final game values or a content/slot promise.
-const BUILD := "V09-internal-greenleaf-06"
+const BUILD := "V09-internal-greenleaf-07"
 const SLOT_LABEL := "greenleaf_v09_internal"
 const DAY_SECONDS := 1200.0
 const WAKE_HOUR := 8.0

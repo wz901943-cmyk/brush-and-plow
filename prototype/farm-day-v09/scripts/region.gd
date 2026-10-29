@@ -142,16 +142,9 @@ func _draw() -> void:
 		draw_colored_polygon(corner,[Color("efeee6"),Color("e5ddc9"),Color("ead1a8")][stage])
 		draw_polyline(corner+PackedVector2Array([corner[0]]),Color("a7997c"),1.4)
 		draw_circle(Geo.project(Layout.TABLE_SEAT),Params.TABLE_RANGE,Color(0.49,0.48,0.36,0.07))
-		_text(Txt.t("table.stage"+str(stage),{},session.language),Vector2(500,350),17)
-		_text(Txt.t("table.use" if session.world.home_corner.repaired else "table.repair",{},session.language),Vector2(485,585),16)
-		_text(Txt.t("area.home", {}, session.language), Vector2(160, 95), 24)
 		draw_circle(Geo.project(Layout.SLEEP_POINT), 19, Color(0.36,0.55,0.49,0.2))
-		_text(Txt.t("home.sleep", {}, session.language), Layout.SLEEP_POINT + Vector2(-80, 75), 17)
 	else:
 		_path([FARM_EXIT, FARM_ARRIVAL, CAN_POINT, Vector2(400, 550), Vector2(560, 660), Vector2(810, 700)], 65)
-		_text(Txt.t("area.farm", {}, session.language), Vector2(440, 115), 24)
-		_text(Txt.t("farm.note", {}, session.language), Vector2(470, 375), 17)
-		_text(Txt.t("farm.free", {}, session.language), Vector2(485, 730), 17)
 		if session.can_equipped:
 			draw_arc(player.position, session.WATER_RANGE, 0, TAU, 64, Color(0.35, 0.58, 0.61, 0.2), 1)
 		for i in COLS * ROWS:

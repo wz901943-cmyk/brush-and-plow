@@ -19,7 +19,7 @@ def ready(profile):
             path = OUT / ('qa-' + str(receipt['pid']) + '.json')
             if info['pid'] == receipt['pid'] and path.stat().st_mtime >= started:
                 qa = QA(profile)
-                if qa.state()['build'] == 'V09-internal-greenleaf-06':
+                if qa.state()['build'] == 'V09-internal-greenleaf-07':
                     return qa
         except (OSError, ValueError, KeyError, RuntimeError):
             pass

@@ -13,6 +13,10 @@ const FARM_ARRIVAL := Vector2(280, 330)
 const FARM_EXIT := Vector2(280, 160)
 const CAN_POINT := Vector2(355, 380)
 const SLEEP_POINT := Vector2(315, 365)
+const TABLE_CORNER := Rect2(490, 365, 190, 180)
+const OLD_TABLE := Rect2(525, 405, 110, 46)
+const TABLE_SEAT := Vector2(580, 494)
+const TABLE_APPROACH := Vector2(580, 535)
 const PLOT := Rect2(495, 435, 180, 120)
 const TILE_SIZE := 60.0
 const COLS := 3
@@ -38,8 +42,10 @@ static func wall_lines(id: String) -> Array:
 static func trees(id: String) -> Array:
 	return [Vector2(55, 140), Vector2(875, 230)] if id == "courtyard" else [Vector2(1020, 710), Vector2(180, 740)]
 
-static func obstacles(id: String) -> Array[Dictionary]:
+static func obstacles(id: String, include_table := true) -> Array[Dictionary]:
 	var result: Array[Dictionary] = [{"id": "home_building" if id == "courtyard" else "farm_shed", "polygon": Geo.rect_points(HOME if id == "courtyard" else SHED)}]
+	if id == "courtyard" and include_table:
+		result.append({"id":"old_table", "polygon":Geo.rect_points(OLD_TABLE)})
 	for pair in wall_lines(id):
 		var a: Vector2 = pair[0]
 		var b: Vector2 = pair[1]
@@ -49,10 +55,10 @@ static func obstacles(id: String) -> Array[Dictionary]:
 		result.append({"id": "tree", "circle": Geo.project(point), "radius": 10.0})
 	return result
 
-static func is_free(id: String, point: Vector2) -> bool:
+static func is_free(id: String, point: Vector2, include_table := true) -> bool:
 	if id not in ["courtyard", "farm"] or not point.is_finite() or not bounds(id).has_point(Geo.unproject(point)):
 		return false
-	for item in obstacles(id):
+	for item in obstacles(id, include_table):
 		if item.has("polygon"):
 			var poly: PackedVector2Array = item.polygon
 			if Geometry2D.is_point_in_polygon(point, poly):

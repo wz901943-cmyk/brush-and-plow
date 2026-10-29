@@ -8,6 +8,7 @@ const Inventory = preload("res://scripts/model/inventory.gd")
 const Bridge = preload("res://scripts/farm_bridge.gd")
 const GAME := "brush_plow_v09_internal"
 const MAX_DAY := 1000000
+const CORNER_ID := "homestead.old_table_corner"
 var inventory: RefCounted
 var bridge: RefCounted
 var day := 1
@@ -18,6 +19,8 @@ var facing := "down"
 # Retain the V09 snapshot key for compatibility; it now means tool ownership.
 var can_picked := false
 var revision := 0
+# Belongs to this fixed place, never to a movable furniture instance.
+var home_corner := {"id":CORNER_ID,"repaired":false,"used":false,"color":0}
 
 static func _empty() -> RefCounted:
 	var state: RefCounted = new()
@@ -50,11 +53,15 @@ static func new_game() -> RefCounted:
 func capture() -> Dictionary:
 	return {"game": GAME, "day": day, "clock_seconds": clock_seconds, "region": region_id,
 		"position": [position.x, position.y], "facing": facing, "can_picked": can_picked,
-		"inventory": inventory.export_state(), "farm_map": "farm", "plots": bridge.farm.export_plots(&"farm")}
+		"inventory": inventory.export_state(), "farm_map": "farm", "plots": bridge.farm.export_plots(&"farm"),
+		"home_corner":home_corner.duplicate(true)}
 
 static func from_snapshot(data: Variant) -> Dictionary:
 	var keys := ["game", "day", "clock_seconds", "region", "position", "facing", "can_picked", "inventory", "farm_map", "plots"]
-	if not data is Dictionary or data.size() != keys.size() or not data.has_all(keys):
+	if not data is Dictionary or not data.has_all(keys):
+		return _error(&"invalid_snapshot")
+	var legacy_corner: bool = not data.has("home_corner")
+	if data.size() != keys.size() + (0 if legacy_corner else 1) or (not legacy_corner and not valid_corner(data.home_corner)):
 		return _error(&"invalid_snapshot")
 	if data.game != GAME or data.farm_map != "farm" or not _integer(data.day) or int(data.day) < 1 or int(data.day) > MAX_DAY:
 		return _error(&"invalid_snapshot")
@@ -65,7 +72,9 @@ static func from_snapshot(data: Variant) -> Dictionary:
 	if not data.position is Array or data.position.size() != 2 or not _number(data.position[0]) or not _number(data.position[1]):
 		return _error(&"invalid_snapshot")
 	var point := Vector2(data.position[0], data.position[1])
-	if not Layout.is_free(data.region, point) or not data.can_picked is bool or not data.inventory is Dictionary or not data.plots is Array:
+	# An older valid position can overlap the newly added table. Validate against
+	# the old obstacle set first, then relocate only that legacy case to its seat.
+	if not Layout.is_free(data.region, point, not legacy_corner) or not data.can_picked is bool or not data.inventory is Dictionary or not data.plots is Array:
 		return _error(&"invalid_snapshot")
 	var candidate: RefCounted = _empty()
 	if candidate.inventory.restore_state(data.inventory) != &"" or candidate.bridge.farm.restore_plots(&"farm", data.plots) != &"":
@@ -81,6 +90,10 @@ static func from_snapshot(data: Variant) -> Dictionary:
 	candidate.position = point
 	candidate.facing = data.facing
 	candidate.can_picked = data.can_picked
+	if not legacy_corner:
+		candidate.home_corner = {"id":CORNER_ID,"repaired":data.home_corner.repaired,"used":data.home_corner.used,"color":int(data.home_corner.color)}
+	var relocated: bool = legacy_corner and not Layout.is_free(data.region, point)
+	if relocated: candidate.position = Geo.project(Layout.TABLE_SEAT)
 	# Only fully valid older, unowned-can snapshots are upgraded. The detached
 	# candidate owns its data; no input/live state or disk file is partially changed.
 	var upgraded: bool = not candidate.can_picked
@@ -89,7 +102,38 @@ static func from_snapshot(data: Variant) -> Dictionary:
 		if not added.ok:
 			return _error(&"legacy_tool_space")
 		candidate.can_picked = true
-	return {"ok": true, "world": candidate, "upgraded_can": upgraded}
+	return {"ok": true, "world": candidate, "upgraded_can": upgraded, "upgraded_corner":legacy_corner, "relocated_for_table":relocated}
+
+static func valid_corner(value: Variant) -> bool:
+	if not value is Dictionary or value.size()!=4 or not value.has_all(["id","repaired","used","color"]): return false
+	if value.id!=CORNER_ID or not value.repaired is bool or not value.used is bool or not _integer(value.color): return false
+	return (not value.repaired and not value.used and value.color==0) or (value.repaired and not value.used and value.color==1) or (value.repaired and value.used and value.color==2)
+
+func corner_access(feet: Vector2) -> Dictionary:
+	if region_id!="courtyard" or not feet.is_finite() or feet.distance_to(Geo.project(Layout.TABLE_SEAT))>Params.TABLE_RANGE:
+		return _error(&"too_far")
+	return {"ok":true}
+
+func repair_table(feet: Vector2) -> Dictionary:
+	var access := corner_access(feet)
+	if not access.ok: return access
+	if home_corner.repaired: return _error(&"already_repaired")
+	home_corner.repaired = true
+	home_corner.color = 1
+	revision += 1
+	changed.emit()
+	return {"ok":true,"advanced":true}
+
+func complete_table_use(feet: Vector2) -> Dictionary:
+	var access := corner_access(feet)
+	if not access.ok: return access
+	if not home_corner.repaired: return _error(&"not_repaired")
+	if home_corner.used: return {"ok":true,"advanced":false}
+	home_corner.used = true
+	home_corner.color = 2
+	revision += 1
+	changed.emit()
+	return {"ok":true,"advanced":true}
 
 func total(id: StringName) -> int:
 	var count := 0
@@ -172,6 +216,7 @@ func _adopt(candidate: RefCounted) -> void:
 	position = candidate.position
 	facing = candidate.facing
 	can_picked = candidate.can_picked
+	home_corner = candidate.home_corner.duplicate(true)
 	revision += 1
 	changed.emit()
 

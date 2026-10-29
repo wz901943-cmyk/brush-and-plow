@@ -38,6 +38,7 @@ var aim_screen := Vector2(-1000,-1000)
 var left_press_active := false
 var feedback_tile := -1
 var action_age := -1.0
+var tea_age := -1.0
 var action_kind: StringName = &""
 var action_index := -1
 var action_feet := Vector2.ZERO
@@ -58,7 +59,7 @@ var feedback: Label
 var shade: ColorRect
 var font: SystemFont
 var last_action := ""
-var counters := {"clicks":0,"till":0,"plant":0,"water":0,"harvest":0,"pickup":0,"audio":0,"sleep":0,"natural_days":0,"save":0,"load":0,"transitions":0,"reset":0}
+var counters := {"clicks":0,"till":0,"plant":0,"water":0,"harvest":0,"pickup":0,"audio":0,"sleep":0,"natural_days":0,"save":0,"load":0,"transitions":0,"reset":0,"table_repair":0,"tea":0,"corner_color":0}
 var telemetry_elapsed := 0.0
 var can_equipped: bool:
 	get: return is_instance_valid(world) and world.can_picked and world.selected_action() == &"water"
@@ -148,7 +149,7 @@ func _sync_position() -> void:
 func _process(delta: float) -> void:
 	var focused := _has_game_focus()
 	var paused := not modal_kind.is_empty() or not focused or phase != "idle"
-	player.movement_locked = paused
+	player.movement_locked = paused or tea_age >= 0
 	water_sound.stream_paused = paused
 	if phase == "fade_out":
 		fade_amount = minf(1,fade_amount+delta/FADE_SECONDS)
@@ -160,6 +161,7 @@ func _process(delta: float) -> void:
 		if fade_amount <= 0: phase = "idle"
 	if not paused:
 		_advance_action(minf(delta,0.25))
+		_advance_tea(minf(delta,0.25))
 		var days: int = world.advance_clock(minf(delta,0.25),false)
 		if days > 0:
 			counters.natural_days += days
@@ -178,7 +180,11 @@ func _process(delta: float) -> void:
 		var plot: Dictionary = world.plot(region.target_tile)
 		var state_id := "plot.raw" if not plot.tilled else ("plot.empty" if plot.seed_id == &"" else ("plot.mature" if world.bridge.farm.is_mature(plot) else "plot.seed"))
 		target_text = Txt.t("target.cell",{"n":region.target_tile+1,"state":Txt.t(state_id,{"growth":plot.get("growth",0),"needed":Params.GROWTH_NIGHTS},language)},language)
-	feedback.text = (hint if hint_remaining > 0 else Txt.t("hint.start",{},language))+"\n"+target_text
+	if tea_age >= 0:
+		feedback.text = Txt.t("table.drinking",{"seconds":maxi(0,ceili(Params.TEA_SECONDS-tea_age))},language)+"\n"+Txt.t("table.cancel",{},language)
+	else:
+		if world.region_id == "courtyard": target_text = Txt.t("table.status",{"stage":Txt.t("table.stage"+str(world.home_corner.color),{},language)},language)
+		feedback.text = (hint if hint_remaining > 0 else Txt.t("hint.start",{},language))+"\n"+target_text
 	if qa:
 		telemetry_elapsed += delta
 		if telemetry_elapsed >= 0.10:
@@ -241,6 +247,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 		if key == KEY_ESCAPE:
+			if tea_age >= 0 and modal_kind.is_empty():
+				_cancel_tea()
+				_set_hint("hint.tea_cancelled")
+				return
 			if modal_kind.is_empty(): _open_menu("menu.pause")
 			elif modal_kind.begins_with("confirm_"): _cancel_dialog()
 			elif modal_kind != "start": _close_modal()
@@ -269,12 +279,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				if qa: get_window().mode = Window.MODE_WINDOWED
 
 func _select_slot(index: int) -> void:
-	if phase != "idle" or action_age >= 0: _set_hint("hint.busy"); return
+	if phase != "idle" or action_age >= 0 or tea_age >= 0: _set_hint("hint.busy"); return
 	world.select_slot(index)
 
 func _start_action(kind: StringName) -> void:
 	counters.clicks += 1
-	if phase != "idle" or action_age >= 0 or not modal_kind.is_empty(): _set_hint("hint.busy"); return
+	if phase != "idle" or action_age >= 0 or tea_age >= 0 or not modal_kind.is_empty(): _set_hint("hint.busy"); return
 	_update_aim()
 	if region.target_tile < 0: _set_hint("hint.invalid"); return
 	if kind not in ACTIONS: _set_hint("hint.no_tool"); return
@@ -309,6 +319,7 @@ func _advance_action(delta: float) -> void:
 	if action_age >= ACTIONS[action_kind][1]: _cancel_action()
 
 func _cancel_action() -> void:
+	_cancel_tea()
 	action_age = -1
 	action_kind = &""
 	action_index = -1
@@ -317,12 +328,44 @@ func _cancel_action() -> void:
 	if is_instance_valid(water_sound): water_sound.stop()
 
 func _interact() -> void:
-	if phase != "idle" or action_age >= 0: _set_hint("hint.busy"); return
+	if phase != "idle" or action_age >= 0 or tea_age >= 0: _set_hint("hint.busy"); return
 	if world.region_id == "courtyard":
-		if player.position.distance_to(Geo.project(Layout.SLEEP_POINT)) <= Params.SLEEP_RANGE: _open_dialog("sleep")
+		if world.corner_access(player.position).ok: _open_dialog("tea" if world.home_corner.repaired else "repair_table")
+		elif player.position.distance_to(Geo.project(Layout.SLEEP_POINT)) <= Params.SLEEP_RANGE: _open_dialog("sleep")
 		else: _set_hint("hint.far")
 	else:
 		_set_hint("hint.can_owned")
+
+func _begin_tea() -> void:
+	if not world.corner_access(player.position).ok or not world.home_corner.repaired:
+		_set_hint("hint.far")
+		return
+	var seat := Geo.project(Layout.TABLE_SEAT)
+	if not is_position_free(seat): _set_hint("hint.action_failed"); return
+	player.position = seat
+	player.last_direction = Vector2.DOWN
+	player.stop_walk()
+	player.velocity = Vector2.ZERO
+	player.movement_locked = true
+	_sync_position()
+	tea_age = 0
+	player.tea_age = 0
+
+func _advance_tea(delta: float) -> void:
+	if tea_age < 0: return
+	tea_age += delta
+	player.tea_age = tea_age
+	if tea_age < Params.TEA_SECONDS: return
+	var result: Dictionary = world.complete_table_use(player.position)
+	_cancel_tea()
+	if not result.ok: _set_hint("hint.action_failed"); return
+	counters.tea += 1
+	if result.advanced: counters.corner_color += 1
+	_set_hint("hint.tea_first" if result.advanced else "hint.tea_repeat")
+
+func _cancel_tea() -> void:
+	tea_age = -1
+	if is_instance_valid(player): player.tea_age = -1
 
 func try_exit() -> bool:
 	if phase != "idle" or not portal_armed or not region.portal_rect.has_point(player.position) or not modal_kind.is_empty(): return false
@@ -370,7 +413,7 @@ func is_position_free(point: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_shape(query).is_empty()
 
 func _save() -> void:
-	if phase != "idle" or action_age >= 0: _set_hint("hint.busy"); return
+	if phase != "idle" or action_age >= 0 or tea_age >= 0: _set_hint("hint.busy"); return
 	_sync_position()
 	var result: Dictionary = slot.save_snapshot(world.capture(),disk_token,allow_invalid_replace)
 	if result.ok:
@@ -384,7 +427,7 @@ func _save() -> void:
 	else: _set_hint("hint.conflict" if result.reason == &"save_conflict" else "hint.save_error")
 
 func _do_load() -> void:
-	if phase != "idle" or action_age >= 0: _set_hint("hint.busy"); return
+	if phase != "idle" or action_age >= 0 or tea_age >= 0: _set_hint("hint.busy"); return
 	var loaded: Dictionary = slot.load_snapshot()
 	if not loaded.ok:
 		_set_hint("hint.legacy_tool_space" if loaded.reason == &"legacy_tool_space" else ("hint.slot_missing" if loaded.reason == &"missing" else "hint.load_error"))
@@ -397,7 +440,7 @@ func _do_load() -> void:
 	phase = "restoring"
 	restore_frames = 2
 	counters.load += 1
-	_set_hint("hint.recovered" if loaded.get("source", "") == "backup" else ("hint.loaded_can_upgrade" if loaded.get("upgraded_can", false) else "hint.loaded"))
+	_set_hint("hint.recovered" if loaded.get("source", "") == "backup" else ("hint.loaded_table_position" if loaded.get("relocated_for_table",false) else ("hint.loaded_can_upgrade" if loaded.get("upgraded_can", false) else ("hint.loaded_corner_upgrade" if loaded.get("upgraded_corner",false) else "hint.loaded"))))
 
 func _set_hint(id: String, values: Dictionary = {}, literal := false) -> void:
 	hint = id if literal else Txt.t(id,values,language)
@@ -521,7 +564,7 @@ func _close_modal() -> void:
 	modal_kind = ""
 	modal.hide()
 	modal_buttons.clear()
-	player.movement_locked = phase != "idle"
+	player.movement_locked = phase != "idle" or tea_age >= 0
 	get_viewport().gui_release_focus()
 
 func _open_menu(title_id: String) -> void:
@@ -538,7 +581,7 @@ func _open_menu(title_id: String) -> void:
 	_modal_button("quit","menu.quit",_open_dialog.bind("quit"))
 
 func _open_dialog(kind: String) -> void:
-	if kind != "quit" and (phase != "idle" or action_age >= 0): _set_hint("hint.busy"); return
+	if kind != "quit" and (phase != "idle" or action_age >= 0 or tea_age >= 0): _set_hint("hint.busy"); return
 	modal_expected_day = world.day
 	modal_return = modal_kind
 	var body_id := "dialog."+kind+".body"
@@ -558,6 +601,14 @@ func _confirm() -> void:
 	var expected := modal_expected_day
 	_close_modal()
 	match kind:
+		"confirm_repair_table":
+			var repaired: Dictionary = world.repair_table(player.position)
+			if repaired.ok:
+				counters.table_repair += 1
+				counters.corner_color += 1
+				_set_hint("hint.table_repaired")
+			else: _set_hint("hint.action_failed")
+		"confirm_tea": _begin_tea()
 		"confirm_sleep":
 			var result: Dictionary = world.sleep_once(expected)
 			if result.ok:
@@ -614,5 +665,5 @@ func _write_telemetry() -> void:
 	for i in Layout.COLS*Layout.ROWS: tiles.append(_screen(Layout.tile_center(i)))
 	var file := FileAccess.open("res://.local-data/evidence/qa-"+str(OS.get_process_id())+".json",FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify({"build":Params.BUILD,"pid":OS.get_process_id(),"phase":phase,"modal":modal_kind,"day":world.day,"clock":world.clock_seconds,"world":world.capture(),"region":region.region_id,"position":[player.position.x,player.position.y],"facing":player.facing,"walking":player.walking,"portal_armed":portal_armed,"target":region.target_tile,"action_age":action_age,"action_kind":action_kind,"hint":hint,"counters":counters,"buttons":buttons,"tiles":tiles,"can":_screen(Geo.project(Layout.CAN_POINT)),"sleep":_screen(Geo.project(Layout.SLEEP_POINT)),"exit":_screen(region.portal_rect.get_center()),"size":[get_window().size.x,get_window().size.y],"mode":get_window().mode,"focus":get_window().has_focus(),"zoom":camera.zoom.x,"overview":overview,"sound_playing":water_sound.playing,"sound_paused":water_sound.stream_paused,"sound_position":water_sound.get_playback_position(),"modal_title":modal_box.get_child(0).text if not modal_kind.is_empty() else ""}))
+		file.store_string(JSON.stringify({"build":Params.BUILD,"pid":OS.get_process_id(),"phase":phase,"modal":modal_kind,"day":world.day,"clock":world.clock_seconds,"world":world.capture(),"region":region.region_id,"position":[player.position.x,player.position.y],"facing":player.facing,"walking":player.walking,"portal_armed":portal_armed,"target":region.target_tile,"action_age":action_age,"action_kind":action_kind,"tea_age":tea_age,"table_seat":_screen(Geo.project(Layout.TABLE_SEAT)),"table_approach":_screen(Geo.project(Layout.TABLE_APPROACH)),"hint":hint,"counters":counters,"buttons":buttons,"tiles":tiles,"can":_screen(Geo.project(Layout.CAN_POINT)),"sleep":_screen(Geo.project(Layout.SLEEP_POINT)),"exit":_screen(region.portal_rect.get_center()),"size":[get_window().size.x,get_window().size.y],"mode":get_window().mode,"focus":get_window().has_focus(),"zoom":camera.zoom.x,"overview":overview,"sound_playing":water_sound.playing,"sound_paused":water_sound.stream_paused,"sound_position":water_sound.get_playback_position(),"modal_title":modal_box.get_child(0).text if not modal_kind.is_empty() else ""}))
 		file.close()

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Play','Import','LegacyItems','LegacyFarm','Models','Scene','ReviewFaults','RecoveryStartup','ClickUpgrade','PrepareClick','Editor')][string]$Mode = 'Play',
+    [ValidateSet('Play','Import','LegacyItems','LegacyFarm','Models','Scene','ReviewFaults','RecoveryStartup','ClickUpgrade','PrepareClick','TableCorner','TableStartup','Editor')][string]$Mode = 'Play',
     [string]$Profile = '',
     [string]$Godot = 'D:\godot\Godot_v4.7.2-stable_win64.exe',
     [switch]$QA,
@@ -27,7 +27,7 @@ try {
     $headless = $Mode -notin @('Play','Editor')
     if ($Mode -eq 'Import') { $arguments += @('--headless','--editor','--import','--quit') }
     elseif ($headless) {
-        $script = @{LegacyItems='res://tests/item_model_test.gd';LegacyFarm='res://tests/farm_model_test.gd';Models='res://tests/test_models.gd';Scene='res://tests/test_scene.gd';ReviewFaults='res://tests/test_review_regressions.gd';RecoveryStartup='res://tests/test_recovery_startup.gd';ClickUpgrade='res://tests/test_click_upgrade.gd';PrepareClick='res://tests/prepare_click_native.gd'}[$Mode]
+        $script = @{LegacyItems='res://tests/item_model_test.gd';LegacyFarm='res://tests/farm_model_test.gd';Models='res://tests/test_models.gd';Scene='res://tests/test_scene.gd';ReviewFaults='res://tests/test_review_regressions.gd';RecoveryStartup='res://tests/test_recovery_startup.gd';ClickUpgrade='res://tests/test_click_upgrade.gd';PrepareClick='res://tests/prepare_click_native.gd';TableCorner='res://tests/test_table_corner.gd';TableStartup='res://tests/test_table_startup.gd'}[$Mode]
         $arguments += @('--headless','--audio-driver','Dummy','--fixed-fps','60','--script',$script)
     } elseif ($Mode -eq 'Editor') { $arguments += '--editor' }
     $userArgs = @('--language=' + $Language)

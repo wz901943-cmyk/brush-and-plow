@@ -1,7 +1,8 @@
 extends RefCounted
 ## One dedicated internal slot. No directory outside this project's user:// is accepted.
 const World = preload("res://scripts/run_state.gd")
-const VERSION := 1
+const VERSION := 2
+const LEGACY_VERSION := 1
 const MAX_BYTES := 1048576
 const ROOT := "user://saves-v09"
 var path := ""
@@ -122,12 +123,14 @@ func _read(file_path: String) -> Dictionary:
 	var data: Dictionary = parser.data
 	if data.size() != 4 or not data.has_all(["version", "commit", "checksum", "payload"]):
 		return result
-	if not (data.version is int or data.version is float) or data.version != VERSION or not data.commit is String or data.commit.length() != 32 or not data.commit.is_valid_hex_number(false) or not data.checksum is String:
+	if not (data.version is int or data.version is float) or (data.version != LEGACY_VERSION and data.version != VERSION) or not data.commit is String or data.commit.length() != 32 or not data.commit.is_valid_hex_number(false) or not data.checksum is String:
 		return result
 	if not data.payload is String or data.payload.sha256_text() != data.checksum:
 		return result
 	var payload := JSON.new()
 	if payload.parse(data.payload) != OK:
+		return result
+	if not payload.data is Dictionary or payload.data.has("home_corner") != (data.version==VERSION):
 		return result
 	var decoded := World.from_snapshot(payload.data)
 	if not decoded.ok:
@@ -138,6 +141,8 @@ func _read(file_path: String) -> Dictionary:
 	result["world"] = decoded.world
 	result["commit"] = data.commit
 	result["upgraded_can"] = decoded.get("upgraded_can", false)
+	result["upgraded_corner"] = decoded.get("upgraded_corner", false)
+	result["relocated_for_table"] = decoded.get("relocated_for_table", false)
 	return result
 
 func _write_checked(file_path: String, text: String) -> Error:

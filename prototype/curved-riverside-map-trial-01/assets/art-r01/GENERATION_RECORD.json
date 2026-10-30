@@ -1,0 +1,145 @@
+{
+  "mode": "built-in image_gen",
+  "model_identity": "not exposed or guaranteed by tool",
+  "local_output_policy": "in-memory tool PNG copied directly to D workspace; no local C output used",
+  "references": "Historical V10 image and current map were visually inspected. Windows reference-path schema rejected before first generation, so house generation used an explicit style and geometry prompt.",
+  "assets": [
+    {
+      "name": "camphor",
+      "file": "assets\\art-r01\\camphor.png",
+      "sha256": "3b90b72b8b6827a80c9144810b5cd47c6d441471a3fc24ced2b46ad7fb3bcdb8",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bbox_alpha32": [
+        10,
+        62,
+        1246,
+        1192
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\camphor.prompt.txt"
+    },
+    {
+      "name": "ground",
+      "file": "assets\\art-r01\\ground.png",
+      "sha256": "2f0bd2ab0c6ef4c5b7b186604dc5adbb10e267b92766544fdfbf939bd29b64cb",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "alpha_range": null,
+      "visible_bbox_alpha32": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\ground.prompt.txt"
+    },
+    {
+      "name": "house",
+      "file": "assets\\art-r01\\house.png",
+      "sha256": "3776592e35dd4f83a9cf26f08196334b23c86233e8ced0deeca2b1ebf117d16d",
+      "width": 1510,
+      "height": 1042,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bbox_alpha32": [
+        74,
+        121,
+        1445,
+        940
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\house.prompt.txt"
+    },
+    {
+      "name": "shore-strip",
+      "file": "assets\\art-r01\\shore-strip.png",
+      "sha256": "081f044ccc219c66d4416de31d13a156a90d27d148e4075f6f7c9a181995e372",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bbox_alpha32": [
+        0,
+        278,
+        2172,
+        442
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\shore-strip.prompt.txt"
+    },
+    {
+      "name": "shrub",
+      "file": "assets\\art-r01\\shrub.png",
+      "sha256": "0828d86fd524b980f6e02dee35b18a382b45042a257c6327d6edf354577ebd7d",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        254
+      ],
+      "visible_bbox_alpha32": [
+        112,
+        255,
+        1444,
+        815
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\shrub.prompt.txt"
+    },
+    {
+      "name": "tea-table",
+      "file": "assets\\art-r01\\tea-table.png",
+      "sha256": "701dcd771511055992066ca96654e18445bc1f181722a353b5ac323cc41f73ed",
+      "width": 1602,
+      "height": 982,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bbox_alpha32": [
+        63,
+        138,
+        1563,
+        902
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\tea-table.prompt.txt"
+    },
+    {
+      "name": "wall-strip",
+      "file": "assets\\art-r01\\wall-strip.png",
+      "sha256": "95d83e56e5dec547a6c31305d3711fd1224e870edd674b5571a59a572d801637",
+      "width": 2149,
+      "height": 732,
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ],
+      "visible_bbox_alpha32": [
+        0,
+        261,
+        2149,
+        496
+      ],
+      "original_bytes_preserved": true,
+      "prompt": ".local-data\\imagegen-r01\\wall-strip.prompt.txt"
+    }
+  ]
+}

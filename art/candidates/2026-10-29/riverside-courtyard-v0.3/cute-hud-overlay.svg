@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect x="1047" y="20" width="210" height="116" rx="12" fill="#d8c6a8" stroke="#d8c6a8" stroke-width="0.7"/>
+<rect x="1046" y="18" width="210" height="116" rx="12" fill="#fff8e8" stroke="#694a39" stroke-width="1.6"/>
+<polyline points="1058,21.2 1140.5,22.2 1243,21.5" fill="none" stroke="#c6af8c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1050,121 1049.2,126 1054,130.8 1064,130.2" fill="none" stroke="#c6af8c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1064" y="48.120000000000005" font-family="Microsoft YaHei" font-size="24" font-weight="400" fill="#6b8c6b">待接入</text>
+<polyline points="1193,40.85 1194.35,35 1200.65,36.35 1198.85,41.75 1193,40.85" fill="none" stroke="#6b8c6b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1193,40.85 1194.35,35 1200.65,36.35 1198.85,41.75" fill="#bdcda1" stroke="#6b8c6b" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="1191.65,44 1197.95,37.25" fill="none" stroke="#6b8c6b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1209" y="46.56" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#a88d71">节气</text>
+<text x="1062" y="88.84" font-family="Microsoft YaHei" font-size="18" font-weight="400" fill="#694a39">第1天</text>
+<text x="1161" y="87.88" font-family="Microsoft YaHei" font-size="26" font-weight="400" fill="#694a39">08:00</text>
+<text x="1062" y="119.44" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#8c785f">生活庭院</text>
+<rect x="1186" y="102" width="54" height="24" rx="7" fill="#f7eedb" stroke="#b49d7e" stroke-width="1"/>
+<text x="1200" y="116.56" font-family="Microsoft YaHei" font-size="12" font-weight="400" fill="#694a39">Esc</text>
+<rect x="499" y="720" width="284" height="74" rx="12" fill="#d8c6a8" stroke="#d8c6a8" stroke-width="0.7"/>
+<rect x="498" y="718" width="284" height="74" rx="12" fill="#fff8e8" stroke="#694a39" stroke-width="1.6"/>
+<polyline points="510,721.2 625.8,722.2 769,721.5" fill="none" stroke="#c6af8c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="502,779 501.2,784 506,788.8 516,788.2" fill="none" stroke="#c6af8c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510" y="728" width="60" height="58" rx="9" fill="#faf2df" stroke="#c1ab8e" stroke-width="1.1"/>
+<text x="516" y="742.44" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#9a8064">1</text>
+<rect x="578" y="728" width="60" height="58" rx="9" fill="#faf2df" stroke="#c1ab8e" stroke-width="1.1"/>
+<text x="584" y="742.44" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#9a8064">2</text>
+<rect x="646" y="728" width="60" height="58" rx="9" fill="#faf2df" stroke="#c1ab8e" stroke-width="1.1"/>
+<text x="652" y="742.44" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#9a8064">3</text>
+<rect x="714" y="728" width="60" height="58" rx="9" fill="#faf2df" stroke="#c1ab8e" stroke-width="1.1"/>
+<text x="720" y="742.44" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#9a8064">4</text>
+<rect x="578" y="728" width="60" height="58" rx="9" fill="#e3ead4" stroke="#6b8c6b" stroke-width="1.7"/>
+<polyline points="585,727 606,725.5 630,728 638.5,737 640,766 634,784 611,787 587,785 576,774 576,746 580,734" fill="none" stroke="#91a77a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="631.5" cy="732.5" rx="2.5" ry="2.5" fill="#e4b7b0" stroke="none" stroke-width="1.5"/>
+<text x="584" y="742.44" font-family="Microsoft YaHei" font-size="13" font-weight="400" fill="#6b8c6b">2</text>
+<polyline points="530,770 544,744" fill="none" stroke="#866244" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="536,743 540,737 558,743 553,751 536,743" fill="none" stroke="#694a39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="536,743 540,737 558,743 553,751" fill="#b5bca7" stroke="#694a39" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="594,747 590,743 591,738 596,736 603,737 606,744" fill="none" stroke="#694a39" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="592" y="747" width="23" height="21" rx="5" fill="#b4c8b1" stroke="#694a39" stroke-width="1.7"/>
+<polyline points="613,751 626,742 630,747 616,758 613,751" fill="none" stroke="#694a39" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="613,751 626,742 630,747 616,758" fill="#b4c8b1" stroke="#694a39" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="627.5" cy="743.5" rx="3.5" ry="3.5" fill="#d8e4ca" stroke="#694a39" stroke-width="1.3"/>
+<polyline points="598,750 598,763" fill="none" stroke="#eef1d7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="668,739 678,739 677,744 685,757 682,771 662,771 659,757 669,744 668,739" fill="none" stroke="#694a39" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="668,739 678,739 677,744 685,757 682,771 662,771 659,757 669,744" fill="#dbc395" stroke="#694a39" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="669,744 677,744" fill="none" stroke="#ad875e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="669.75" cy="757.0" rx="1.75" ry="2.0" fill="#9f8254" stroke="none" stroke-width="1.5"/>
+<ellipse cx="676.75" cy="760.0" rx="1.75" ry="2.0" fill="#9f8254" stroke="none" stroke-width="1.5"/>
+<ellipse cx="672.75" cy="767.0" rx="1.75" ry="2.0" fill="#9f8254" stroke="none" stroke-width="1.5"/>
+<text x="685" y="779.2" font-family="Microsoft YaHei" font-size="15" font-weight="400" fill="#694a39">8</text>
+<polyline points="723,748 723,743 728,743" fill="none" stroke="#c6b69b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,743 754,743 754,748" fill="none" stroke="#c6b69b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="723,766 723,772 728,772" fill="none" stroke="#c6b69b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="749,772 754,772 754,766" fill="none" stroke="#c6b69b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="793" y="740" width="38" height="42" rx="10" fill="#d8c6a8" stroke="#d8c6a8" stroke-width="0.7"/>
+<rect x="792" y="738" width="38" height="42" rx="10" fill="#fff8e8" stroke="#694a39" stroke-width="1.6"/>
+<polyline points="804,741.2 809.1,742.2 817,741.5" fill="none" stroke="#c6af8c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="796,767 795.2,772 800,776.8 810,776.2" fill="none" stroke="#c6af8c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="804,750 804,746 817,746 817,750" fill="none" stroke="#694a39" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="801" y="750" width="20" height="16" rx="4" fill="#d7c49f" stroke="#694a39" stroke-width="1.3"/>
+<text x="807" y="777.8" font-family="Microsoft YaHei" font-size="10" font-weight="400" fill="#694a39">I</text>
+<rect x="568" y="687" width="78" height="27" rx="9" fill="#d8c6a8" stroke="#d8c6a8" stroke-width="0.7"/>
+<rect x="567" y="685" width="78" height="27" rx="9" fill="#fff8e8" stroke="#694a39" stroke-width="1.6"/>
+<polyline points="579,688.2 602.1,689.2 632,688.5" fill="none" stroke="#c6af8c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="571,699 570.2,704 575,708.8 585,708.2" fill="none" stroke="#c6af8c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="575,699.2 576.2,694 581.8,695.2 580.2,700.0 575,699.2" fill="none" stroke="#6b8c6b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="575,699.2 576.2,694 581.8,695.2 580.2,700.0" fill="#bdcda1" stroke="#6b8c6b" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="573.8,702 579.4,696.0" fill="none" stroke="#6b8c6b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="590" y="704.08" font-family="Microsoft YaHei" font-size="16" font-weight="400" fill="#694a39">水壶</text>
+<rect x="671" y="441" width="180" height="37" rx="11" fill="#d8c6a8" stroke="#d8c6a8" stroke-width="0.7"/>
+<rect x="670" y="439" width="180" height="37" rx="11" fill="#fff8e8" stroke="#694a39" stroke-width="1.6"/>
+<polyline points="682,442.2 751.0,443.2 837,442.5" fill="none" stroke="#c6af8c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="674,463 673.2,468 678,472.8 688,472.2" fill="none" stroke="#c6af8c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="679" y="446" width="23" height="23" rx="7" fill="#f3e6d6" stroke="#a58b70" stroke-width="1"/>
+<text x="685" y="461.32" font-family="Microsoft YaHei" font-size="14" font-weight="400" fill="#694a39">E</text>
+<text x="711" y="463.08" font-family="Microsoft YaHei" font-size="16" font-weight="400" fill="#694a39">坐下喝茶休息</text>
+</svg>

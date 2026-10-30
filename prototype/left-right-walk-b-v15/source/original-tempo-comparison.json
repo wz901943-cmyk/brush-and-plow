@@ -1,0 +1,17 @@
+{
+  "source_clip": "source/clip-v02.json",
+  "source_frames_unchanged": true,
+  "output_size": [1280, 900],
+  "output_sample_ms": 20,
+  "comparison_loop_ms": 2400,
+  "ground_tick_world_spacing": 37.2,
+  "panels": [
+    {"id":"A","title":"原预览 · 0.48秒/轮","cycle_ms":480,"pose_ms":60,"ground_speed":155,"purpose":"原样片正常播放参数"},
+    {"id":"B","title":"舒缓帧速 · 0.80秒/轮","cycle_ms":800,"pose_ms":100,"ground_speed":155,"purpose":"只放慢动画，保留155地面；滑步对照，不是通过配速"},
+    {"id":"C","title":"慢动作审片 · 0.80秒/轮","cycle_ms":800,"pose_ms":100,"ground_speed":93,"purpose":"原运动整体0.6倍慢放；93不是匹配速度或正式参数"}
+  ],
+  "recommended_review_cycle_ms":800,
+  "recommended_game_movement_speed":null,
+  "naturalness_fixed":false,
+  "new_image_generation_calls":0
+}

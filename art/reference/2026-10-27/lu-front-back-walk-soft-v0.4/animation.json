@@ -1,0 +1,197 @@
+{
+  "asset_version": "soft-palette-v0.4",
+  "status": "user-selected preview; engine validation pending",
+  "directions": {
+    "down": {
+      "meaning": "front toward viewer",
+      "frames": [
+        {
+          "index": 0,
+          "file": "down/frame-00.png",
+          "alpha128_bbox": [
+            10,
+            5,
+            291,
+            489
+          ],
+          "sha256": "ff420dc3d7f3a1d97c3936fb1d5f3bd8902cbcac3e00ad54919cae2e206c63f9"
+        },
+        {
+          "index": 1,
+          "file": "down/frame-01.png",
+          "alpha128_bbox": [
+            13,
+            6,
+            290,
+            489
+          ],
+          "sha256": "e50c6127d2184e4651b7d07184388483ca772c69addc6ecb647cbc6fec0ee282"
+        },
+        {
+          "index": 2,
+          "file": "down/frame-02.png",
+          "alpha128_bbox": [
+            9,
+            5,
+            290,
+            489
+          ],
+          "sha256": "a3653cb35f0aff531fddac11c3bcdc8bbab6102e53b1b38ea0389a845952d5a2"
+        },
+        {
+          "index": 3,
+          "file": "down/frame-03.png",
+          "alpha128_bbox": [
+            10,
+            6,
+            293,
+            489
+          ],
+          "sha256": "9cc8f06d1d0402930e428cd68f4044ed3d244edf568fb58ab46e1f7898b2a7e3"
+        },
+        {
+          "index": 4,
+          "file": "down/frame-04.png",
+          "alpha128_bbox": [
+            10,
+            7,
+            291,
+            487
+          ],
+          "sha256": "dce5cbc1cba0f79b0e634d9c271edc55b45f748d396e2746e35c1892c59b61b3"
+        },
+        {
+          "index": 5,
+          "file": "down/frame-05.png",
+          "alpha128_bbox": [
+            9,
+            6,
+            292,
+            489
+          ],
+          "sha256": "73751a044445f1279efa6f97ee114aa92cf74c19d782f544457070a1e1531dc0"
+        }
+      ],
+      "constant_pivot_px": [
+        150,
+        485
+      ],
+      "constant_pivot_normalized": [
+        0.5,
+        0.97
+      ],
+      "scale_selected_preview": 1.0,
+      "median_silhouette_height_px": 483.0,
+      "pivot_note": "Prototype nominal ground anchor shared over the entire cycle, not independent raised-foot bounding bottoms. Engine contact/turning check required.",
+      "optional_whole_direction_height_normalization_to_down": 1.0
+    },
+    "up": {
+      "meaning": "back away from viewer",
+      "frames": [
+        {
+          "index": 0,
+          "file": "up/frame-00.png",
+          "alpha128_bbox": [
+            17,
+            8,
+            285,
+            481
+          ],
+          "sha256": "5349607e31f7ad360ef0792f9f6bddcd1032b1e5ae785165836160b756b77d8a"
+        },
+        {
+          "index": 1,
+          "file": "up/frame-01.png",
+          "alpha128_bbox": [
+            17,
+            8,
+            286,
+            480
+          ],
+          "sha256": "1ba93cc7a716c8af2fbb256ba6ee6e1f951d6ae65e48ad918a3ac3ac68fcc3ef"
+        },
+        {
+          "index": 2,
+          "file": "up/frame-02.png",
+          "alpha128_bbox": [
+            15,
+            8,
+            284,
+            476
+          ],
+          "sha256": "b6b7ad25deb52d8b96ee443cefe98e721125fcc99d22a31bc6625afb2c7b22ce"
+        },
+        {
+          "index": 3,
+          "file": "up/frame-03.png",
+          "alpha128_bbox": [
+            17,
+            7,
+            289,
+            488
+          ],
+          "sha256": "4a57f4334cc416767916d03062194c6a4db3ddf64040be39c8dc56c77a9d1e80"
+        },
+        {
+          "index": 4,
+          "file": "up/frame-04.png",
+          "alpha128_bbox": [
+            16,
+            7,
+            287,
+            489
+          ],
+          "sha256": "8370ae22813a15e4873a3155dee5c0c567b8c34ae4af84f2bdc59c3d128f70be"
+        },
+        {
+          "index": 5,
+          "file": "up/frame-05.png",
+          "alpha128_bbox": [
+            14,
+            7,
+            285,
+            489
+          ],
+          "sha256": "8be4f90c6875f8f60dcad2f98c010a64441d64ac95c6e6885e9cb7dc18cebc74"
+        }
+      ],
+      "constant_pivot_px": [
+        150,
+        485
+      ],
+      "constant_pivot_normalized": [
+        0.5,
+        0.97
+      ],
+      "scale_selected_preview": 1.0,
+      "median_silhouette_height_px": 477.0,
+      "pivot_note": "Prototype nominal ground anchor shared over the entire cycle, not independent raised-foot bounding bottoms. Engine contact/turning check required.",
+      "optional_whole_direction_height_normalization_to_down": 1.0125786163522013
+    }
+  },
+  "sequence": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "candidate_fps": 8,
+  "frame_durations_ms": [
+    130,
+    120,
+    130,
+    120,
+    130,
+    130
+  ],
+  "loop_duration_ms": 760,
+  "loop": true,
+  "frame_canvas_px": [
+    300,
+    500
+  ],
+  "alignment_policy": "One constant pivot and scale per direction. No new per-frame adjustments. Existing selected PNG bytes preserved.",
+  "render_rule": "Draw each image with its pivot at actor ground position; multiply image dimensions and pivot by chosen common game scale and direction scale. Do not center each frame on alpha bbox."
+}

@@ -1,5 +1,7 @@
 # 《晴耕雨画》设计文档总索引
 
+> **2026-10-30 开发暂停归档**：最新已试玩整合候选为 [V18](prototype/farm-whole-actions-v18/README.md)。本分支用于保存进度，草稿PR不自动合并。恢复入口、验收边界和已知问题见[暂停恢复说明](GDD/planning/PAUSE_2026-10-30.md)。曲岸R01仅为未通过美术验收的试验。
+
 ## 独立日历与节气图标候选 V11
 
 [启动与操作](prototype/farm-day-calendar-icons-v11/README.md) · [差异验证与边界](prototype/farm-day-calendar-icons-v11/TEST_RESULTS.md)。入口为该目录的 `launch.cmd`，窗口标记 `V11-calendar-icons-02`。每节气7天、全年168天，第1年夏至第1天开场，大寒到立春换年；日期卡含24个原创简笔画图标，窗口保持等比并扩展可见范围。
@@ -72,13 +74,13 @@
 | MATRIX首步输入核证 | [MATRIX-M1](GDD/planning/MATRIX_M1.md) | M1已验收，指定17题原证据已核；M2—4未开始，非全名录或完整MATRIX |
 | 来源、题号归属、待确认修改及治理规则 | [设计登记表](GDD/DESIGN_REGISTER.md) | 管理记录，不是新玩法批准书 |
 | 视觉、关系、家园分区与主角物料 | [参考归档索引](art/reference/2026-10-27/README.md) | 17份物料及本次3份配套记录；附来源／SHA256，V05仅获指定体验效果认可，非冻结规范或正式地图 |
-| 300 题定位入口 | [原始选择索引](design-review/2026-10-26/decisions-300.md) | 原始回答的提取索引，保留不改 |
-| 完整题目、选项与用户回答 | [完整对话](design-review/2026-10-26/conversation.md) | 回查实际决定及上下文 |
-| 助手对各题的确认文字 | [确认回复汇编](design-review/2026-10-26/confirmations-300.md) | 辅助说明；额外扩展不自动成为决定 |
-| 结构化题目与回答 | [300 题 JSON](design-review/2026-10-26/_source/decisions-300.json) | 结构化定位资料 |
-| 分享页原始快照 | [HTML 快照](design-review/2026-10-26/_source/shared-conversation.html) | 留存来源 |
-| 文字口径、交接规则与缺口 | [一致性审查](design-review/2026-10-26/review.md) | 审查判断及建议 |
-| 玩法、体验、成本及循环建议 | [Astra 整体审查](design-review/2026-10-26/system-experience-review.md) | 2026-10-26；建议未自动获批 |
+| 300 题定位入口 | 原始选择索引（仅本地：`design-review/2026-10-26/decisions-300.md`） | 原始回答的提取索引，保留不改 |
+| 完整题目、选项与用户回答 | 完整对话（仅本地：`design-review/2026-10-26/conversation.md`） | 回查实际决定及上下文 |
+| 助手对各题的确认文字 | 确认回复汇编（仅本地：`design-review/2026-10-26/confirmations-300.md`） | 辅助说明；额外扩展不自动成为决定 |
+| 结构化题目与回答 | 300 题 JSON（仅本地：`design-review/2026-10-26/_source/decisions-300.json`） | 结构化定位资料 |
+| 分享页原始快照 | HTML 快照（仅本地：`design-review/2026-10-26/_source/shared-conversation.html`） | 留存来源 |
+| 文字口径、交接规则与缺口 | 一致性审查（仅本地：`design-review/2026-10-26/review.md`） | 审查判断及建议 |
+| 玩法、体验、成本及循环建议 | Astra 整体审查（仅本地：`design-review/2026-10-26/system-experience-review.md`） | 2026-10-26；建议未自动获批 |
 
 ## 目录结构
 
@@ -128,6 +130,8 @@ D:\brush&plow\
       ├─ decisions-300.json
       └─ shared-conversation.html
 ```
+
+> 原始 design-review 材料仅在用户本机保留，没有随本次暂停归档上传；上表对应条目是来源位置说明，不是仓库可下载附件。
 
 ## 资料关系与使用规则
 

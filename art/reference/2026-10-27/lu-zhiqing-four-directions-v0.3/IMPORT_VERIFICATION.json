@@ -1,0 +1,68 @@
+{
+  "package_sha256": "63cacf52a8d1ea12e70400ec59a01d9fd771f01de38648c15eba86e7ee359784",
+  "png_sha256": "b4b112fa8ffe2442b5be26d99d6262d2593addc0e24dbe8ce7daf3ed906796a6",
+  "manifest_verified": true,
+  "frames": {
+    "down": {
+      "bbox": [
+        153,
+        40,
+        517,
+        710
+      ],
+      "height": 670,
+      "scale": 0.10746268656716418,
+      "foot_anchor": [
+        335.0,
+        700.0
+      ],
+      "relative_top_at72": -70.92537313432835
+    },
+    "up": {
+      "bbox": [
+        635,
+        40,
+        995,
+        709
+      ],
+      "height": 669,
+      "scale": 0.10762331838565023,
+      "foot_anchor": [
+        816.5,
+        699.0
+      ],
+      "relative_top_at72": -70.9237668161435
+    },
+    "left": {
+      "bbox": [
+        1097,
+        39,
+        1452,
+        717
+      ],
+      "height": 678,
+      "scale": 0.10619469026548672,
+      "foot_anchor": [
+        1266.0,
+        671.5
+      ],
+      "relative_top_at72": -67.16814159292035
+    },
+    "right": {
+      "bbox": [
+        1562,
+        38,
+        1918,
+        717
+      ],
+      "height": 679,
+      "scale": 0.10603829160530191,
+      "foot_anchor": [
+        1776.0,
+        671.5
+      ],
+      "relative_top_at72": -67.17525773195877
+    }
+  },
+  "original_zip_preserved": true
+}

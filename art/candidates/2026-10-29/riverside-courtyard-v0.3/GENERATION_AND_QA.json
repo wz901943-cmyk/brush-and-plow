@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-10-29T12:48:24.618216+00:00",
+  "state": "visual candidate revision, not final map art",
+  "generated_with": "built-in image_gen reference edit, exactly one new environment revision",
+  "prompt": "IMAGE_EDIT_PROMPT.txt",
+  "final": {
+    "file": "riverside-courtyard-art-v0.3.png",
+    "dimensions": [
+      1280,
+      800
+    ],
+    "bytes": 1398507,
+    "sha256": "85093fc3e8b30791011f2631789951b06be6bef7363df11097700158986619a9"
+  },
+  "visually_inspected": true,
+  "heroine_redrawn": false,
+  "ui_text_generated_by_image_model": false,
+  "retained_limitations": [
+    "some canopy mottling remains",
+    "roof still crops at upper edge",
+    "manual concept layers are not clean modular production assets"
+  ],
+  "independent_playable_sample": "prototype/riverside-visual-v10",
+  "test_count": 40,
+  "test_failures": 0,
+  "native_keyboard_mouse": false,
+  "original_runtime_gdd_save_protected": true,
+  "library_target": "libfile_260f0d0bb9e08191ad64b1b74902b909",
+  "retained_expected_current_version": 1
+}

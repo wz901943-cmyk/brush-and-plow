@@ -1,0 +1,80 @@
+{
+  "variant": "v02",
+  "atlas": "source/left-walk-atlas-v02.png",
+  "rects": [
+    [
+      0,
+      0,
+      444,
+      444
+    ],
+    [
+      444,
+      0,
+      443,
+      444
+    ],
+    [
+      887,
+      0,
+      443,
+      444
+    ],
+    [
+      1330,
+      0,
+      444,
+      444
+    ],
+    [
+      0,
+      444,
+      444,
+      443
+    ],
+    [
+      444,
+      444,
+      443,
+      443
+    ],
+    [
+      887,
+      444,
+      443,
+      443
+    ],
+    [
+      1330,
+      444,
+      444,
+      443
+    ]
+  ],
+  "canvas": [
+    444,
+    444
+  ],
+  "anchor": [
+    222.0,
+    441
+  ],
+  "world_scale": 0.16901408450704225,
+  "reference_body_height_px": 426,
+  "speed": 155,
+  "height_world_reference": 72,
+  "cycle_seconds": 0.48,
+  "frame_ms": [
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "model": "default builtin imagegen; underlying model not exposed",
+  "registration": "equal grid crop plus right/bottom transparent padding only, no per-frame centering/scaling",
+  "quality": "NOT APPROVED: alternating foot phase and registration remain problematic"
+}

@@ -1,0 +1,13 @@
+# Local-only workspaces and downloaded packages
+/.pause-sync/
+/.doc-worktrees/
+/.task-tmp/
+/incoming-references/
+# Godot/Python generated data; existing tracked evidence is not removed.
+.godot/
+.local-data/
+__pycache__/
+*.pyc
+*.pyo
+*.uid
+*.import

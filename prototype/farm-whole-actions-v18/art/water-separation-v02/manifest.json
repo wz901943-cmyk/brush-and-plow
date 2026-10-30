@@ -1,0 +1,142 @@
+{
+  "builtin_imagegen_used": true,
+  "model_id": "not exposed by the built-in tool",
+  "generated_sheet_size": [
+    1254,
+    1254
+  ],
+  "sheet_registration_size": [
+    1280,
+    1280
+  ],
+  "source_frames_unchanged": true,
+  "method": "imagegen removes water; only white masked pixels composited back over the exact original; outside-mask bytes asserted identical",
+  "cells": [
+    {
+      "group": "front-watering",
+      "frame": 2,
+      "source_sha256": "b7a71b141d8176d2ef7b04d55d99a6d18fb7c06c532f96a228e26948da7791c8",
+      "sheet_xy": [
+        0,
+        0
+      ],
+      "mask_bbox": [
+        265,
+        478,
+        426,
+        631
+      ],
+      "nozzle_exit_px": [
+        312.0,
+        484
+      ],
+      "mask_pixels": 13668,
+      "output": "assets/whole-actions/front-back-water-clean/front-watering/frame-02.png",
+      "output_sha256": "e479b93f2f9a553c48ae0b069261b0e9b7bb45ebb1ac7ff8c77a7ada2f89f107",
+      "repair_plate_translation": [
+        0,
+        -1
+      ],
+      "locked_pixels_changed": 0,
+      "residual_cyan_pixels_inside_mask": 0
+    },
+    {
+      "group": "front-watering",
+      "frame": 3,
+      "source_sha256": "9b7908235f2afc4ac6a978ca9c82855f35d160b765d69ff84dd231429bfd7cdd",
+      "sheet_xy": [
+        640,
+        0
+      ],
+      "mask_bbox": [
+        265,
+        444,
+        426,
+        631
+      ],
+      "nozzle_exit_px": [
+        318.0,
+        451
+      ],
+      "mask_pixels": 17691,
+      "output": "assets/whole-actions/front-back-water-clean/front-watering/frame-03.png",
+      "output_sha256": "5d6079b36cb8dacac7cda051e8d24fb0128e5ccad6dc6990c7a99b42ace52875",
+      "repair_plate_translation": [
+        0,
+        -1
+      ],
+      "locked_pixels_changed": 0,
+      "residual_cyan_pixels_inside_mask": 0
+    },
+    {
+      "group": "back-watering",
+      "frame": 2,
+      "source_sha256": "1f34830c4a3d60010b60e0c432ecb4175d6812e4e3258358b078d106318f771a",
+      "sheet_xy": [
+        0,
+        640
+      ],
+      "mask_bbox": [
+        450,
+        369,
+        571,
+        556
+      ],
+      "nozzle_exit_px": [
+        483.5,
+        378
+      ],
+      "mask_pixels": 20949,
+      "output": "assets/whole-actions/front-back-water-clean/back-watering/frame-02.png",
+      "output_sha256": "9c336626b0733511ef2f958925fde805315ba6630272d7592a732c7a2415fe37",
+      "repair_plate_translation": [
+        0,
+        0
+      ],
+      "locked_pixels_changed": 0,
+      "residual_cyan_pixels_inside_mask": 0
+    },
+    {
+      "group": "back-watering",
+      "frame": 3,
+      "source_sha256": "83ca55b2dfa567027c198eba9b54c5197494b7dfa41ff5f2ec38c3e22ac1b0a0",
+      "sheet_xy": [
+        640,
+        640
+      ],
+      "mask_bbox": [
+        450,
+        359,
+        571,
+        556
+      ],
+      "nozzle_exit_px": [
+        485.0,
+        370
+      ],
+      "mask_pixels": 21189,
+      "output": "assets/whole-actions/front-back-water-clean/back-watering/frame-03.png",
+      "output_sha256": "ca7d965640953b35479905c37c0d74a350d158cb6a9993f5b0fb640dc5b3d5a7",
+      "repair_plate_translation": [
+        0,
+        0
+      ],
+      "locked_pixels_changed": 0,
+      "residual_cyan_pixels_inside_mask": 0
+    }
+  ],
+  "runtime_overrides": {
+    "front-watering": {
+      "effect_ms": 580,
+      "stream_start_ms": 380,
+      "stream_end_ms": 980
+    },
+    "back-watering": {
+      "effect_ms": 580,
+      "source_effect_ms": 380,
+      "stream_start_ms": 380,
+      "stream_end_ms": 980,
+      "reason": "200ms finite water travel after separating the baked instantaneous splash; total1400ms and six source pose timings retained"
+    }
+  }
+}

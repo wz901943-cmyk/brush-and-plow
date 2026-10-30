@@ -1,0 +1,930 @@
+{
+  "asset_version": "cloud-front-back-farming-v0.1-candidate-20261030",
+  "status": "offline art motion samples; user approval and formal local engine integration pending",
+  "generation": "Built-in imagegen, reference-guided identity-preserving pose sheets; 4 first-pass calls plus 1 targeted back-water overflow fix. No paid external API.",
+  "source_identity": "陆芷清；approved lu-front-back-walk-soft-v0.4-package and lu-zhiqing-four-directions-v0.3-package",
+  "canvas_px": [
+    640,
+    640
+  ],
+  "fixed_pivot_px": [
+    320,
+    565
+  ],
+  "neutral_character_height_px": 485,
+  "normalization_measure": "Source neutral alpha128 bounding-box height, one uniform factor per whole action; no per-frame rescale.",
+  "display_preview_character_height_px": 72,
+  "preview_scale": 0.14845360824742268,
+  "source_approved_walk_pivot_px": [
+    150,
+    485
+  ],
+  "integration_note": "New action canvases have extra transparent tool/effect padding; do not reuse the old 300x500 crop or scale whole 640 canvas to height72. Align fixed pivot320,565 to character world foot anchor; sample body scale is72/485. Formal project155/72 settings have not been changed. Confirm against current local project before integration.",
+  "compositing": "Each PNG contains the complete posed person, hands, tool and any water/contact chips. No runtime independent tool compositing. Only preview ground marker is a separate background overlay.",
+  "known_limitations": [
+    "AI pose redraws are not pixel-identical to approved walk/neutral art; subtle head/hem/braid volume and color-edge variations remain. Candidate samples, not approved production sprites.",
+    "Source-generated planted foot locations are translated to one fixed pivot; each whole action uses one scale, not per-frame bounding-box rescaling. Ground anchors are manually measured candidate anchors, not motion-capture truth.",
+    "Both action endpoints deliberately reuse the same generated direction-neutral frame to remove loop popping; neutral is generated from approved references, not a byte-copy approved walking frame.",
+    "Back actions expose tool and contact at forward-right edge of silhouette; exact straight-north tile targeting/occlusion must be checked in the formal local game.",
+    "No formal Godot project changed, no plugin installation, no publication, no commit. Godot integration and world interaction/hit timing are not tested here."
+  ],
+  "animations": {
+    "front-watering": {
+      "label_zh": "正面 · 浇水",
+      "direction": "down",
+      "frame_count": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_duration_ms": [
+        160,
+        220,
+        200,
+        400,
+        240,
+        180
+      ],
+      "total_duration_ms": 1400,
+      "events": {
+        "tool_appears_ms": 160,
+        "spout_water_on_ms": 380,
+        "clear_ground_splash_ms": 580,
+        "water_off_ms": 980,
+        "tool_disappears_ms": 1220
+      },
+      "fixed_pivot_px": [
+        320,
+        565
+      ],
+      "sample_ground_contact_px": [
+        341.64,
+        583.93
+      ],
+      "sample_ground_contact_relative_to_pivot_px": [
+        21.64,
+        18.93
+      ],
+      "sample_ground_contact_at72px_relative_px": [
+        3.21,
+        2.81
+      ],
+      "contact_is_world_tile_validation": false,
+      "note": "朝向观众，水从壶嘴落在脚前；落点为样片相对定位，正式目标格映射尚未接线。",
+      "raw_source_sheet": "generated/front-water-sheet.png",
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/front-watering/frame-00.png",
+          "duration_ms": 160,
+          "phase": "空手待机",
+          "source_crop_px": [
+            0,
+            0,
+            445,
+            590
+          ],
+          "source_anchor_px": [
+            245,
+            554
+          ],
+          "uniform_action_scale": 0.9014869888475836,
+          "translation_px": [
+            99,
+            66
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            177,
+            82,
+            464,
+            567
+          ],
+          "sha256": "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d"
+        },
+        {
+          "index": 1,
+          "file": "frames/front-watering/frame-01.png",
+          "duration_ms": 220,
+          "phase": "准备持壶",
+          "source_crop_px": [
+            445,
+            0,
+            888,
+            590
+          ],
+          "source_anchor_px": [
+            665,
+            553
+          ],
+          "uniform_action_scale": 0.9014869888475836,
+          "translation_px": [
+            122,
+            66
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            178,
+            81,
+            462,
+            566
+          ],
+          "sha256": "d5b03c1fca36ef5fd94784e44820cc36f457955bc715042b9abe96a5b0ec7f8b"
+        },
+        {
+          "index": 2,
+          "file": "frames/front-watering/frame-02.png",
+          "duration_ms": 200,
+          "phase": "倾壶／出水",
+          "source_crop_px": [
+            888,
+            0,
+            1330,
+            590
+          ],
+          "source_anchor_px": [
+            1092,
+            554
+          ],
+          "uniform_action_scale": 0.9014869888475836,
+          "translation_px": [
+            136,
+            66
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            168,
+            83,
+            454,
+            593
+          ],
+          "sha256": "b7a71b141d8176d2ef7b04d55d99a6d18fb7c06c532f96a228e26948da7791c8"
+        },
+        {
+          "index": 3,
+          "file": "frames/front-watering/frame-03.png",
+          "duration_ms": 400,
+          "phase": "持续浇水／落地",
+          "source_crop_px": [
+            0,
+            590,
+            445,
+            1182
+          ],
+          "source_anchor_px": [
+            254,
+            1129
+          ],
+          "uniform_action_scale": 0.9014869888475836,
+          "translation_px": [
+            91,
+            79
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            159,
+            81,
+            456,
+            601
+          ],
+          "sha256": "9b7908235f2afc4ac6a978ca9c82855f35d160b765d69ff84dd231429bfd7cdd"
+        },
+        {
+          "index": 4,
+          "file": "frames/front-watering/frame-04.png",
+          "duration_ms": 240,
+          "phase": "收回水壶",
+          "source_crop_px": [
+            445,
+            590,
+            888,
+            1182
+          ],
+          "source_anchor_px": [
+            665,
+            1130
+          ],
+          "uniform_action_scale": 0.9014869888475836,
+          "translation_px": [
+            122,
+            78
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            177,
+            80,
+            463,
+            566
+          ],
+          "sha256": "1648c204c01ede14b902a5e4f3cbca59d402357429de243313ece524e53a9b90"
+        },
+        {
+          "index": 5,
+          "file": "frames/front-watering/frame-05.png",
+          "duration_ms": 180,
+          "phase": "空手待机",
+          "source_crop_px": [
+            888,
+            590,
+            1330,
+            1182
+          ],
+          "source_anchor_px": [
+            1092,
+            1130
+          ],
+          "uniform_action_scale": 0.9014869888475836,
+          "translation_px": [
+            136,
+            78
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            177,
+            82,
+            464,
+            567
+          ],
+          "sha256": "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d"
+        }
+      ]
+    },
+    "front-hoeing": {
+      "label_zh": "正面 · 锄地",
+      "direction": "down",
+      "frame_count": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_duration_ms": [
+        120,
+        180,
+        220,
+        140,
+        220,
+        160
+      ],
+      "total_duration_ms": 1040,
+      "events": {
+        "tool_appears_ms": 120,
+        "raised_pose_ms": 300,
+        "ground_contact_ms": 520,
+        "recover_ms": 660,
+        "tool_disappears_ms": 880
+      },
+      "fixed_pivot_px": [
+        320,
+        565
+      ],
+      "sample_ground_contact_px": [
+        320.95,
+        580.25
+      ],
+      "sample_ground_contact_relative_to_pivot_px": [
+        0.95,
+        15.25
+      ],
+      "sample_ground_contact_at72px_relative_px": [
+        0.14,
+        2.26
+      ],
+      "contact_is_world_tile_validation": false,
+      "note": "锄刃在角色脚前接地；接地画面及土屑均已包含在完整人物帧内。",
+      "raw_source_sheet": "generated/front-hoe-sheet.png",
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/front-hoeing/frame-00.png",
+          "duration_ms": 120,
+          "phase": "空手待机",
+          "source_crop_px": [
+            0,
+            0,
+            445,
+            590
+          ],
+          "source_anchor_px": [
+            236,
+            575
+          ],
+          "uniform_action_scale": 0.9528487229862476,
+          "translation_px": [
+            95,
+            17
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            177,
+            82,
+            464,
+            567
+          ],
+          "sha256": "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d"
+        },
+        {
+          "index": 1,
+          "file": "frames/front-hoeing/frame-01.png",
+          "duration_ms": 180,
+          "phase": "准备持锄",
+          "source_crop_px": [
+            445,
+            0,
+            888,
+            590
+          ],
+          "source_anchor_px": [
+            664,
+            575
+          ],
+          "uniform_action_scale": 0.9528487229862476,
+          "translation_px": [
+            111,
+            17
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            182,
+            87,
+            466,
+            577
+          ],
+          "sha256": "1b20363a7886704f0a66e3b9def46290749ccbfe6202d9762a4ab7605b092ba3"
+        },
+        {
+          "index": 2,
+          "file": "frames/front-hoeing/frame-02.png",
+          "duration_ms": 220,
+          "phase": "抬锄蓄力",
+          "source_crop_px": [
+            888,
+            0,
+            1330,
+            590
+          ],
+          "source_anchor_px": [
+            1105,
+            575
+          ],
+          "uniform_action_scale": 0.9528487229862476,
+          "translation_px": [
+            113,
+            17
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            159,
+            26,
+            480,
+            567
+          ],
+          "sha256": "c95d9491adfa75caa8971a9b27a9e7f99fc75070b8b4507d1d8bf11e62db692f"
+        },
+        {
+          "index": 3,
+          "file": "frames/front-hoeing/frame-03.png",
+          "duration_ms": 140,
+          "phase": "下挥／接地",
+          "source_crop_px": [
+            0,
+            590,
+            445,
+            1182
+          ],
+          "source_anchor_px": [
+            258,
+            1134
+          ],
+          "uniform_action_scale": 0.9528487229862476,
+          "translation_px": [
+            74,
+            47
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            153,
+            101,
+            454,
+            598
+          ],
+          "sha256": "6f57523ce4e706298d14f75aedaeb04b9db58b92fa7cc2106bd892c05ddf5d5c"
+        },
+        {
+          "index": 4,
+          "file": "frames/front-hoeing/frame-04.png",
+          "duration_ms": 220,
+          "phase": "收回锄头",
+          "source_crop_px": [
+            445,
+            590,
+            888,
+            1182
+          ],
+          "source_anchor_px": [
+            666,
+            1139
+          ],
+          "uniform_action_scale": 0.9528487229862476,
+          "translation_px": [
+            109,
+            42
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            184,
+            74,
+            478,
+            567
+          ],
+          "sha256": "d906da8bdaf0abe22b86688a45e5e047083e49c5016d6b4ff28cb71155396fe6"
+        },
+        {
+          "index": 5,
+          "file": "frames/front-hoeing/frame-05.png",
+          "duration_ms": 160,
+          "phase": "空手待机",
+          "source_crop_px": [
+            888,
+            590,
+            1330,
+            1182
+          ],
+          "source_anchor_px": [
+            1105,
+            1141
+          ],
+          "uniform_action_scale": 0.9528487229862476,
+          "translation_px": [
+            113,
+            40
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            177,
+            82,
+            464,
+            567
+          ],
+          "sha256": "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d"
+        }
+      ]
+    },
+    "back-watering": {
+      "label_zh": "背面 · 浇水",
+      "direction": "up",
+      "frame_count": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_duration_ms": [
+        160,
+        220,
+        200,
+        400,
+        240,
+        180
+      ],
+      "total_duration_ms": 1400,
+      "events": {
+        "tool_appears_ms": 160,
+        "spout_water_on_ms": 380,
+        "clear_ground_splash_ms": 380,
+        "sustained_pour_ms": 580,
+        "water_off_ms": 980,
+        "tool_disappears_ms": 1220
+      },
+      "fixed_pivot_px": [
+        320,
+        565
+      ],
+      "sample_ground_contact_px": [
+        504.32,
+        509.15
+      ],
+      "sample_ground_contact_relative_to_pivot_px": [
+        184.32,
+        -55.85
+      ],
+      "sample_ground_contact_at72px_relative_px": [
+        27.36,
+        -8.29
+      ],
+      "contact_is_world_tile_validation": false,
+      "note": "纯背面，壶在身体前方且被身体／辫子遮挡；为免落点完全被人挡住，向远处的可见水流和落点偏角色右侧。不是严格轴线上方目标格的正式引擎验证。",
+      "raw_source_sheet": "generated/back-water-sheet-v2.png",
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/back-watering/frame-00.png",
+          "duration_ms": 160,
+          "phase": "空手待机",
+          "source_crop_px": [
+            0,
+            0,
+            445,
+            590
+          ],
+          "source_anchor_px": [
+            223,
+            535
+          ],
+          "uniform_action_scale": 0.9309021113243762,
+          "translation_px": [
+            112,
+            67
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            178,
+            81,
+            458,
+            566
+          ],
+          "sha256": "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd"
+        },
+        {
+          "index": 1,
+          "file": "frames/back-watering/frame-01.png",
+          "duration_ms": 220,
+          "phase": "准备持壶",
+          "source_crop_px": [
+            445,
+            0,
+            888,
+            590
+          ],
+          "source_anchor_px": [
+            663,
+            535
+          ],
+          "uniform_action_scale": 0.9309021113243762,
+          "translation_px": [
+            117,
+            67
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            182,
+            81,
+            485,
+            566
+          ],
+          "sha256": "b3a9e796cd06eafbac7d00ea67f28ef7fcd94d7fd9867ffaa17d2b5bdb766757"
+        },
+        {
+          "index": 2,
+          "file": "frames/back-watering/frame-02.png",
+          "duration_ms": 200,
+          "phase": "倾壶／出水落地",
+          "source_crop_px": [
+            888,
+            0,
+            1330,
+            590
+          ],
+          "source_anchor_px": [
+            1073,
+            535
+          ],
+          "uniform_action_scale": 0.9309021113243762,
+          "translation_px": [
+            148,
+            67
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            189,
+            84,
+            540,
+            566
+          ],
+          "sha256": "1f34830c4a3d60010b60e0c432ecb4175d6812e4e3258358b078d106318f771a"
+        },
+        {
+          "index": 3,
+          "file": "frames/back-watering/frame-03.png",
+          "duration_ms": 400,
+          "phase": "持续浇水",
+          "source_crop_px": [
+            0,
+            590,
+            445,
+            1183
+          ],
+          "source_anchor_px": [
+            199,
+            1117
+          ],
+          "uniform_action_scale": 0.9309021113243762,
+          "translation_px": [
+            135,
+            74
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            193,
+            78,
+            539,
+            565
+          ],
+          "sha256": "83ca55b2dfa567027c198eba9b54c5197494b7dfa41ff5f2ec38c3e22ac1b0a0"
+        },
+        {
+          "index": 4,
+          "file": "frames/back-watering/frame-04.png",
+          "duration_ms": 240,
+          "phase": "收回水壶",
+          "source_crop_px": [
+            445,
+            590,
+            888,
+            1183
+          ],
+          "source_anchor_px": [
+            665,
+            1117
+          ],
+          "uniform_action_scale": 0.9309021113243762,
+          "translation_px": [
+            115,
+            74
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            180,
+            75,
+            484,
+            565
+          ],
+          "sha256": "86f79fec1f78bdef0722158ae1223283b34889f939ccd1f84182e8640c3768e6"
+        },
+        {
+          "index": 5,
+          "file": "frames/back-watering/frame-05.png",
+          "duration_ms": 180,
+          "phase": "空手待机",
+          "source_crop_px": [
+            888,
+            590,
+            1330,
+            1183
+          ],
+          "source_anchor_px": [
+            1098,
+            1117
+          ],
+          "uniform_action_scale": 0.9309021113243762,
+          "translation_px": [
+            125,
+            74
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            178,
+            81,
+            458,
+            566
+          ],
+          "sha256": "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd"
+        }
+      ]
+    },
+    "back-hoeing": {
+      "label_zh": "背面 · 锄地",
+      "direction": "up",
+      "frame_count": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frame_duration_ms": [
+        120,
+        180,
+        220,
+        140,
+        220,
+        160
+      ],
+      "total_duration_ms": 1040,
+      "events": {
+        "tool_appears_ms": 120,
+        "raised_pose_ms": 300,
+        "ground_contact_ms": 520,
+        "recover_ms": 660,
+        "tool_disappears_ms": 880
+      },
+      "fixed_pivot_px": [
+        320,
+        565
+      ],
+      "sample_ground_contact_px": [
+        509.78,
+        479.69
+      ],
+      "sample_ground_contact_relative_to_pivot_px": [
+        189.78,
+        -85.31
+      ],
+      "sample_ground_contact_at72px_relative_px": [
+        28.17,
+        -12.66
+      ],
+      "contact_is_world_tile_validation": false,
+      "note": "从背面抬锄，接地时身体前倾并有小幅扭转，未用侧面翻转替代；可见接地点在前方偏右，严格轴线上方遮挡与世界目标格仍待本地接线验证。",
+      "raw_source_sheet": "generated/back-hoe-sheet.png",
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/back-hoeing/frame-00.png",
+          "duration_ms": 120,
+          "phase": "空手待机",
+          "source_crop_px": [
+            0,
+            0,
+            445,
+            590
+          ],
+          "source_anchor_px": [
+            215,
+            574
+          ],
+          "uniform_action_scale": 0.958498023715415,
+          "translation_px": [
+            114,
+            15
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            178,
+            81,
+            458,
+            566
+          ],
+          "sha256": "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd"
+        },
+        {
+          "index": 1,
+          "file": "frames/back-hoeing/frame-01.png",
+          "duration_ms": 180,
+          "phase": "准备持锄",
+          "source_crop_px": [
+            445,
+            0,
+            917,
+            590
+          ],
+          "source_anchor_px": [
+            627,
+            574
+          ],
+          "uniform_action_scale": 0.958498023715415,
+          "translation_px": [
+            146,
+            15
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            192,
+            91,
+            575,
+            566
+          ],
+          "sha256": "f8682223d2527a19b43ff781f078b873b280d61a63b2100a088d09fa3e3d437f"
+        },
+        {
+          "index": 2,
+          "file": "frames/back-hoeing/frame-02.png",
+          "duration_ms": 220,
+          "phase": "抬锄蓄力",
+          "source_crop_px": [
+            917,
+            0,
+            1330,
+            590
+          ],
+          "source_anchor_px": [
+            1070,
+            574
+          ],
+          "uniform_action_scale": 0.958498023715415,
+          "translation_px": [
+            173,
+            15
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            196,
+            35,
+            531,
+            566
+          ],
+          "sha256": "c3c065fd88a47edfe1c269b99ca350930b42ed3c2eeef0118d07287fe4fcdda8"
+        },
+        {
+          "index": 3,
+          "file": "frames/back-hoeing/frame-03.png",
+          "duration_ms": 140,
+          "phase": "下挥／接地",
+          "source_crop_px": [
+            0,
+            590,
+            480,
+            1182
+          ],
+          "source_anchor_px": [
+            200,
+            1134
+          ],
+          "uniform_action_scale": 0.958498023715415,
+          "translation_px": [
+            128,
+            44
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            201,
+            119,
+            566,
+            565
+          ],
+          "sha256": "b61599cbcbb99a05248a14d737b6108b0ca568fd53bf82620a58788d010851c8"
+        },
+        {
+          "index": 4,
+          "file": "frames/back-hoeing/frame-04.png",
+          "duration_ms": 220,
+          "phase": "收回锄头",
+          "source_crop_px": [
+            480,
+            590,
+            935,
+            1182
+          ],
+          "source_anchor_px": [
+            655,
+            1138
+          ],
+          "uniform_action_scale": 0.958498023715415,
+          "translation_px": [
+            152,
+            40
+          ],
+          "reuses_canonical_neutral": false,
+          "alpha128_bbox_px": [
+            185,
+            88,
+            568,
+            565
+          ],
+          "sha256": "38a290057b342f3c7b6a097274043f336e9a48721918542fb61808cbce9da4f1"
+        },
+        {
+          "index": 5,
+          "file": "frames/back-hoeing/frame-05.png",
+          "duration_ms": 160,
+          "phase": "空手待机",
+          "source_crop_px": [
+            935,
+            590,
+            1330,
+            1182
+          ],
+          "source_anchor_px": [
+            1088,
+            1142
+          ],
+          "uniform_action_scale": 0.958498023715415,
+          "translation_px": [
+            173,
+            36
+          ],
+          "reuses_canonical_neutral": true,
+          "alpha128_bbox_px": [
+            178,
+            81,
+            458,
+            566
+          ],
+          "sha256": "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd"
+        }
+      ]
+    }
+  }
+}

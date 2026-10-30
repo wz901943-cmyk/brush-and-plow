@@ -1,0 +1,132 @@
+{
+  "style": "Original project UI motifs, not official or universal traditional symbols",
+  "size": [
+    64,
+    64
+  ],
+  "stroke": "#694a39",
+  "stroke_width": 2.4,
+  "linecap": "round",
+  "entries": [
+    {
+      "term_id": "beginning_of_spring",
+      "motif_zh": "破土嫩芽",
+      "motif_en": "sprout"
+    },
+    {
+      "term_id": "rain_water",
+      "motif_zh": "云与细雨",
+      "motif_en": "cloud and rain"
+    },
+    {
+      "term_id": "awakening_of_insects",
+      "motif_zh": "小虫与惊雷",
+      "motif_en": "insect and small lightning"
+    },
+    {
+      "term_id": "spring_equinox",
+      "motif_zh": "半日与双芽",
+      "motif_en": "balanced sun and buds"
+    },
+    {
+      "term_id": "clear_and_bright",
+      "motif_zh": "垂柳",
+      "motif_en": "willow branch"
+    },
+    {
+      "term_id": "grain_rain",
+      "motif_zh": "谷苗与雨",
+      "motif_en": "grain shoot and rain"
+    },
+    {
+      "term_id": "beginning_of_summer",
+      "motif_zh": "日光与新叶",
+      "motif_en": "sun and growing leaf"
+    },
+    {
+      "term_id": "grain_buds",
+      "motif_zh": "渐饱谷穗",
+      "motif_en": "partly filled grain"
+    },
+    {
+      "term_id": "grain_in_ear",
+      "motif_zh": "谷穗与种子",
+      "motif_en": "grain and seed"
+    },
+    {
+      "term_id": "summer_solstice",
+      "motif_zh": "太阳与荷叶",
+      "motif_en": "sun and lotus leaf"
+    },
+    {
+      "term_id": "minor_heat",
+      "motif_zh": "轻摇蒲扇",
+      "motif_en": "summer fan"
+    },
+    {
+      "term_id": "major_heat",
+      "motif_zh": "太阳与暑气",
+      "motif_en": "sun and heat"
+    },
+    {
+      "term_id": "beginning_of_autumn",
+      "motif_zh": "初黄叶",
+      "motif_en": "first golden leaf"
+    },
+    {
+      "term_id": "end_of_heat",
+      "motif_zh": "低日与凉风",
+      "motif_en": "lower sun and cool breeze"
+    },
+    {
+      "term_id": "white_dew",
+      "motif_zh": "叶上露珠",
+      "motif_en": "green leaves and dew"
+    },
+    {
+      "term_id": "autumn_equinox",
+      "motif_zh": "日与双秋叶",
+      "motif_en": "sun and autumn leaves"
+    },
+    {
+      "term_id": "cold_dew",
+      "motif_zh": "红叶与冷露",
+      "motif_en": "autumn leaf and dew"
+    },
+    {
+      "term_id": "frost_descent",
+      "motif_zh": "霜晶与落叶",
+      "motif_en": "frost crystal and leaf"
+    },
+    {
+      "term_id": "beginning_of_winter",
+      "motif_zh": "冬枝",
+      "motif_en": "winter twig"
+    },
+    {
+      "term_id": "minor_snow",
+      "motif_zh": "云下一片雪",
+      "motif_en": "cloud and one snowflake"
+    },
+    {
+      "term_id": "major_snow",
+      "motif_zh": "云下三片雪",
+      "motif_en": "cloud and three snowflakes"
+    },
+    {
+      "term_id": "winter_solstice",
+      "motif_zh": "低日与冬枝",
+      "motif_en": "low sun and winter twig"
+    },
+    {
+      "term_id": "minor_cold",
+      "motif_zh": "暖杯与小冰晶",
+      "motif_en": "warm cup and small crystal"
+    },
+    {
+      "term_id": "major_cold",
+      "motif_zh": "大冰晶",
+      "motif_en": "paired ice crystals"
+    }
+  ]
+}

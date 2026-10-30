@@ -1,0 +1,369 @@
+{
+  "water": {
+    "canvas": [
+      1024,
+      896
+    ],
+    "anchor": [
+      512,
+      820
+    ],
+    "body_reference_source_height": 582,
+    "world_scale": 0.12371134020618557,
+    "height_world_reference": 72,
+    "durations_ms": [
+      160,
+      180,
+      180,
+      320,
+      180,
+      180
+    ],
+    "action_ms": 1200,
+    "effect_frame": 3,
+    "effect_ms": 520,
+    "raw_sha256": "d066ec810c2e56e32d3a5c4d5c850c27d0592909fed269acada6d8d4b53addab",
+    "frames": [
+      {
+        "index": 0,
+        "component_bbox": [
+          77,
+          42,
+          403,
+          625
+        ],
+        "feet_bbox_raw": [
+          168,
+          530,
+          354,
+          625
+        ],
+        "source_feet_root": [
+          260.5,
+          624
+        ],
+        "translation_only": [
+          252,
+          196
+        ],
+        "sha256": "1409c3aade48479a4cfbd1e1f75f02d851b3f0a68ee8b6315db42d177b9c3a4d"
+      },
+      {
+        "index": 1,
+        "component_bbox": [
+          436,
+          42,
+          799,
+          624
+        ],
+        "feet_bbox_raw": [
+          563,
+          530,
+          753,
+          624
+        ],
+        "source_feet_root": [
+          657.5,
+          623
+        ],
+        "translation_only": [
+          -146,
+          197
+        ],
+        "sha256": "d8ed55ba25d35d885c6b14e05c1bedb47238b5199f87750cdcde89c3d91e3543"
+      },
+      {
+        "index": 2,
+        "component_bbox": [
+          864,
+          70,
+          1192,
+          624
+        ],
+        "feet_bbox_raw": [
+          992,
+          530,
+          1176,
+          624
+        ],
+        "source_feet_root": [
+          1083.5,
+          623
+        ],
+        "translation_only": [
+          -572,
+          197
+        ],
+        "sha256": "28b3108bbd52a3ff8859ffde624f21314e4231c8588a1c42425b91c22196eef4"
+      },
+      {
+        "index": 3,
+        "component_bbox": [
+          63,
+          672,
+          410,
+          1222
+        ],
+        "feet_bbox_raw": [
+          198,
+          1130,
+          390,
+          1222
+        ],
+        "source_feet_root": [
+          293.5,
+          1221
+        ],
+        "translation_only": [
+          218,
+          -401
+        ],
+        "sha256": "b86d3fae4bf2b13bbd430ab062de2df6e78dde8d51075047a5c222bfc8f73534"
+      },
+      {
+        "index": 4,
+        "component_bbox": [
+          466,
+          657,
+          803,
+          1223
+        ],
+        "feet_bbox_raw": [
+          575,
+          1130,
+          760,
+          1223
+        ],
+        "source_feet_root": [
+          667.0,
+          1222
+        ],
+        "translation_only": [
+          -155,
+          -402
+        ],
+        "sha256": "de92a99bf6c4fb9d1d370267a86c93c388abda72832d488e3a5889b1af0a55f9"
+      },
+      {
+        "index": 5,
+        "component_bbox": [
+          880,
+          650,
+          1209,
+          1223
+        ],
+        "feet_bbox_raw": [
+          995,
+          1130,
+          1165,
+          1223
+        ],
+        "source_feet_root": [
+          1079.5,
+          1222
+        ],
+        "translation_only": [
+          -568,
+          -402
+        ],
+        "sha256": "c204087ded8328a185fa2f78d8859c6ec9d570e47a5fd6d9ee64dea396dfd9cb"
+      }
+    ],
+    "method": "alpha connected component extraction and full-image translation to common measured feet root; no per-frame scaling, limb warps or repaint",
+    "underlying_model": "not exposed; default builtin imagegen",
+    "stream_frames": [
+      2,
+      3
+    ],
+    "stream_start_ms": 340,
+    "stream_end_ms": 840,
+    "drop_flight_ms": 180,
+    "nozzles": {
+      "2": [
+        311,
+        682
+      ],
+      "3": [
+        297,
+        684
+      ]
+    }
+  },
+  "hoe": {
+    "canvas": [
+      1024,
+      896
+    ],
+    "anchor": [
+      512,
+      820
+    ],
+    "body_reference_source_height": 496,
+    "world_scale": 0.14516129032258066,
+    "height_world_reference": 72,
+    "durations_ms": [
+      140,
+      160,
+      120,
+      100,
+      160,
+      220
+    ],
+    "action_ms": 900,
+    "effect_frame": 4,
+    "effect_ms": 520,
+    "raw_sha256": "ef989e2bac92d7bdb03e5cb2f5e78020c95eca7cc01435e88972f75da933b5df",
+    "frames": [
+      {
+        "index": 0,
+        "component_bbox": [
+          39,
+          155,
+          455,
+          652
+        ],
+        "feet_bbox_raw": [
+          202,
+          550,
+          455,
+          652
+        ],
+        "source_feet_root": [
+          328.0,
+          651
+        ],
+        "translation_only": [
+          184,
+          169
+        ],
+        "sha256": "6e07c925fea774e54ab6b8cad43bea628e23f0d3311b74cc14ecaed1bff9146a"
+      },
+      {
+        "index": 1,
+        "component_bbox": [
+          453,
+          81,
+          860,
+          653
+        ],
+        "feet_bbox_raw": [
+          608,
+          550,
+          860,
+          653
+        ],
+        "source_feet_root": [
+          733.5,
+          652
+        ],
+        "translation_only": [
+          -222,
+          168
+        ],
+        "sha256": "86c9646ca647ff73ad6787c33b0bb253188a42cd0641963b27e247615a488a46"
+      },
+      {
+        "index": 2,
+        "component_bbox": [
+          973,
+          38,
+          1247,
+          653
+        ],
+        "feet_bbox_raw": [
+          999,
+          550,
+          1237,
+          653
+        ],
+        "source_feet_root": [
+          1117.5,
+          652
+        ],
+        "translation_only": [
+          -606,
+          168
+        ],
+        "sha256": "a6956e64fd390c569fdcfe4c47ab3adc42b22c4933e8cabb7ed161809a4388af"
+      },
+      {
+        "index": 3,
+        "component_bbox": [
+          45,
+          717,
+          453,
+          1205
+        ],
+        "feet_bbox_raw": [
+          199,
+          1100,
+          453,
+          1205
+        ],
+        "source_feet_root": [
+          325.5,
+          1204
+        ],
+        "translation_only": [
+          186,
+          -384
+        ],
+        "sha256": "831fcdaca1a34f36685216f6ab3faf0dcf5ffd44dfee6b271560029ec0725c19"
+      },
+      {
+        "index": 4,
+        "component_bbox": [
+          475,
+          734,
+          857,
+          1205
+        ],
+        "feet_bbox_raw": [
+          575,
+          1100,
+          857,
+          1205
+        ],
+        "source_feet_root": [
+          715.5,
+          1204
+        ],
+        "translation_only": [
+          -204,
+          -384
+        ],
+        "sha256": "359092b41fa3bca0eaea19cc27d6dbf5c49e29a955415c6089723543ddbe9e28"
+      },
+      {
+        "index": 5,
+        "component_bbox": [
+          878,
+          713,
+          1249,
+          1205
+        ],
+        "feet_bbox_raw": [
+          1015,
+          1100,
+          1249,
+          1205
+        ],
+        "source_feet_root": [
+          1131.5,
+          1204
+        ],
+        "translation_only": [
+          -620,
+          -384
+        ],
+        "sha256": "3098e24f9c65ac44968734c92898b68af6b6567665ba85509ed45318f7a55763"
+      }
+    ],
+    "method": "alpha connected component extraction and full-image translation to common measured feet root; no per-frame scaling, limb warps or repaint",
+    "underlying_model": "not exposed; default builtin imagegen",
+    "contact_point": [
+      316,
+      816
+    ]
+  }
+}

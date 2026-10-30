@@ -1,0 +1,45 @@
+{
+  "zip_sha256": "3145d7cb029de56f725080ead25e564a0402adbbf5a4d2adcd6703b42a0d3fec",
+  "manifest_verified": true,
+  "source_grid_sha256": {
+    "front": "dd2e5893abdc9b805e2fad7cc78d390a00a6fbb7b1bfbb3010f4e5bd17a1a878",
+    "back": "31a7d89bf94fa7e04e041ff04a16c056d1404c20ac08cc06badd04e69077dc3e"
+  },
+  "direction_bounds": {
+    "down": {
+      "union": [
+        9,
+        5,
+        293,
+        489
+      ],
+      "height_range": [
+        480,
+        484
+      ]
+    },
+    "up": {
+      "union": [
+        14,
+        7,
+        289,
+        489
+      ],
+      "height_range": [
+        468,
+        482
+      ]
+    }
+  },
+  "common_runtime_scale": 0.1487603305785124,
+  "common_runtime_anchor": [
+    150,
+    485
+  ],
+  "direction_factors": {
+    "down": 1,
+    "up": 1
+  },
+  "gif_frames": 6,
+  "original_zip_preserved": true
+}

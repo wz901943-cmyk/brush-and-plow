@@ -1,0 +1,55 @@
+{
+  "status": "color candidate only; original approved motion not replaced",
+  "palette_reference": "lu-zhiqing-four-directions-v0.3.png",
+  "reference_midtones": {
+    "hair": [
+      135,
+      84,
+      68
+    ],
+    "shirt": [
+      252,
+      192,
+      197
+    ]
+  },
+  "candidate_hair_range": [
+    [
+      138,
+      87,
+      70
+    ],
+    [
+      139,
+      88,
+      71
+    ]
+  ],
+  "candidate_shirt_range": [
+    [
+      253,
+      191,
+      194
+    ],
+    [
+      254,
+      192,
+      195
+    ]
+  ],
+  "alpha128_silhouette_IoU": 0.9937058162665003,
+  "timing_ms": [
+    130,
+    120,
+    130,
+    120,
+    130,
+    130
+  ],
+  "limitations": [
+    "Generated edit is not pixel-identical geometry; no obvious changed step on visual inspection.",
+    "Selected front walk itself is visibly redder/more saturated than static reference; this candidate does not resolve that discrepancy.",
+    "No engine validation; no new direction or original asset replacement."
+  ],
+  "source_sha256": "31a7d89bf94fa7e04e041ff04a16c056d1404c20ac08cc06badd04e69077dc3e"
+}

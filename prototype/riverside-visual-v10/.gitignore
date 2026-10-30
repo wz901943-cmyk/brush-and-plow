@@ -1,0 +1,5 @@
+.godot/
+.local-data/
+*.gd.uid
+*.import
+

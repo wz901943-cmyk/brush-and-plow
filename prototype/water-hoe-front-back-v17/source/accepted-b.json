@@ -1,0 +1,38 @@
+{
+  "source_directory": "art/candidates/2026-10-30/left-walk-full-frames-v0.1",
+  "source_frames": "frames/v02/frame-00.png .. frame-07.png",
+  "source_gif": "left-walk-tempo-comparison-v01.gif",
+  "source_gif_sha256": "70a71ab3d2f0db744caca027798778e6cce4845fee4635a3469d9f0f5660631a",
+  "source_library_file_id": "libfile_af3d8cd269e48191b047caf861af2bf2",
+  "source_render_script_sha256": "b597d0feb9fd902fe43fe51530795603c458f95be11204f0e4e308dae9948d78",
+  "source_atlas_sha256": "21647b5dafb58a90150a1d936962469965af50dd8dd38a834e98df866b996634",
+  "source_clip_sha256": "2d1bf0040037cf01c8c6a2fddde8e9aefff57efad1cc30b22fd2fa2b9873cd81",
+  "panel": "B",
+  "cycle_ms": 800,
+  "pose_ms": 100,
+  "speed_world_per_second": 155,
+  "height_world_reference": 72,
+  "body_reference_source_pixels": 426,
+  "world_scale": 0.16901408450704225,
+  "anchor_source": [
+    222,
+    441
+  ],
+  "frame_canvas": [
+    444,
+    444
+  ],
+  "frame_sha256": {
+    "frame-00.png": "18af188866d826fc6ce0d2cf2740502e4e753aa40c289a60913d1f2989910a63",
+    "frame-01.png": "842f7b8a0aafc70bb446ee2b8e92adfd6d9ac85be88cfbd714fe812160582e7c",
+    "frame-02.png": "8022a1c54f23696bc153b8b5d030830cf16ca520889dabd668e738da7f8ba648",
+    "frame-03.png": "89b2607917b9fdf0dcc2183252aab3f4252350b827b1c260c8f6caa07575a34c",
+    "frame-04.png": "9cc843ea61c2ccff576e59c20d0e6ea0e1b5da15d17eb05f392958c981a1df1d",
+    "frame-05.png": "49b355e57a620dc50ca78ca8bfdc7d89c228f42888d9a7da4c213eae755e0ed5",
+    "frame-06.png": "cb7b8d979ccca3c7e18e7b570b3004d6965b21509be931e79a2e71700e451f0a",
+    "frame-07.png": "07efcaf842f794db962a4cc8b438b527d6316de37a1c8bdec4541eb6ed33b732"
+  },
+  "right_reuse": "Sprite2D.flip_h=true; same texture, animation phase, feet root and collider",
+  "user_acceptance": "B accepted as this walking candidate; right direction reuses a horizontal flip; later v0.2-v0.6 revisions are excluded",
+  "scope": "isolated left/right player only; formal game entry unchanged"
+}

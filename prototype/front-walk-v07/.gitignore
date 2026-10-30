@@ -1,0 +1,4 @@
+.godot/
+evidence/
+*.log
+__pycache__/

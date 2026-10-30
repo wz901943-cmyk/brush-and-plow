@@ -1,0 +1,194 @@
+{
+  "schema_version": 3,
+  "status": "approved_v0.3_art_alignment_candidate",
+  "approved_art": "New reference-based eyes; rear hair fully covers ears; approved 2026-10-27.",
+  "source_file": "lu-zhiqing-four-directions-v0.3.png",
+  "source_library_file_id": "libfile_73a3e09a28fc819181a29ce7a35b950c",
+  "source_library_version": 2,
+  "source_sha256": "b4b112fa8ffe2442b5be26d99d6262d2593addc0e24dbe8ce7daf3ed906796a6",
+  "source_size": [
+    2100,
+    749
+  ],
+  "source_unchanged": true,
+  "reference_height_px": 670,
+  "frames": [
+    {
+      "direction": "down",
+      "region_xywh": [
+        130,
+        20,
+        415,
+        709
+      ],
+      "alpha128_bbox_xyxy": [
+        153,
+        40,
+        517,
+        710
+      ],
+      "visual_height_px": 670,
+      "sole_contact_estimates_source_xy": [
+        [
+          275,
+          700
+        ],
+        [
+          395,
+          700
+        ]
+      ],
+      "ground_anchor_source_xy": [
+        335.0,
+        700.0
+      ],
+      "ground_anchor_region_xy": [
+        205.0,
+        680.0
+      ],
+      "ground_anchor_region_normalized": [
+        0.4939759036144578,
+        0.9590973201692524
+      ],
+      "height_normalization_scale": 1.0,
+      "godot_centered_true_offset_xy": [
+        2.5,
+        -325.5
+      ]
+    },
+    {
+      "direction": "up",
+      "region_xywh": [
+        610,
+        20,
+        415,
+        709
+      ],
+      "alpha128_bbox_xyxy": [
+        635,
+        40,
+        995,
+        709
+      ],
+      "visual_height_px": 669,
+      "sole_contact_estimates_source_xy": [
+        [
+          756,
+          699
+        ],
+        [
+          877,
+          699
+        ]
+      ],
+      "ground_anchor_source_xy": [
+        816.5,
+        699.0
+      ],
+      "ground_anchor_region_xy": [
+        206.5,
+        679.0
+      ],
+      "ground_anchor_region_normalized": [
+        0.4975903614457831,
+        0.9576868829337094
+      ],
+      "height_normalization_scale": 1.0014947683109119,
+      "godot_centered_true_offset_xy": [
+        1.0,
+        -324.5
+      ]
+    },
+    {
+      "direction": "left",
+      "region_xywh": [
+        1070,
+        20,
+        405,
+        719
+      ],
+      "alpha128_bbox_xyxy": [
+        1097,
+        39,
+        1452,
+        717
+      ],
+      "visual_height_px": 678,
+      "sole_contact_estimates_source_xy": [
+        [
+          1272,
+          706
+        ],
+        [
+          1260,
+          637
+        ]
+      ],
+      "ground_anchor_source_xy": [
+        1266.0,
+        671.5
+      ],
+      "ground_anchor_region_xy": [
+        196.0,
+        651.5
+      ],
+      "ground_anchor_region_normalized": [
+        0.4839506172839506,
+        0.9061196105702365
+      ],
+      "height_normalization_scale": 0.9882005899705014,
+      "godot_centered_true_offset_xy": [
+        6.5,
+        -292.0
+      ]
+    },
+    {
+      "direction": "right",
+      "region_xywh": [
+        1540,
+        20,
+        405,
+        719
+      ],
+      "alpha128_bbox_xyxy": [
+        1562,
+        38,
+        1918,
+        717
+      ],
+      "visual_height_px": 679,
+      "sole_contact_estimates_source_xy": [
+        [
+          1754,
+          706
+        ],
+        [
+          1798,
+          637
+        ]
+      ],
+      "ground_anchor_source_xy": [
+        1776.0,
+        671.5
+      ],
+      "ground_anchor_region_xy": [
+        236.0,
+        651.5
+      ],
+      "ground_anchor_region_normalized": [
+        0.582716049382716,
+        0.9061196105702365
+      ],
+      "height_normalization_scale": 0.9867452135493373,
+      "godot_centered_true_offset_xy": [
+        -33.5,
+        -292.0
+      ]
+    }
+  ],
+  "coordinates": "Image pixels; top-left origin; x right, y down; regions x,y,width,height; bbox right/bottom exclusive.",
+  "anchor_method": "Fresh visual estimates from v0.3: midpoint of projected near/far sole-contact regions. Not lowest bbox edge. Candidate requires in-engine check.",
+  "render_formula": "For desired apparent height H: scale=(H/670)*height_normalization_scale. Draw source point p at world_ground+(p-ground_anchor_source_xy)*scale. Keep world_ground/collision fixed on turn. Do not bottom-align again.",
+  "godot_hint": "Sprite2D.region_enabled=true; region_rect=region_xywh; centered=true; offset=godot_centered_true_offset_xy; scale=common base scale multiplied by height_normalization_scale. With centered=false use negative ground_anchor_region_xy instead.",
+  "invalidates": "All earlier v0.1/v0.2 integration packages and metadata. Do not mix files."
+}

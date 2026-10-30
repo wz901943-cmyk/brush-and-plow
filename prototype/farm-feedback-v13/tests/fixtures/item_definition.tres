@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/model/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = &"test_hoe"
+display_name = "测试锄头"
+kind = "tool"
+max_stack = 1
+tool_action = &"till"

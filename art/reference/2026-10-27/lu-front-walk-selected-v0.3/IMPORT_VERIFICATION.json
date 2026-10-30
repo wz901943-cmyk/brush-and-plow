@@ -1,0 +1,19 @@
+{
+  "package_sha256": "73c6043bb6576a2ac56268b74f89b830ced1269aa7da6b8fe49cf6c4f84d832a",
+  "manifest_verified": true,
+  "preview_sha256": "a66576aed48c9205eb296c7030b423e5eb8c3d4518db73f68de093d02407d32a",
+  "union_alpha128_bbox": [
+    9,
+    5,
+    293,
+    489
+  ],
+  "common_reference_height": 484,
+  "common_scale": 0.1487603305785124,
+  "common_anchor": [
+    150,
+    485
+  ],
+  "cycle_ms": 760,
+  "original_frames_preserved": true
+}

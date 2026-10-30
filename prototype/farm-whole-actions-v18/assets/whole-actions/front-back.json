@@ -1,0 +1,189 @@
+{
+  "groups": {
+    "front": {
+      "water": {
+        "source_group": "front-watering",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchor": [
+          320,
+          565
+        ],
+        "world_scale": 0.14845360824742268,
+        "height_world_reference": 72,
+        "durations_ms": [
+          160,
+          220,
+          200,
+          400,
+          240,
+          180
+        ],
+        "action_ms": 1400,
+        "effect_ms": 580,
+        "effect_semantics": "first_clear_baked_ground_splash",
+        "events": {
+          "tool_appears_ms": 160,
+          "spout_water_on_ms": 380,
+          "clear_ground_splash_ms": 580,
+          "water_off_ms": 980,
+          "tool_disappears_ms": 1220
+        },
+        "contact_point": [
+          341.64,
+          583.93
+        ],
+        "baked_effects": true,
+        "frame_sha256": [
+          "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d",
+          "d5b03c1fca36ef5fd94784e44820cc36f457955bc715042b9abe96a5b0ec7f8b",
+          "b7a71b141d8176d2ef7b04d55d99a6d18fb7c06c532f96a228e26948da7791c8",
+          "9b7908235f2afc4ac6a978ca9c82855f35d160b765d69ff84dd231429bfd7cdd",
+          "1648c204c01ede14b902a5e4f3cbca59d402357429de243313ece524e53a9b90",
+          "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d"
+        ]
+      },
+      "hoe": {
+        "source_group": "front-hoeing",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchor": [
+          320,
+          565
+        ],
+        "world_scale": 0.14845360824742268,
+        "height_world_reference": 72,
+        "durations_ms": [
+          120,
+          180,
+          220,
+          140,
+          220,
+          160
+        ],
+        "action_ms": 1040,
+        "effect_ms": 520,
+        "effect_semantics": "baked_hoe_contact",
+        "events": {
+          "tool_appears_ms": 120,
+          "raised_pose_ms": 300,
+          "ground_contact_ms": 520,
+          "recover_ms": 660,
+          "tool_disappears_ms": 880
+        },
+        "contact_point": [
+          320.95,
+          580.25
+        ],
+        "baked_effects": true,
+        "frame_sha256": [
+          "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d",
+          "1b20363a7886704f0a66e3b9def46290749ccbfe6202d9762a4ab7605b092ba3",
+          "c95d9491adfa75caa8971a9b27a9e7f99fc75070b8b4507d1d8bf11e62db692f",
+          "6f57523ce4e706298d14f75aedaeb04b9db58b92fa7cc2106bd892c05ddf5d5c",
+          "d906da8bdaf0abe22b86688a45e5e047083e49c5016d6b4ff28cb71155396fe6",
+          "46d160130076a0fa4438d0b5547f1997a63e5236ee0c821b0613b764c7b9621d"
+        ]
+      }
+    },
+    "back": {
+      "water": {
+        "source_group": "back-watering",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchor": [
+          320,
+          565
+        ],
+        "world_scale": 0.14845360824742268,
+        "height_world_reference": 72,
+        "durations_ms": [
+          160,
+          220,
+          200,
+          400,
+          240,
+          180
+        ],
+        "action_ms": 1400,
+        "effect_ms": 380,
+        "effect_semantics": "first_clear_baked_ground_splash",
+        "events": {
+          "tool_appears_ms": 160,
+          "spout_water_on_ms": 380,
+          "clear_ground_splash_ms": 380,
+          "sustained_pour_ms": 580,
+          "water_off_ms": 980,
+          "tool_disappears_ms": 1220
+        },
+        "contact_point": [
+          504.32,
+          509.15
+        ],
+        "baked_effects": true,
+        "frame_sha256": [
+          "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd",
+          "b3a9e796cd06eafbac7d00ea67f28ef7fcd94d7fd9867ffaa17d2b5bdb766757",
+          "1f34830c4a3d60010b60e0c432ecb4175d6812e4e3258358b078d106318f771a",
+          "83ca55b2dfa567027c198eba9b54c5197494b7dfa41ff5f2ec38c3e22ac1b0a0",
+          "86f79fec1f78bdef0722158ae1223283b34889f939ccd1f84182e8640c3768e6",
+          "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd"
+        ]
+      },
+      "hoe": {
+        "source_group": "back-hoeing",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchor": [
+          320,
+          565
+        ],
+        "world_scale": 0.14845360824742268,
+        "height_world_reference": 72,
+        "durations_ms": [
+          120,
+          180,
+          220,
+          140,
+          220,
+          160
+        ],
+        "action_ms": 1040,
+        "effect_ms": 520,
+        "effect_semantics": "baked_hoe_contact",
+        "events": {
+          "tool_appears_ms": 120,
+          "raised_pose_ms": 300,
+          "ground_contact_ms": 520,
+          "recover_ms": 660,
+          "tool_disappears_ms": 880
+        },
+        "contact_point": [
+          509.78,
+          479.69
+        ],
+        "baked_effects": true,
+        "frame_sha256": [
+          "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd",
+          "f8682223d2527a19b43ff781f078b873b280d61a63b2100a088d09fa3e3d437f",
+          "c3c065fd88a47edfe1c269b99ca350930b42ed3c2eeef0118d07287fe4fcdda8",
+          "b61599cbcbb99a05248a14d737b6108b0ca568fd53bf82620a58788d010851c8",
+          "38a290057b342f3c7b6a097274043f336e9a48721918542fb61808cbce9da4f1",
+          "5f585405fd076d8df13703149adc427f0fcfa9e6bdd03d654766ad6307ba1ddd"
+        ]
+      }
+    }
+  },
+  "package_sha256": "dc3d8473ea74caf756de65da14873b4ea03bbba58da5d4cd532d4961746b12e5",
+  "library_file_id": "libfile_6bbdb99d29848191a75318caf2df13c2",
+  "additional_scaling_applied": false,
+  "note": "Use final raster PNGs at72/485 only; uniform_action_scale in the source manifest describes prior cloud processing and must not be applied again."
+}

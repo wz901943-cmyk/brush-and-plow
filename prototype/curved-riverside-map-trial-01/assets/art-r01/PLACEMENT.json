@@ -1,0 +1,40 @@
+{
+  "house": {
+    "file": "res://assets/art-r01/house.png",
+    "anchor": [756, 881],
+    "scale": 0.30,
+    "door_stand": [592, 329]
+  },
+  "camphor": {
+    "file": "res://assets/art-r01/camphor.png",
+    "anchor": [627, 1190],
+    "scale": 0.26
+  },
+  "shrub": {
+    "file": "res://assets/art-r01/shrub.png",
+    "anchor": [768, 800],
+    "scale": 0.060
+  },
+  "tea-table": {
+    "file": "res://assets/art-r01/tea-table.png",
+    "anchor": [800, 900],
+    "scale": 0.112
+  },
+  "wall": {
+    "file": "res://assets/art-r01/wall-strip.png",
+    "repeat_world_length": 320,
+    "v_top": 0.355,
+    "v_bottom": 0.681
+  },
+  "shore": {
+    "file": "res://assets/art-r01/shore-strip.png",
+    "repeat_world_length": 480,
+    "quad_top": -58,
+    "quad_bottom": 86,
+    "note": "Transparent strip mapped to quads centered on the unchanged river Curve2D. Ground lip is near the collision edge; stone face descends toward water."
+  },
+  "ground": {
+    "file": "res://assets/art-r01/ground.png",
+    "repeat_world_size": 400
+  }
+}

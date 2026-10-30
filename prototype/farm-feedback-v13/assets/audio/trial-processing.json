@@ -1,0 +1,36 @@
+{
+  "source_candidate_sha256": "d6498655e38c07a36482218ad58882f76f371a94ffbda7fb937bb13a8cfcb9c1",
+  "trial_sha256": "108e33e061c1586146f13793f6f623199a0a76eb751335ea9e65020345beefad",
+  "candidate_start_seconds": 2.0,
+  "candidate_end_seconds": 2.7,
+  "original_preview_start_seconds": 16.0,
+  "duration_seconds": 0.7,
+  "rate": 48000,
+  "channels": 2,
+  "pcm_bits": 16,
+  "fade_in_seconds": 0.07,
+  "fade_out_seconds": 0.14,
+  "fade_shape": "raised cosine",
+  "baked_gain_db": 0,
+  "runtime_volume_db": -2,
+  "sound_start_action_seconds": 0.16,
+  "first_wet_action_seconds": 0.34,
+  "action_end_seconds": 0.9,
+  "cancel_fade_seconds": 0.035,
+  "first_sample": [
+    0,
+    0
+  ],
+  "last_sample": [
+    0,
+    0
+  ],
+  "peak": 0.512359619140625,
+  "rms": 0.04448907411462715,
+  "clipped_samples": 0,
+  "auditory_review_by_assistant": false,
+  "source_page": "https://freesound.org/people/derjuli/sounds/467227/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_is_HQ_MP3_preview_derivative": true
+}
